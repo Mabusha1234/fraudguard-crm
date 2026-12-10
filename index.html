@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FraudGuard CRM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">FG</div><div><h2>FraudGuard</h2><small>CRM PLATFORM</small></div></div>
+  <nav>
+    <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+    <a href="#transactions" class="nav-link" data-page="transactions">⇄ Transactions</a>
+    <a href="#investigations" class="nav-link" data-page="investigations">⌕ Investigations</a>
+    <a href="#customers" class="nav-link" data-page="customers">♙ Customers & KYC</a>
+    <a href="#risk-engine" class="nav-link" data-page="risk-engine">◈ Risk Engine</a>
+    <a href="#alerts" class="nav-link" data-page="alerts">🔔 Fraud Alerts</a>
+    <a href="#reports" class="nav-link" data-page="reports">▤ Reports</a>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Demo system active<br><small>FraudGuard CRM v1.1</small></div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p>Fraud monitoring and financial crime operations</p></div>
+  <div class="user-profile"><div class="avatar">FA</div><div><strong>Fraud Analyst</strong><small>Operations Team</small></div></div>
+</header>
+
+<div class="demo-warning">DEMO ENVIRONMENT — All customer and transaction records are fictional.</div>
+
+<section class="page active" id="dashboard">
+  <div class="welcome"><div><h2>Fraud Operations Overview</h2><p>Monitor transactions, investigate suspicious activity and manage customer risk.</p></div><button class="primary-btn" onclick="showPage('transactions')">View transactions</button></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total transactions</span><h2 id="totalTransactions">0</h2><small>Transactions monitored</small></div>
+    <div class="stat-card"><span>Flagged transactions</span><h2 id="flaggedTransactions">0</h2><small>Require attention</small></div>
+    <div class="stat-card"><span>Open investigations</span><h2 id="openCases">0</h2><small>Awaiting review</small></div>
+    <div class="stat-card"><span>High-risk transactions</span><h2 id="highRiskTransactions">0</h2><small>Elevated risk exposure</small></div>
+  </div>
+  <div class="content-grid">
+    <div class="panel"><div class="panel-heading"><h3>Recent transactions</h3><button class="text-btn" onclick="showPage('transactions')">View all</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk</th><th>Status</th></tr></thead><tbody id="dashboardTransactions"></tbody></table></div>
+    </div>
+    <div class="panel"><div class="panel-heading"><h3>Risk overview</h3></div><div id="riskOverview" class="risk-overview"></div></div>
+  </div>
+  <div class="panel"><h3>Fraud operations checklist</h3><div class="checklist"><div>✓ Transaction monitoring</div><div>✓ Customer KYC management</div><div>✓ Automated risk scoring</div><div>✓ Investigation management</div><div>✓ Fraud alert prioritisation</div><div>✓ CSV transaction imports</div></div></div>
+</section>
+
+<section class="page" id="transactions">
+  <div class="section-heading"><div><h2>Transaction Monitoring</h2><p>Import, search and review transaction activity.</p></div></div>
+  <div class="panel">
+    <div class="panel-heading"><h3>Import and export transactions</h3></div>
+    <div class="import-grid">
+      <div class="import-box"><h4>1. Download CSV template</h4><p>Use the sample file to prepare your transaction records.</p><button class="secondary-btn" id="downloadTemplateButton">Download CSV template</button></div>
+      <div class="import-box"><h4>2. Import transaction file</h4><p>Select a CSV file prepared using the template columns.</p><input type="file" id="csvFileInput" accept=".csv,text/csv"><button class="primary-btn" id="importCsvButton">Import CSV</button></div>
+      <div class="import-box"><h4>3. Export your records</h4><p>Download the transactions currently stored in this browser.</p><button class="secondary-btn" id="exportCsvButton">Export transactions</button></div>
+    </div>
+    <div id="importMessage" class="import-message" aria-live="polite">CSV import is ready.</div>
+  </div>
+  <div class="panel">
+    <div class="toolbar"><h3>Transaction register</h3><input type="search" id="transactionSearch" placeholder="Search transactions or customers..."></div>
+    <div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>Customer</th><th>Amount</th><th>Average</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead><tbody id="transactionTable"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="investigations">
+  <div class="section-heading"><div><h2>Investigation Management</h2><p>Document findings and record investigation outcomes.</p></div></div>
+  <div class="panel"><div class="panel-heading"><h3>Transaction cases</h3></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead><tbody id="investigationTable"></tbody></table></div></div>
+  <div class="panel"><div class="panel-heading"><h3>Saved investigation notes</h3></div><div id="savedInvestigations" class="saved-list"></div></div>
+</section>
+
+<section class="page" id="customers">
+  <div class="section-heading"><div><h2>Customer Management & KYC</h2><p>Maintain customer profiles and monitor verification status.</p></div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total customers</span><h2 id="customerTotal">0</h2></div>
+    <div class="stat-card"><span>Verified</span><h2 id="customerVerified">0</h2></div>
+    <div class="stat-card"><span>Pending KYC</span><h2 id="customerPending">0</h2></div>
+    <div class="stat-card"><span>High-risk customers</span><h2 id="customerHighRisk">0</h2></div>
+  </div>
+  <div class="panel"><div class="panel-heading"><h3>Add customer profile</h3></div>
+    <form id="customerForm" class="form-grid">
+      <label>Customer name<input id="customerName" required></label>
+      <label>Customer reference<input id="customerRef" required></label>
+      <label>Contact number<input id="customerContact" required></label>
+      <label>Occupation<input id="customerOccupation" required></label>
+      <label>Source of funds<select id="customerFunds" required><option value="">Select source</option><option>Employment</option><option>Business</option><option>Investments</option><option>Inheritance</option><option>Other</option></select></label>
+      <label>KYC status<select id="customerKYC"><option>Pending</option><option>Verified</option><option>Review Required</option></select></label>
+      <label>Customer risk<select id="customerRisk"><option>Low</option><option>Medium</option><option>High</option></select></label>
+      <div class="form-action"><button class="primary-btn" type="submit">Add customer</button></div>
+    </form>
+  </div>
+  <div class="panel"><div class="toolbar"><h3>Customer records</h3><input type="search" id="customerSearch" placeholder="Search customers..."></div><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Name</th><th>Contact</th><th>Occupation</th><th>Funds</th><th>KYC</th><th>Risk</th></tr></thead><tbody id="customerTable"></tbody></table></div></div>
+</section>
+
+<section class="page" id="risk-engine">
+  <div class="section-heading"><div><h2>Automated Risk Engine</h2><p>Apply demonstration rules to transaction behaviour.</p></div><button class="primary-btn" id="assessAllButton">Assess all transactions</button></div>
+  <div class="risk-notice">Risk scores are illustrative indicators. They do not prove fraud and require human review.</div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Assessed</span><h2 id="assessedCount">0</h2></div>
+    <div class="stat-card"><span>High risk</span><h2 id="engineHighCount">0</h2></div>
+    <div class="stat-card"><span>Medium risk</span><h2 id="engineMediumCount">0</h2></div>
+    <div class="stat-card"><span>Low risk</span><h2 id="engineLowCount">0</h2></div>
+  </div>
+  <div class="panel"><div class="panel-heading"><h3>Risk assessment results</h3></div><div id="riskResult" class="risk-result">Assess a transaction to see its score.</div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Score</th><th>Risk</th><th>Indicators</th><th>Action</th></tr></thead><tbody id="riskEngineTable"></tbody></table></div></div>
+  <div class="panel"><div class="panel-heading"><h3>Risk scoring rules</h3></div><div class="rules-grid">
+    <div class="rule-item"><strong>+30</strong><span>More than 3 times normal amount</span></div>
+    <div class="rule-item"><strong>+20</strong><span>New beneficiary detected</span></div>
+    <div class="rule-item"><strong>+25</strong><span>5 or more transactions per hour</span></div>
+    <div class="rule-item"><strong>+15</strong><span>Transaction of R50,000 or more</span></div>
+    <div class="rule-item"><strong>+10</strong><span>High-risk customer classification</span></div>
+  </div></div>
+</section>
+
+<section class="page" id="alerts">
+  <div class="section-heading"><div><h2>Fraud Alerts & Prioritisation</h2><p>Review high-risk activity and record alert outcomes.</p></div><button class="primary-btn" id="refreshAlertsButton">Refresh alerts</button></div>
+  <div class="alert-banner"><strong>Alert monitoring centre</strong><p>Alerts are generated from risk assessments with scores of 60 or higher.</p></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>New alerts</span><h2 id="newAlertCount">0</h2></div>
+    <div class="stat-card"><span>Acknowledged</span><h2 id="acknowledgedAlertCount">0</h2></div>
+    <div class="stat-card"><span>Resolved</span><h2 id="resolvedAlertCount">0</h2></div>
+    <div class="stat-card"><span>Critical alerts</span><h2 id="urgentAlertCount">0</h2></div>
+  </div>
+  <div class="panel"><div class="toolbar"><h3>Alert register</h3><select id="alertFilter"><option value="All">All alerts</option><option>New</option><option>Acknowledged</option><option>Resolved</option></select></div><div class="table-wrap"><table><thead><tr><th>Alert ID</th><th>Transaction</th><th>Score</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
+  <div class="panel"><div class="panel-heading"><h3>Alert details</h3></div><div id="alertDetails" class="alert-empty">Select an alert to view its details.</div></div>
+</section>
+
+<section class="page" id="reports">
+  <div class="section-heading"><div><h2>Fraud Operations Reports</h2><p>Transaction volumes, exposure and investigation performance.</p></div><button class="primary-btn" id="printReportButton">Print report</button></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total transactions</span><h2 id="reportTotal">0</h2></div>
+    <div class="stat-card"><span>Total transaction value</span><h2 id="reportValue">R0</h2></div>
+    <div class="stat-card"><span>Flagged transactions</span><h2 id="reportFlagged">0</h2></div>
+    <div class="stat-card"><span>High-risk transactions</span><h2 id="reportHigh">0</h2></div>
+    <div class="stat-card"><span>Customers</span><h2 id="reportCustomers">0</h2></div>
+    <div class="stat-card"><span>Investigation notes</span><h2 id="reportCases">0</h2></div>
+  </div>
+  <div class="content-grid">
+    <div class="panel"><div class="panel-heading"><h3>Risk distribution</h3></div><div id="reportRiskSummary" class="report-bars"></div></div>
+    <div class="panel"><div class="panel-heading"><h3>Alert performance</h3></div><div id="reportAlertSummary" class="report-bars"></div></div>
+  </div>
+  <div class="panel"><div class="panel-heading"><h3>Highest-risk transactions</h3></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Score</th><th>Risk</th></tr></thead><tbody id="reportHighRiskTable"></tbody></table></div></div>
+  <div class="panel"><h3>Report information</h3><p>All records are fictional demonstration data stored in this browser. Risk scores are indicators for review, not proof of fraud.</p></div>
+</section>
+
+<footer class="footer">FraudGuard CRM · Portfolio demonstration · Fictional data only</footer>
+</main>
+</div>
+
+<div class="modal" id="investigationModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModalButton">×</button>
+    <h2>Review investigation</h2>
+    <div id="caseSummary" class="case-summary"></div>
+    <form id="caseForm">
+      <input type="hidden" id="caseTransactionId">
+      <label>Investigation outcome<select id="caseOutcome" required><option value="">Select outcome</option><option>Pending Review</option><option>Cleared</option><option>Escalated</option><option>Confirmed Suspicious</option></select></label>
+      <label>Investigation notes<textarea id="caseNotes" rows="5" required placeholder="Record checks performed and findings..."></textarea></label>
+      <button type="submit" class="primary-btn">Save investigation</button>
+    </form>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
