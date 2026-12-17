@@ -4,163 +4,1009 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FraudGuard CRM</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#101827">
+<title>FraudGuard | Fraud Management System</title>
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#151f32;
+  --panel2:#1c2940;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --blue:#3b82f6;
+  --green:#22c55e;
+  --red:#ef4444;
+  --orange:#f59e0b;
+  --border:#29364d;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  background:#101827;
+  border-right:1px solid var(--border);
+  padding:25px 16px;
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:20;
+  transition:transform .25s;
+}
+
+.brand {
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.brand span {
+  color:#60a5fa;
+}
+
+.tagline {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:35px;
+}
+
+.nav-title {
+  color:#71829b;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  margin:25px 10px 12px;
+}
+
+.nav-link {
+  display:block;
+  padding:12px;
+  margin:5px 0;
+  color:#b7c4d8;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background:#233653;
+  color:#60a5fa;
+}
+
+.sidebar-footer {
+  position:absolute;
+  bottom:25px;
+  left:20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:25px 30px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.topbar h2 {
+  font-size:19px;
+}
+
+.top-actions {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.status {
+  padding:8px 12px;
+  border-radius:20px;
+  background:#123b31;
+  color:#4ade80;
+  font-size:12px;
+}
+
+.menu-btn {
+  display:none;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+  padding:9px 12px;
+  border-radius:7px;
+}
+
+.page-heading {
+  margin-bottom:25px;
+}
+
+.page-heading h1 {
+  font-size:27px;
+  margin-bottom:8px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.btn {
+  border:0;
+  border-radius:7px;
+  padding:11px 16px;
+  color:white;
+  background:var(--blue);
+  font-weight:bold;
+}
+
+.btn:hover {
+  opacity:.85;
+}
+
+.btn-secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:25px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  min-width:0;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.stat-value {
+  font-size:29px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.stat-note {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.blue {color:#60a5fa;}
+.green {color:#4ade80;}
+.red {color:#f87171;}
+.orange {color:#fbbf24;}
+
+.section-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+  margin-bottom:22px;
+}
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.section-title h3 {
+  font-size:16px;
+}
+
+.section-title small {
+  color:var(--muted);
+}
+
+.chart {
+  height:180px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+  gap:12px;
+  padding:15px 5px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.bar-group {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:9px;
+  flex:1;
+}
+
+.bar {
+  width:65%;
+  max-width:42px;
+  background:linear-gradient(180deg,#60a5fa,#2563eb);
+  border-radius:5px 5px 0 0;
+  min-height:5px;
+}
+
+.bar-group span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.risk-list {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.risk-item {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.risk-item:last-child {
+  border:0;
+}
+
+.risk-item small {
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.badge {
+  padding:5px 8px;
+  border-radius:5px;
+  font-size:11px;
+  height:max-content;
+}
+
+.high {
+  background:#481e2a;
+  color:#fca5a5;
+}
+
+.medium {
+  background:#49351b;
+  color:#fcd34d;
+}
+
+.low {
+  background:#123b31;
+  color:#86efac;
+}
+
+.table-card {
+  overflow:hidden;
+  margin-bottom:25px;
+}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:650px;
+  text-align:left;
+}
+
+th {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:normal;
+  padding:14px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  padding:15px 14px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+tbody tr:last-child td {
+  border-bottom:0;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+}
+
+.action-link {
+  color:#60a5fa;
+  background:none;
+  border:0;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:20px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+  padding:15px;
+}
+
+.modal.show {
+  display:flex;
+}
+
+.modal-box {
+  width:100%;
+  max-width:450px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.modal-box h3 {
+  margin-bottom:20px;
+}
+
+.form-group {
+  margin-bottom:15px;
+}
+
+.form-group label {
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+  color:#cbd5e1;
+}
+
+.form-group input,
+.form-group select {
+  width:100%;
+  background:var(--bg);
+  color:white;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:7px;
+  outline:none;
+}
+
+.form-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:20px;
+}
+
+@media(max-width:1050px) {
+  .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:750px) {
+  .sidebar {
+    transform:translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform:translateX(0);
+  }
+
+  .main {
+    margin-left:0;
+    width:100%;
+    padding:18px 14px;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .section-grid {
+    grid-template-columns:1fr;
+  }
+
+  .page-heading h1 {
+    font-size:23px;
+  }
+
+  .topbar {
+    margin-bottom:24px;
+  }
+}
+
+@media(max-width:380px) {
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .status {
+    font-size:10px;
+  }
+}
+</style>
 </head>
+
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-icon">FG</div><div><h2>FraudGuard</h2><small>CRM PLATFORM</small></div></div>
-  <nav>
-    <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
-    <a href="#transactions" class="nav-link" data-page="transactions">⇄ Transactions</a>
-    <a href="#investigations" class="nav-link" data-page="investigations">⌕ Investigations</a>
-    <a href="#customers" class="nav-link" data-page="customers">♙ Customers & KYC</a>
-    <a href="#risk-engine" class="nav-link" data-page="risk-engine">◈ Risk Engine</a>
-    <a href="#alerts" class="nav-link" data-page="alerts">🔔 Fraud Alerts</a>
-    <a href="#reports" class="nav-link" data-page="reports">▤ Reports</a>
-  </nav>
-  <div class="sidebar-bottom"><span class="status-dot"></span> Demo system active<br><small>FraudGuard CRM v1.1</small></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">Fraud<span>Guard</span></div>
+  <div class="tagline">RISK INTELLIGENCE PLATFORM</div>
+
+  <div class="nav-title">WORKSPACE</div>
+
+  <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+  <a href="#transactions" class="nav-link">⇄ Transactions</a>
+  <a href="#investigations" class="nav-link">▤ Investigations</a>
+  <a href="#alerts" class="nav-link">⚠ Risk Alerts</a>
+
+  <div class="nav-title">MANAGEMENT</div>
+
+  <a href="#reports" class="nav-link">▥ Reports</a>
+  <a href="#settings" class="nav-link">⚙ Settings</a>
+
+  <div class="sidebar-footer">
+    <div>● Demo environment active</div>
+    <div>FraudGuard CRM v2.0</div>
+  </div>
 </aside>
 
-<main class="main-content">
+<main class="main">
+
 <header class="topbar">
-  <div><h1 id="pageTitle">Dashboard</h1><p>Fraud monitoring and financial crime operations</p></div>
-  <div class="user-profile"><div class="avatar">FA</div><div><strong>Fraud Analyst</strong><small>Operations Team</small></div></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <h2>Risk Intelligence</h2>
+  </div>
+
+  <div class="top-actions">
+    <span class="status">● SYSTEM ONLINE</span>
+  </div>
 </header>
 
-<div class="demo-warning">DEMO ENVIRONMENT — All customer and transaction records are fictional.</div>
+<section id="dashboard">
 
-<section class="page active" id="dashboard">
-  <div class="welcome"><div><h2>Fraud Operations Overview</h2><p>Monitor transactions, investigate suspicious activity and manage customer risk.</p></div><button class="primary-btn" onclick="showPage('transactions')">View transactions</button></div>
-  <div class="stats-grid">
-    <div class="stat-card"><span>Total transactions</span><h2 id="totalTransactions">0</h2><small>Transactions monitored</small></div>
-    <div class="stat-card"><span>Flagged transactions</span><h2 id="flaggedTransactions">0</h2><small>Require attention</small></div>
-    <div class="stat-card"><span>Open investigations</span><h2 id="openCases">0</h2><small>Awaiting review</small></div>
-    <div class="stat-card"><span>High-risk transactions</span><h2 id="highRiskTransactions">0</h2><small>Elevated risk exposure</small></div>
+<div class="page-heading">
+  <h1>Fraud Monitoring Dashboard</h1>
+  <p>Monitor transactions, identify suspicious activity and manage investigations.</p>
+</div>
+
+<div style="margin-bottom:20px">
+  <button class="btn" id="newTransaction">+ New Transaction</button>
+</div>
+
+<div class="stats">
+
+  <div class="card">
+    <div class="stat-label">Total Transactions</div>
+    <div class="stat-value blue" id="totalCount">0</div>
+    <div class="stat-note">All recorded transactions</div>
   </div>
-  <div class="content-grid">
-    <div class="panel"><div class="panel-heading"><h3>Recent transactions</h3><button class="text-btn" onclick="showPage('transactions')">View all</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk</th><th>Status</th></tr></thead><tbody id="dashboardTransactions"></tbody></table></div>
+
+  <div class="card">
+    <div class="stat-label">High Risk</div>
+    <div class="stat-value red" id="highCount">0</div>
+    <div class="stat-note">Transactions requiring review</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-label">Under Investigation</div>
+    <div class="stat-value orange" id="investigationCount">0</div>
+    <div class="stat-note">Cases pending review</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-label">Approved</div>
+    <div class="stat-value green" id="approvedCount">0</div>
+    <div class="stat-note">Low-risk transactions</div>
+  </div>
+
+</div>
+
+<div class="section-grid">
+
+  <div class="card">
+    <div class="section-title">
+      <h3>Transaction Overview</h3>
+      <small>Demo analytics</small>
     </div>
-    <div class="panel"><div class="panel-heading"><h3>Risk overview</h3></div><div id="riskOverview" class="risk-overview"></div></div>
-  </div>
-  <div class="panel"><h3>Fraud operations checklist</h3><div class="checklist"><div>✓ Transaction monitoring</div><div>✓ Customer KYC management</div><div>✓ Automated risk scoring</div><div>✓ Investigation management</div><div>✓ Fraud alert prioritisation</div><div>✓ CSV transaction imports</div></div></div>
-</section>
 
-<section class="page" id="transactions">
-  <div class="section-heading"><div><h2>Transaction Monitoring</h2><p>Import, search and review transaction activity.</p></div></div>
-  <div class="panel">
-    <div class="panel-heading"><h3>Import and export transactions</h3></div>
-    <div class="import-grid">
-      <div class="import-box"><h4>1. Download CSV template</h4><p>Use the sample file to prepare your transaction records.</p><button class="secondary-btn" id="downloadTemplateButton">Download CSV template</button></div>
-      <div class="import-box"><h4>2. Import transaction file</h4><p>Select a CSV file prepared using the template columns.</p><input type="file" id="csvFileInput" accept=".csv,text/csv"><button class="primary-btn" id="importCsvButton">Import CSV</button></div>
-      <div class="import-box"><h4>3. Export your records</h4><p>Download the transactions currently stored in this browser.</p><button class="secondary-btn" id="exportCsvButton">Export transactions</button></div>
+    <div class="chart">
+      <div class="bar-group">
+        <div class="bar" style="height:35%"></div>
+        <span>Mon</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:60%"></div>
+        <span>Tue</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:45%"></div>
+        <span>Wed</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:80%"></div>
+        <span>Thu</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:55%"></div>
+        <span>Fri</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:30%"></div>
+        <span>Sat</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar" style="height:70%"></div>
+        <span>Sun</span>
+      </div>
     </div>
-    <div id="importMessage" class="import-message" aria-live="polite">CSV import is ready.</div>
   </div>
-  <div class="panel">
-    <div class="toolbar"><h3>Transaction register</h3><input type="search" id="transactionSearch" placeholder="Search transactions or customers..."></div>
-    <div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>Customer</th><th>Amount</th><th>Average</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead><tbody id="transactionTable"></tbody></table></div>
+
+  <div class="card" id="alerts">
+    <div class="section-title">
+      <h3>Risk Alerts</h3>
+      <small>Latest activity</small>
+    </div>
+
+    <div class="risk-list" id="riskList">
+      <div class="empty">No risk alerts recorded yet.</div>
+    </div>
+  </div>
+
+</div>
+
+</section>
+
+<section id="transactions" class="card table-card">
+  <div class="section-title">
+    <h3>Recent Transactions</h3>
+    <button class="btn btn-secondary" id="refreshBtn">↻ Refresh</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Risk Level</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="transactionTable">
+        <tr>
+          <td colspan="6" class="empty">No transactions yet. Add your first transaction.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="page" id="investigations">
-  <div class="section-heading"><div><h2>Investigation Management</h2><p>Document findings and record investigation outcomes.</p></div></div>
-  <div class="panel"><div class="panel-heading"><h3>Transaction cases</h3></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead><tbody id="investigationTable"></tbody></table></div></div>
-  <div class="panel"><div class="panel-heading"><h3>Saved investigation notes</h3></div><div id="savedInvestigations" class="saved-list"></div></div>
+<section id="investigations" class="card table-card">
+  <div class="section-title">
+    <h3>Investigation Cases</h3>
+    <small>Case management</small>
+  </div>
+  <p class="stat-note">High-risk and flagged transactions appear here for investigation.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Transaction</th>
+          <th>Customer</th>
+          <th>Risk</th>
+          <th>Case Status</th>
+        </tr>
+      </thead>
+      <tbody id="caseTable">
+        <tr><td colspan="5" class="empty">No open investigation cases.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
-<section class="page" id="customers">
-  <div class="section-heading"><div><h2>Customer Management & KYC</h2><p>Maintain customer profiles and monitor verification status.</p></div></div>
-  <div class="stats-grid">
-    <div class="stat-card"><span>Total customers</span><h2 id="customerTotal">0</h2></div>
-    <div class="stat-card"><span>Verified</span><h2 id="customerVerified">0</h2></div>
-    <div class="stat-card"><span>Pending KYC</span><h2 id="customerPending">0</h2></div>
-    <div class="stat-card"><span>High-risk customers</span><h2 id="customerHighRisk">0</h2></div>
+<section id="reports" class="card" style="margin-bottom:20px">
+  <div class="section-title">
+    <h3>Reports</h3>
   </div>
-  <div class="panel"><div class="panel-heading"><h3>Add customer profile</h3></div>
-    <form id="customerForm" class="form-grid">
-      <label>Customer name<input id="customerName" required></label>
-      <label>Customer reference<input id="customerRef" required></label>
-      <label>Contact number<input id="customerContact" required></label>
-      <label>Occupation<input id="customerOccupation" required></label>
-      <label>Source of funds<select id="customerFunds" required><option value="">Select source</option><option>Employment</option><option>Business</option><option>Investments</option><option>Inheritance</option><option>Other</option></select></label>
-      <label>KYC status<select id="customerKYC"><option>Pending</option><option>Verified</option><option>Review Required</option></select></label>
-      <label>Customer risk<select id="customerRisk"><option>Low</option><option>Medium</option><option>High</option></select></label>
-      <div class="form-action"><button class="primary-btn" type="submit">Add customer</button></div>
-    </form>
-  </div>
-  <div class="panel"><div class="toolbar"><h3>Customer records</h3><input type="search" id="customerSearch" placeholder="Search customers..."></div><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Name</th><th>Contact</th><th>Occupation</th><th>Funds</th><th>KYC</th><th>Risk</th></tr></thead><tbody id="customerTable"></tbody></table></div></div>
+  <p class="stat-note">Generate a CSV report of the transactions recorded in this demo.</p>
+  <button class="btn" id="exportBtn" style="margin-top:15px">Export Transactions CSV</button>
 </section>
 
-<section class="page" id="risk-engine">
-  <div class="section-heading"><div><h2>Automated Risk Engine</h2><p>Apply demonstration rules to transaction behaviour.</p></div><button class="primary-btn" id="assessAllButton">Assess all transactions</button></div>
-  <div class="risk-notice">Risk scores are illustrative indicators. They do not prove fraud and require human review.</div>
-  <div class="stats-grid">
-    <div class="stat-card"><span>Assessed</span><h2 id="assessedCount">0</h2></div>
-    <div class="stat-card"><span>High risk</span><h2 id="engineHighCount">0</h2></div>
-    <div class="stat-card"><span>Medium risk</span><h2 id="engineMediumCount">0</h2></div>
-    <div class="stat-card"><span>Low risk</span><h2 id="engineLowCount">0</h2></div>
+<section id="settings" class="card">
+  <div class="section-title">
+    <h3>System Settings</h3>
   </div>
-  <div class="panel"><div class="panel-heading"><h3>Risk assessment results</h3></div><div id="riskResult" class="risk-result">Assess a transaction to see its score.</div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Score</th><th>Risk</th><th>Indicators</th><th>Action</th></tr></thead><tbody id="riskEngineTable"></tbody></table></div></div>
-  <div class="panel"><div class="panel-heading"><h3>Risk scoring rules</h3></div><div class="rules-grid">
-    <div class="rule-item"><strong>+30</strong><span>More than 3 times normal amount</span></div>
-    <div class="rule-item"><strong>+20</strong><span>New beneficiary detected</span></div>
-    <div class="rule-item"><strong>+25</strong><span>5 or more transactions per hour</span></div>
-    <div class="rule-item"><strong>+15</strong><span>Transaction of R50,000 or more</span></div>
-    <div class="rule-item"><strong>+10</strong><span>High-risk customer classification</span></div>
-  </div></div>
+  <p class="stat-note">FraudGuard CRM v2.0</p>
+  <p class="stat-note" style="margin-top:10px">Environment: Demonstration mode</p>
+  <p class="stat-note" style="margin-top:10px">Storage: Browser local storage</p>
 </section>
 
-<section class="page" id="alerts">
-  <div class="section-heading"><div><h2>Fraud Alerts & Prioritisation</h2><p>Review high-risk activity and record alert outcomes.</p></div><button class="primary-btn" id="refreshAlertsButton">Refresh alerts</button></div>
-  <div class="alert-banner"><strong>Alert monitoring centre</strong><p>Alerts are generated from risk assessments with scores of 60 or higher.</p></div>
-  <div class="stats-grid">
-    <div class="stat-card"><span>New alerts</span><h2 id="newAlertCount">0</h2></div>
-    <div class="stat-card"><span>Acknowledged</span><h2 id="acknowledgedAlertCount">0</h2></div>
-    <div class="stat-card"><span>Resolved</span><h2 id="resolvedAlertCount">0</h2></div>
-    <div class="stat-card"><span>Critical alerts</span><h2 id="urgentAlertCount">0</h2></div>
-  </div>
-  <div class="panel"><div class="toolbar"><h3>Alert register</h3><select id="alertFilter"><option value="All">All alerts</option><option>New</option><option>Acknowledged</option><option>Resolved</option></select></div><div class="table-wrap"><table><thead><tr><th>Alert ID</th><th>Transaction</th><th>Score</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
-  <div class="panel"><div class="panel-heading"><h3>Alert details</h3></div><div id="alertDetails" class="alert-empty">Select an alert to view its details.</div></div>
-</section>
+<footer class="footer">
+  FraudGuard CRM © 2026 | Fraud Risk Intelligence Demo
+</footer>
 
-<section class="page" id="reports">
-  <div class="section-heading"><div><h2>Fraud Operations Reports</h2><p>Transaction volumes, exposure and investigation performance.</p></div><button class="primary-btn" id="printReportButton">Print report</button></div>
-  <div class="stats-grid">
-    <div class="stat-card"><span>Total transactions</span><h2 id="reportTotal">0</h2></div>
-    <div class="stat-card"><span>Total transaction value</span><h2 id="reportValue">R0</h2></div>
-    <div class="stat-card"><span>Flagged transactions</span><h2 id="reportFlagged">0</h2></div>
-    <div class="stat-card"><span>High-risk transactions</span><h2 id="reportHigh">0</h2></div>
-    <div class="stat-card"><span>Customers</span><h2 id="reportCustomers">0</h2></div>
-    <div class="stat-card"><span>Investigation notes</span><h2 id="reportCases">0</h2></div>
-  </div>
-  <div class="content-grid">
-    <div class="panel"><div class="panel-heading"><h3>Risk distribution</h3></div><div id="reportRiskSummary" class="report-bars"></div></div>
-    <div class="panel"><div class="panel-heading"><h3>Alert performance</h3></div><div id="reportAlertSummary" class="report-bars"></div></div>
-  </div>
-  <div class="panel"><div class="panel-heading"><h3>Highest-risk transactions</h3></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Score</th><th>Risk</th></tr></thead><tbody id="reportHighRiskTable"></tbody></table></div></div>
-  <div class="panel"><h3>Report information</h3><p>All records are fictional demonstration data stored in this browser. Risk scores are indicators for review, not proof of fraud.</p></div>
-</section>
-
-<footer class="footer">FraudGuard CRM · Portfolio demonstration · Fictional data only</footer>
 </main>
 </div>
 
-<div class="modal" id="investigationModal">
-  <div class="modal-content">
-    <button class="close-btn" id="closeModalButton">×</button>
-    <h2>Review investigation</h2>
-    <div id="caseSummary" class="case-summary"></div>
-    <form id="caseForm">
-      <input type="hidden" id="caseTransactionId">
-      <label>Investigation outcome<select id="caseOutcome" required><option value="">Select outcome</option><option>Pending Review</option><option>Cleared</option><option>Escalated</option><option>Confirmed Suspicious</option></select></label>
-      <label>Investigation notes<textarea id="caseNotes" rows="5" required placeholder="Record checks performed and findings..."></textarea></label>
-      <button type="submit" class="primary-btn">Save investigation</button>
+<!-- NEW TRANSACTION MODAL -->
+
+<div class="modal" id="transactionModal">
+  <div class="modal-box">
+    <h3>New Transaction</h3>
+
+    <form id="transactionForm">
+
+      <div class="form-group">
+        <label for="customer">Customer Name</label>
+        <input id="customer" type="text" required placeholder="Enter customer name">
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Transaction Amount (R)</label>
+        <input id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 15000">
+      </div>
+
+      <div class="form-group">
+        <label for="recipient">Recipient</label>
+        <input id="recipient" type="text" required placeholder="Recipient or account name">
+      </div>
+
+      <div class="form-group">
+        <label for="transactionType">Transaction Type</label>
+        <select id="transactionType">
+          <option>Bank Transfer</option>
+          <option>Card Payment</option>
+          <option>Online Payment</option>
+          <option>Cash Withdrawal</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="risk">Risk Assessment</label>
+        <select id="risk">
+          <option value="Low">Low Risk</option>
+          <option value="Medium">Medium Risk</option>
+          <option value="High">High Risk</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn">Save Transaction</button>
+      </div>
+
     </form>
   </div>
 </div>
-<script src="script.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let transactions = [];
+
+try {
+  transactions = JSON.parse(
+    localStorage.getItem("fraudguard_transactions") || "[]"
+  );
+  if (!Array.isArray(transactions)) transactions = [];
+} catch(error) {
+  transactions = [];
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(
+      "fraudguard_transactions",
+      JSON.stringify(transactions)
+    );
+  } catch(error) {
+    alert("Could not save data in this browser.");
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function money(value) {
+  return "R " + Number(value).toLocaleString("en-ZA", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function riskClass(risk) {
+  if(risk === "High") return "high";
+  if(risk === "Medium") return "medium";
+  return "low";
+}
+
+function renderDashboard() {
+
+  const total = transactions.length;
+
+  const high = transactions.filter(
+    t => t.risk === "High"
+  ).length;
+
+  const investigating = transactions.filter(
+    t => t.status === "Under Review"
+  ).length;
+
+  const approved = transactions.filter(
+    t => t.status === "Approved"
+  ).length;
+
+  $("totalCount").textContent = total;
+  $("highCount").textContent = high;
+  $("investigationCount").textContent = investigating;
+  $("approvedCount").textContent = approved;
+
+  if(total === 0) {
+    $("transactionTable").innerHTML =
+      '<tr><td colspan="6" class="empty">No transactions yet. Add your first transaction.</td></tr>';
+
+    $("riskList").innerHTML =
+      '<div class="empty">No risk alerts recorded yet.</div>';
+
+    $("caseTable").innerHTML =
+      '<tr><td colspan="5" class="empty">No open investigation cases.</td></tr>';
+
+    return;
+  }
+
+  $("transactionTable").innerHTML = transactions.map(t => `
+    <tr>
+      <td>${escapeHTML(t.id)}</td>
+      <td>${escapeHTML(t.customer)}</td>
+      <td>${money(t.amount)}</td>
+      <td><span class="badge ${riskClass(t.risk)}">${escapeHTML(t.risk)}</span></td>
+      <td>${escapeHTML(t.status)}</td>
+      <td><button class="action-link" data-id="${escapeHTML(t.id)}">View</button></td>
+    </tr>
+  `).join("");
+
+  const alerts = transactions.filter(
+    t => t.risk === "High" || t.risk === "Medium"
+  );
+
+  $("riskList").innerHTML = alerts.length
+    ? alerts.slice(-5).reverse().map(t => `
+      <div class="risk-item">
+        <div>
+          <strong>${escapeHTML(t.customer)}</strong>
+          <small>${escapeHTML(t.id)} · ${money(t.amount)}</small>
+        </div>
+        <span class="badge ${riskClass(t.risk)}">${escapeHTML(t.risk)}</span>
+      </div>
+    `).join("")
+    : '<div class="empty">No risk alerts recorded.</div>';
+
+  const cases = transactions.filter(
+    t => t.status === "Under Review"
+  );
+
+  $("caseTable").innerHTML = cases.length
+    ? cases.map(t => `
+      <tr>
+        <td>CASE-${escapeHTML(t.id)}</td>
+        <td>${escapeHTML(t.id)}</td>
+        <td>${escapeHTML(t.customer)}</td>
+        <td><span class="badge ${riskClass(t.risk)}">${escapeHTML(t.risk)}</span></td>
+        <td>${escapeHTML(t.status)}</td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5" class="empty">No open investigation cases.</td></tr>';
+}
+
+function openModal() {
+  $("transactionModal").classList.add("show");
+}
+
+function closeModal() {
+  $("transactionModal").classList.remove("show");
+}
+
+$("newTransaction").addEventListener("click", openModal);
+$("cancelBtn").addEventListener("click", closeModal);
+
+$("transactionModal").addEventListener("click", event => {
+  if(event.target === $("transactionModal")) closeModal();
+});
+
+$("transactionForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const customer = $("customer").value.trim();
+  const amount = Number($("amount").value);
+  const recipient = $("recipient").value.trim();
+  const risk = $("risk").value;
+
+  if(!customer || !recipient || !Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter valid transaction details.");
+    return;
+  }
+
+  const id = "FG" + Date.now().toString().slice(-9);
+
+  transactions.push({
+    id,
+    customer,
+    amount,
+    recipient,
+    type:$("transactionType").value,
+    risk,
+    status:risk === "High" ? "Under Review" : "Approved",
+    date:new Date().toISOString()
+  });
+
+  saveData();
+  renderDashboard();
+  $("transactionForm").reset();
+  closeModal();
+
+  alert("Transaction saved successfully.");
+});
+
+$("transactionTable").addEventListener("click", event => {
+  const button = event.target.closest("[data-id]");
+  if(!button) return;
+
+  const transaction = transactions.find(
+    t => t.id === button.dataset.id
+  );
+
+  if(!transaction) return;
+
+  alert(
+    "Transaction: " + transaction.id +
+    "\nCustomer: " + transaction.customer +
+    "\nAmount: " + money(transaction.amount) +
+    "\nRecipient: " + transaction.recipient +
+    "\nType: " + transaction.type +
+    "\nRisk: " + transaction.risk +
+    "\nStatus: " + transaction.status
+  );
+});
+
+$("refreshBtn").addEventListener("click", () => {
+  renderDashboard();
+});
+
+$("exportBtn").addEventListener("click", () => {
+  if(!transactions.length) {
+    alert("There are no transactions to export.");
+    return;
+  }
+
+  const headers = [
+    "Transaction ID",
+    "Customer",
+    "Amount",
+    "Recipient",
+    "Type",
+    "Risk",
+    "Status",
+    "Date"
+  ];
+
+  const rows = transactions.map(t => [
+    t.id,
+    t.customer,
+    t.amount,
+    t.recipient,
+    t.type,
+    t.risk,
+    t.status,
+    t.date
+  ]);
+
+  const csv = [headers,...rows].map(row =>
+    row.map(value =>
+      '"' + String(value).replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "FraudGuard-Transactions.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+$("menuBtn").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav-link").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    link.classList.add("active");
+    $("sidebar").classList.remove("open");
+  });
+});
+
+renderDashboard();
+</script>
+
 </body>
 </html>
