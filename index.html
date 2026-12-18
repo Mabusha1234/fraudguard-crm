@@ -4,18 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FraudGuard CRM v6.0</title>
+<title>FraudGuard CRM v8.0</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--nav:#111c32;--nav2:#1c2b49;--text:#182238;--muted:#778198;--line:#e7eaf1;--blue:#4169e1;--blue2:#edf1ff;--green:#15966b;--red:#dc4b58;--orange:#d78a28;--shadow:0 8px 25px #1725440b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}button:hover{filter:brightness(.95)}button.secondary{background:#edf0f6;color:#35415a}button.danger{background:#fff0f1;color:var(--red)}button.success{background:#e7f7f0;color:var(--green)}button.small{padding:7px 10px;font-size:12px}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--nav);color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5}.brand{font-size:21px;font-weight:800;padding:5px 10px 25px;letter-spacing:.2px}.brand span{color:#80a0ff}.brand small{display:block;color:#98a5bc;font-size:10px;font-weight:500;letter-spacing:2px;margin-top:5px}.nav-label{font-size:10px;color:#7786a2;text-transform:uppercase;letter-spacing:1.4px;padding:15px 10px 8px}.nav-btn{width:100%;text-align:left;background:transparent;color:#b9c4d8;margin:3px 0;padding:12px;border-radius:8px;font-weight:500}.nav-btn.active,.nav-btn:hover{background:var(--nav2);color:white}.nav-btn span{display:inline-block;width:25px}.sidebar-foot{font-size:11px;color:#8492aa;padding:20px 10px;line-height:1.6}.main{margin-left:245px;width:calc(100% - 245px);padding:28px 32px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}.topbar h1{font-size:25px;margin:0}.topbar p{margin:6px 0 0;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}.user-pill{background:white;border:1px solid var(--line);border-radius:20px;padding:9px 13px;font-size:12px}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:18px}.stat .label{color:var(--muted);font-size:12px}.stat .number{font-size:27px;font-weight:800;margin:10px 0 5px}.stat .hint{font-size:11px;color:var(--muted)}.panel{padding:19px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{max-width:230px}.field,input,select,textarea{border:1px solid #dfe4ed;border-radius:8px;padding:10px 11px;background:white;color:var(--text);width:100%;min-width:0}.field:focus,input:focus,select:focus,textarea:focus{outline:2px solid #dce4ff;border-color:#8298ee}textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#59657a}.form-group.full{grid-column:1/-1}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;color:#778198;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#fafbfe}th,td{padding:13px 11px;border-bottom:1px solid var(--line);vertical-align:middle}td{font-size:12px}tbody tr:hover{background:#fafbff}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}.high,.critical{background:#ffebed;color:#c83b49}.medium{background:#fff3df;color:#a96c12}.low,.resolved,.verified{background:#e6f7ef;color:#13815c}.open{background:#edf1ff;color:#4564c5}.review{background:#fff3df;color:#a96c12}.pending{background:#f0edff;color:#7456b9}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:11px;padding:7px 9px}.empty{text-align:center;padding:30px;color:var(--muted)}.bar{height:8px;background:#edf0f5;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:10px}.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{padding:14px;border:1px solid var(--line);border-radius:10px}.quick strong{display:block;font-size:20px;margin-bottom:5px}.timeline{border-left:2px solid #dce4fa;margin:10px 0 10px 8px;padding-left:18px}.event{position:relative;margin:0 0 18px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue);left:-24px;top:4px}.event strong{font-size:12px}.event p{margin:5px 0;color:#59657a;font-size:12px;line-height:1.5}.event small{color:var(--muted);font-size:10px}.modal-backdrop{display:none;position:fixed;inset:0;background:#10192b99;z-index:20;align-items:center;justify-content:center;padding:15px}.modal-backdrop.show{display:flex}.modal{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:15px;padding:22px;box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:19px;margin:0}.close{background:#f0f2f7;color:#35415a;padding:7px 11px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.section-title{font-weight:800;font-size:13px;margin:20px 0 10px}.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.profile-field{background:#f7f8fb;padding:12px;border-radius:8px;overflow-wrap:anywhere}.profile-field small{display:block;color:var(--muted);margin-bottom:5px}.profile-field strong{font-size:12px}.notice{padding:12px;background:#edf2ff;color:#425b9f;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:14px}.mobile-menu{display:none}.chart-bars{display:flex;align-items:end;gap:10px;height:140px;padding:15px 5px 0}.chart-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:6px}.chart-col i{display:block;background:#7891ec;border-radius:5px 5px 0 0;min-height:4px}.chart-col small{font-size:10px;color:var(--muted)}.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.risk-reason{padding:9px 11px;background:#f7f8fb;border-radius:7px;margin:6px 0;font-size:12px;line-height:1.5}.risk-score{font-size:30px;font-weight:800}.risk-meter{height:12px;background:#edf0f5;border-radius:10px;overflow:hidden;margin:10px 0 14px}.risk-meter span{display:block;height:100%;border-radius:10px}.engine-tag{font-size:10px;background:#edf1ff;color:#4564c5;padding:5px 8px;border-radius:15px}
+:root{--bg:#f4f6fb;--panel:#fff;--nav:#111c32;--nav2:#1c2b49;--text:#182238;--muted:#778198;--line:#e7eaf1;--blue:#4169e1;--green:#15966b;--red:#dc4b58;--orange:#d78a28;--shadow:0 8px 25px #1725440b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#edf0f6;color:#35415a}
+button.danger{background:#fff0f1;color:var(--red)}
+button.success{background:#e7f7f0;color:var(--green)}
+button.warning{background:#fff3df;color:#9a6514}
+button.small{padding:7px 10px;font-size:12px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--nav);color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5}
+.brand{font-size:21px;font-weight:800;padding:5px 10px 25px}
+.brand span{color:#80a0ff}
+.brand small{display:block;color:#98a5bc;font-size:10px;font-weight:500;letter-spacing:2px;margin-top:5px}
+.nav-label{font-size:10px;color:#7786a2;text-transform:uppercase;letter-spacing:1.4px;padding:15px 10px 8px}
+.nav-btn{width:100%;text-align:left;background:transparent;color:#b9c4d8;margin:3px 0;padding:12px;font-weight:500}
+.nav-btn.active,.nav-btn:hover{background:var(--nav2);color:white}
+.nav-btn span{display:inline-block;width:25px}
+.sidebar-foot{font-size:11px;color:#8492aa;padding:20px 10px;line-height:1.6}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
+.topbar h1{font-size:25px;margin:0}
+.topbar p{margin:6px 0 0;color:var(--muted)}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.user-pill{background:white;border:1px solid var(--line);border-radius:20px;padding:9px 13px;font-size:12px}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.stat{padding:18px}.stat .label{color:var(--muted);font-size:12px}
+.stat .number{font-size:27px;font-weight:800;margin:10px 0 5px}
+.stat .hint{font-size:11px;color:var(--muted)}
+.panel{padding:19px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{max-width:230px}
+input,select,textarea{border:1px solid #dfe4ed;border-radius:8px;padding:10px 11px;background:white;color:var(--text);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #dce4ff;border-color:#8298ee}
+textarea{min-height:85px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#59657a}
+.form-group.full{grid-column:1/-1}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th{text-align:left;color:#778198;font-size:11px;text-transform:uppercase;background:#fafbfe}
+th,td{padding:13px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+td{font-size:12px}tbody tr:hover{background:#fafbff}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.high,.critical,.escalated{background:#ffebed;color:#c83b49}
+.medium,.under-review{background:#fff3df;color:#a96c12}
+.low,.resolved,.verified,.completed{background:#e6f7ef;color:#13815c}
+.open{background:#edf1ff;color:#4564c5}
+.pending{background:#f0edff;color:#7456b9}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.actions button{font-size:11px;padding:7px 9px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.bar{height:8px;background:#edf0f5;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:10px}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.profile-field{background:#f7f8fb;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.profile-field small{display:block;color:var(--muted);margin-bottom:5px}
+.profile-field strong{font-size:12px}
+.notice{padding:12px;background:#edf2ff;color:#425b9f;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.mobile-menu{display:none}
+.chart-bars{display:flex;align-items:end;gap:10px;height:140px;padding:15px 5px 0}
+.chart-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:6px}
+.chart-col i{display:block;background:#7891ec;border-radius:5px 5px 0 0;min-height:4px}
+.chart-col small{font-size:10px;color:var(--muted)}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+.risk-reason{padding:9px 11px;background:#f7f8fb;border-radius:7px;margin:6px 0;font-size:12px;line-height:1.5}
+.risk-score{font-size:30px;font-weight:800}
+.risk-meter{height:12px;background:#edf0f5;border-radius:10px;overflow:hidden;margin:10px 0 14px}
+.risk-meter span{display:block;height:100%;border-radius:10px}
+.engine-tag{font-size:10px;background:#edf1ff;color:#4564c5;padding:5px 8px;border-radius:15px}
+.check-row{display:flex;gap:9px;align-items:flex-start;padding:10px;background:#f7f8fb;border-radius:8px;margin:6px 0;font-size:12px}
+.check-row input{width:auto;margin-top:2px}
+.case-banner{padding:14px;border-radius:10px;background:#f7f8fb;margin-bottom:12px}
+.evidence-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#f7f8fb;border-radius:8px;margin:7px 0}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10192b99;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop.show{display:flex}
+.modal{background:white;width:min(850px,100%);max-height:92vh;overflow:auto;border-radius:15px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:19px;margin:0}
+.close{background:#f0f2f7;color:#35415a;padding:7px 11px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.section-title{font-weight:800;font-size:13px;margin:20px 0 10px}
+.timeline{border-left:2px solid #dce4fa;margin:10px 0 10px 8px;padding-left:18px}
+.event{position:relative;margin:0 0 18px}
+.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue);left:-24px;top:4px}
+.event p{margin:5px 0;color:#59657a;font-size:12px;line-height:1.5}
+.event small{color:var(--muted);font-size:10px}
+.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#111c32,#263b65);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{background:white;border-radius:16px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px #0004}
+.login-card h1{margin:0 0 5px;font-size:25px}
+.login-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.login-card .form-group{margin:16px 0}
+.login-card button{width:100%}
+#connectionStatus{font-size:11px;border-radius:20px;padding:7px 10px;background:#fff3df;color:#9a6514}
+#toast{position:fixed;bottom:18px;right:18px;z-index:200;background:#172544;color:white;padding:13px 17px;border-radius:9px;max-width:90%;display:none;box-shadow:0 8px 30px #0003}
+#toast.error{background:#a52c3b}
 @media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px 18px}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:17px 13px}.mobile-menu{display:inline-block}.topbar h1{font-size:20px}.topbar{align-items:flex-start}.user-pill{display:none}.two-col{grid-template-columns:1fr}.cards{gap:9px}.stat{padding:13px}.stat .number{font-size:23px}.panel{padding:14px}.form-grid,.profile-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.top-actions{gap:5px}.top-actions button{padding:9px}.toolbar input,.toolbar select{max-width:none;flex:1 1 140px}}
+@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:17px 13px}.mobile-menu{display:inline-block}.topbar h1{font-size:20px}.topbar{align-items:flex-start}.user-pill{display:none}.two-col{grid-template-columns:1fr}.cards{gap:9px}.stat{padding:13px}.stat .number{font-size:23px}.panel{padding:14px}.form-grid,.profile-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.toolbar input,.toolbar select{max-width:none;flex:1 1 140px}}
 </style>
 </head>
 <body>
-<div class="app">
+
+<div class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <h1>◈ Fraud<span style="color:#4169e1">Guard</span></h1>
+  <p>Fraud Operations CRM · v8.0</p>
+  <div class="notice">Sign in using the analyst account you created in Supabase.</div>
+  <form id="loginForm">
+   <div class="form-group"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Analyst email"></div>
+   <div class="form-group"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"></div>
+   <button id="loginButton" type="submit">Sign in securely</button>
+  </form>
+  <p id="loginError" style="color:#dc4b58"></p>
+  <p style="font-size:11px">Demo environment · Fictional customer records only.</p>
+ </div>
+</div>
+
+<div class="app" id="app" style="display:none">
 <aside class="sidebar" id="sidebar">
- <div class="brand">◈ Fraud<span>Guard</span><small>FRAUD OPERATIONS CRM · v6.0</small></div>
+ <div class="brand">◈ Fraud<span>Guard</span><small>FRAUD OPERATIONS CRM · v8.0</small></div>
  <div class="nav-label">Workspace</div>
  <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
  <button class="nav-btn" data-page="transactions"><span>⇄</span>Transactions</button>
@@ -28,79 +147,129 @@
  <button class="nav-btn" data-page="settings"><span>⚙</span>Settings</button>
  <div class="sidebar-foot">FraudGuard demonstration environment.<br>All customer records are fictional.</div>
 </aside>
+
 <main class="main">
- <header class="topbar">
-  <div style="display:flex;gap:10px;align-items:center">
-   <button class="mobile-menu secondary" onclick="toggleMenu()">☰</button>
-   <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Fraud operations overview and monitoring.</p></div>
-  </div>
-  <div class="top-actions"><span class="user-pill">● Demo Analyst</span><button onclick="openCaseForm()">+ New Case</button></div>
- </header>
+<header class="topbar">
+ <div style="display:flex;gap:10px;align-items:center">
+  <button class="mobile-menu secondary" onclick="toggleMenu()">☰</button>
+  <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Fraud operations overview and monitoring.</p></div>
+ </div>
+ <div class="top-actions">
+  <span id="connectionStatus">Connecting...</span>
+  <span class="user-pill" id="analystLabel">Analyst</span>
+  <button onclick="openCaseForm()">+ New Case</button>
+  <button class="secondary small" onclick="logout()">Sign out</button>
+ </div>
+</header>
 
- <section class="page active" id="dashboard">
-  <div class="cards" id="dashboardStats"></div>
-  <div class="two-col">
-   <div class="panel"><div class="panel-head"><h3>Transaction monitoring</h3><button class="secondary small" onclick="showPage('transactions')">View transactions</button></div><div id="dashboardChart"></div></div>
-   <div class="panel"><div class="panel-head"><h3>Risk distribution</h3></div><div id="riskDistribution"></div></div>
-  </div>
-  <div class="panel"><div class="panel-head"><h3>Recent investigations</h3><button class="secondary small" onclick="showPage('investigations')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Customer</th><th>Priority</th><th>Assigned analyst</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentCases"></tbody></table></div></div>
- </section>
+<section class="page active" id="dashboard">
+ <div class="cards" id="dashboardStats"></div>
+ <div class="two-col">
+  <div class="panel"><div class="panel-head"><h3>Transaction monitoring</h3><button class="secondary small" onclick="showPage('transactions')">View transactions</button></div><div id="dashboardChart"></div></div>
+  <div class="panel"><div class="panel-head"><h3>Risk distribution</h3></div><div id="riskDistribution"></div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><h3>Recent investigations</h3><button class="secondary small" onclick="showPage('investigations')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Customer</th><th>Priority</th><th>Analyst</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentCases"></tbody></table></div></div>
+</section>
 
- <section class="page" id="transactions">
-  <div class="panel"><div class="panel-head"><h3>Transaction monitoring</h3><button onclick="openTransactionForm()">+ Add transaction</button></div>
-   <div class="notice"><strong>Automatic risk engine:</strong> Every transaction is assessed against the customer's transaction history, beneficiary history, activity frequency, customer risk profile and KYC status.</div>
-   <div class="toolbar"><input id="transactionSearch" placeholder="Search transactions..." oninput="renderTransactions()"><select id="transactionRiskFilter" onchange="renderTransactions()"><option value="">All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select><select id="transactionStatusFilter" onchange="renderTransactions()"><option value="">All review statuses</option><option value="Pending">Pending</option><option value="Reviewed">Reviewed</option></select></div>
-   <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Type</th><th>Risk score</th><th>Risk</th><th>Review</th><th>Actions</th></tr></thead><tbody id="transactionTable"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="transactions">
+ <div class="panel">
+  <div class="panel-head"><h3>Transaction monitoring</h3><button onclick="openTransactionForm()">+ Add transaction</button></div>
+  <div class="notice"><strong>Automatic risk engine:</strong> Transaction history, beneficiary history, activity frequency, customer risk profile and KYC status.</div>
+  <div class="toolbar"><input id="transactionSearch" placeholder="Search transactions..." oninput="renderTransactions()"><select id="transactionRiskFilter" onchange="renderTransactions()"><option value="">All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select><select id="transactionStatusFilter" onchange="renderTransactions()"><option value="">All review statuses</option><option value="Pending">Pending</option><option value="Reviewed">Reviewed</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Type</th><th>Risk score</th><th>Risk</th><th>Review</th><th>Actions</th></tr></thead><tbody id="transactionTable"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="customers">
-  <div class="panel"><div class="panel-head"><h3>Customer database <span class="muted" id="customerCount"></span></h3><button onclick="openCustomerForm()">+ Add customer</button></div>
-   <div class="toolbar"><input id="customerSearch" placeholder="Search name, ID or email..." oninput="renderCustomers()"><select id="customerTypeFilter" onchange="renderCustomers()"><option value="">All customer types</option><option>Personal</option><option>Business</option></select><select id="customerKycFilter" onchange="renderCustomers()"><option value="">All KYC statuses</option><option>Verified</option><option>Pending</option><option>Review Required</option></select></div>
-   <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Type</th><th>KYC</th><th>Risk</th><th>Linked transactions</th><th>Action</th></tr></thead><tbody id="customerTable"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="customers">
+ <div class="panel">
+  <div class="panel-head"><h3>Customer database <span class="muted" id="customerCount"></span></h3><button onclick="openCustomerForm()">+ Add customer</button></div>
+  <div class="toolbar"><input id="customerSearch" placeholder="Search name, ID or email..." oninput="renderCustomers()"><select id="customerTypeFilter" onchange="renderCustomers()"><option value="">All customer types</option><option>Personal</option><option>Business</option></select><select id="customerKycFilter" onchange="renderCustomers()"><option value="">All KYC statuses</option><option>Verified</option><option>Pending</option><option>Review Required</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Type</th><th>KYC</th><th>Risk</th><th>Linked transactions</th><th>Action</th></tr></thead><tbody id="customerTable"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="investigations">
-  <div class="cards" id="caseStats"></div>
-  <div class="panel"><div class="panel-head"><h3>Investigation management</h3><button onclick="openCaseForm()">+ Create investigation</button></div>
-   <div class="toolbar"><input id="caseSearch" placeholder="Search case, customer or analyst..." oninput="renderCases()"><select id="caseStatusFilter" onchange="renderCases()"><option value="">All statuses</option><option>Open</option><option>Under Review</option><option>Resolved</option></select><select id="casePriorityFilter" onchange="renderCases()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
-   <div class="table-wrap"><table><thead><tr><th>Case ID</th><th>Customer</th><th>Transaction</th><th>Priority</th><th>Assigned analyst</th><th>Status</th><th>Updated</th><th>Workspace</th></tr></thead><tbody id="caseTable"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="investigations">
+ <div class="cards" id="caseStats"></div>
+ <div class="panel">
+  <div class="panel-head"><h3>Investigation management</h3><button onclick="openCaseForm()">+ Create investigation</button></div>
+  <div class="toolbar"><input id="caseSearch" placeholder="Search case, customer or analyst..." oninput="renderCases()"><select id="caseStatusFilter" onchange="renderCases()"><option value="">All statuses</option><option>Open</option><option>Under Review</option><option>Escalated</option><option>Resolved</option></select><select id="casePriorityFilter" onchange="renderCases()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Case ID</th><th>Customer</th><th>Transaction</th><th>Priority</th><th>Analyst</th><th>Status</th><th>Updated</th><th>Workspace</th></tr></thead><tbody id="caseTable"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="alerts">
-  <div class="panel"><div class="panel-head"><h3>Risk alerts</h3><span class="muted">Transactions requiring attention</span></div><div class="notice">Alerts include the specific risk rules that contributed to each transaction's score. A flag is an indication for human review, not proof of fraud.</div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk score</th><th>Risk reasons</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
- </section>
+<section class="page" id="alerts">
+ <div class="panel"><div class="panel-head"><h3>Risk alerts</h3><span class="muted">Transactions requiring attention</span></div>
+ <div class="notice">Alerts are indicators for human review, not proof of fraud.</div>
+ <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk score</th><th>Risk reasons</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
+</section>
 
- <section class="page" id="audit">
-  <div class="panel"><div class="panel-head"><h3>System audit trail</h3><button onclick="exportCSV('audit')">Export audit CSV</button></div>
-   <div class="notice">This demonstration audit trail records activity inside this browser. It is not a tamper-proof or compliance-certified audit system.</div>
-   <div class="toolbar"><input id="auditSearch" placeholder="Search action, analyst or record..." oninput="renderAudit()"><select id="auditEntityFilter" onchange="renderAudit()"><option value="">All record types</option><option>Case</option><option>Customer</option><option>Transaction</option><option>System</option></select></div>
-   <div class="table-wrap"><table><thead><tr><th>Date and time</th><th>Action</th><th>Record type</th><th>Record ID</th><th>Details</th><th>Analyst</th></tr></thead><tbody id="auditTable"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="audit">
+ <div class="panel"><div class="panel-head"><h3>System audit trail</h3><button onclick="exportCSV('audit')">Export audit CSV</button></div>
+ <div class="notice">Audit events are stored in the Supabase database. This demonstration is not a certified tamper-proof compliance system.</div>
+ <div class="toolbar"><input id="auditSearch" placeholder="Search action, analyst or record..." oninput="renderAudit()"><select id="auditEntityFilter" onchange="renderAudit()"><option value="">All record types</option><option>Case</option><option>Customer</option><option>Transaction</option><option>System</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>Date and time</th><th>Action</th><th>Record type</th><th>Record ID</th><th>Details</th><th>Analyst</th></tr></thead><tbody id="auditTable"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="reports">
-  <div class="cards" id="reportStats"></div>
-  <div class="panel"><div class="panel-head"><h3>Export your data</h3></div><p class="muted">Download records as CSV files for portfolio demonstrations and analysis.</p><div class="actions"><button onclick="exportCSV('customers')">Export customers</button><button onclick="exportCSV('transactions')">Export transactions</button><button onclick="exportCSV('cases')">Export investigations</button><button onclick="exportCSV('audit')">Export audit trail</button></div></div>
- </section>
+<section class="page" id="reports">
+ <div class="cards" id="reportStats"></div>
+ <div class="panel"><div class="panel-head"><h3>Investigation outcomes</h3></div><div id="outcomeStats"></div></div>
+ <div class="panel"><div class="panel-head"><h3>Export your data</h3></div><p class="muted">Download records as CSV files.</p><div class="actions"><button onclick="exportCSV('customers')">Export customers</button><button onclick="exportCSV('transactions')">Export transactions</button><button onclick="exportCSV('cases')">Export investigations</button><button onclick="exportCSV('audit')">Export audit trail</button></div></div>
+</section>
 
- <section class="page" id="settings">
-  <div class="panel"><h3>FraudGuard environment</h3><div class="notice">FraudGuard is a front-end portfolio demonstration. Data is stored in this browser using localStorage. It does not connect to a real bank, identity provider or fraud detection network.</div><div class="profile-grid"><div class="profile-field"><small>Version</small><strong>6.0 – Intelligent Risk Engine</strong></div><div class="profile-field"><small>Customer target</small><strong>100 fictional customer profiles</strong></div><div class="profile-field"><small>Storage</small><strong>Browser localStorage</strong></div><div class="profile-field"><small>Risk engine</small><strong>Rule-based · Explainable scoring</strong></div></div><div class="section-title">Risk engine rules</div><div class="risk-reason">Transaction amount at least 3× historical average: +30 points.</div><div class="risk-reason">Transaction amount at least R50,000: +25 points; at least R20,000: +15 points.</div><div class="risk-reason">New beneficiary compared with previous transactions: +20 points.</div><div class="risk-reason">Multiple transactions within a rolling 24-hour window: +10 to +30 points.</div><div class="risk-reason">Customer risk profile: +10 or +20 points depending on profile score.</div><div class="risk-reason">KYC not verified: +10 points.</div><p class="footer-note">Scores are capped at 100. High risk: 75–100. Medium risk: 40–74. Low risk: 0–39. These are illustrative demonstration rules, not a validated banking model.</p><div class="section-title">Database tools</div><div class="actions"><button class="secondary" onclick="exportBackup()">Download full backup</button><button class="danger" onclick="resetData()">Reset demo database</button></div><p class="footer-note">Resetting replaces the current local demo database with fresh fictional sample data. Download a backup first if you want to preserve your current changes.</p></div>
- </section>
+<section class="page" id="settings">
+ <div class="panel"><h3>FraudGuard environment</h3>
+ <div class="notice">v8.0 uses Supabase authentication and central database storage. Local browser storage is retained as a recovery copy.</div>
+ <div class="profile-grid">
+ <div class="profile-field"><small>Version</small><strong>8.0 – Backend integration</strong></div>
+ <div class="profile-field"><small>Database</small><strong>Supabase PostgreSQL</strong></div>
+ <div class="profile-field"><small>Authentication</small><strong>Supabase Auth</strong></div>
+ <div class="profile-field"><small>Data synchronisation</small><strong id="syncDescription">Waiting for connection</strong></div>
+ </div>
+ <div class="section-title">Risk engine rules</div>
+ <div class="risk-reason">Transaction amount at least 3× historical average: +30 points.</div>
+ <div class="risk-reason">Transaction amount at least R50,000: +25 points; at least R20,000: +15 points.</div>
+ <div class="risk-reason">New beneficiary: +20 points.</div>
+ <div class="risk-reason">Multiple transactions within 24 hours: +10 to +30 points.</div>
+ <div class="risk-reason">Customer risk profile: +10 or +20 points.</div>
+ <div class="risk-reason">KYC not verified: +10 points.</div>
+ <p class="footer-note">Scores capped at 100. High: 75–100. Medium: 40–74. Low: 0–39. Illustrative rules, not a validated banking model.</p>
+ <div class="section-title">Database tools</div>
+ <div class="actions"><button class="secondary" onclick="exportBackup()">Download full backup</button><button class="secondary" onclick="syncNow()">Synchronise now</button></div>
+ <p class="footer-note">The reset function is intentionally disabled in the connected version to prevent accidental deletion of your database.</p>
+ </div>
+</section>
 </main>
 </div>
 
 <div class="modal-backdrop" id="formBackdrop" onclick="backdropClose(event,'formBackdrop')"><div class="modal"><div class="modal-head"><h2 id="formTitle">Add record</h2><button class="close" onclick="closeModal('formBackdrop')">✕</button></div><div id="formContent"></div></div></div>
-<div class="modal-backdrop" id="workspaceBackdrop" onclick="backdropClose(event,'workspaceBackdrop')"><div class="modal"><div class="modal-head"><div><h2 id="workspaceTitle">Investigation workspace</h2><small class="muted" id="workspaceSub"></small></div><button class="close" onclick="closeModal('workspaceBackdrop')">✕</button></div><div id="workspaceContent"></div></div></div>
+<div class="modal-backdrop" id="workspaceBackdrop" onclick="backdropClose(event,'workspaceBackdrop')"><div class="modal"><div class="modal-head"><div><h2 id="workspaceTitle">Workspace</h2><small class="muted" id="workspaceSub"></small></div><button class="close" onclick="closeModal('workspaceBackdrop')">✕</button></div><div id="workspaceContent"></div></div></div>
+<div id="toast"></div>
 
 <script>
 "use strict";
+
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://qxmupehdyophvbbiwaal.supabase.co";
+const SUPABASE_KEY="sb_publishable_jmr-NQjD3vxE3sLbdItjzA_CdUKQM8k";
 const STORAGE_KEY="fraudguard_v3_database";
+const TABLES={
+ customers:"customers",
+ transactions:"transactions",
+ cases:"cases",
+ auditLog:"audit_logs"
+};
 const ANALYSTS=["Demo Analyst","Senior Fraud Analyst","KYC Review Team","Investigation Team","Risk Operations"];
 let db;
+let supabase;
+let currentUser=null;
 let activeCaseId=null;
+let cloudReady=false;
+let syncTimer=null;
+let syncing=false;
+let saveQueued=false;
+let toastTimer=null;
+
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=value=>"R "+Number(value||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -110,6 +279,25 @@ const makeId=(prefix,list)=>{let id;do{id=prefix+Math.random().toString(36).slic
 const riskLevel=score=>Number(score)>=75?"High":Number(score)>=40?"Medium":"Low";
 const pill=value=>`<span class="pill ${String(value||"").toLowerCase().replace(/\s+/g,"-")}">${esc(value||"—")}</span>`;
 
+function notify(message,error=false){
+ const el=$("toast");
+ el.textContent=message;
+ el.className=error?"error":"";
+ el.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.display="none",4500);
+}
+function setConnection(text,ok=false){
+ $("connectionStatus").textContent=text;
+ $("connectionStatus").style.background=ok?"#e6f7ef":"#fff3df";
+ $("connectionStatus").style.color=ok?"#13815c":"#9a6514";
+ $("syncDescription").textContent=text;
+}
+function analystName(){
+ return currentUser?.email||"Authenticated Analyst";
+}
+
+/* SAMPLE DATA */
 function sampleData(){
  const customers=[
  {id:"CUS1001",name:"Thabo Mokoena",email:"thabo.m@example.test",phone:"071 000 1001",accountType:"Personal",accountNumber:"****1001",kyc:"Verified",risk:"Low",riskScore:18,riskReason:"Normal account activity",occupation:"Teacher",identificationType:"South African ID",verificationDate:"2026-02-12",createdDate:"2026-02-12"},
@@ -129,24 +317,41 @@ function sampleData(){
  ],auditLog:[]};
 }
 
-function audit(action,entityType,entityId,details,analyst="Demo Analyst"){
- db.auditLog=db.auditLog||[];
- db.auditLog.unshift({id:makeId("AUD",db.auditLog),action,entityType,entityId,details,analyst,timestamp:dateNow()});
- if(db.auditLog.length>3000)db.auditLog.length=3000;
+/* LOCAL DATA */
+function loadData(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(parsed&&Array.isArray(parsed.customers)&&Array.isArray(parsed.transactions)&&Array.isArray(parsed.cases))return parsed;
+  }
+ }catch(e){console.warn(e)}
+ return sampleData();
+}
+function saveData(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
+ catch(e){notify("Local storage unavailable. Download a backup.",true)}
+ if(cloudReady){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncToCloud(),1200);
+ }
 }
 function migrate(){
- db.customers=db.customers||[];db.transactions=db.transactions||[];db.cases=db.cases||[];db.auditLog=db.auditLog||[];
+ db.customers=db.customers||[];
+ db.transactions=db.transactions||[];
+ db.cases=db.cases||[];
+ db.auditLog=db.auditLog||[];
  db.cases.forEach(c=>{
   if(!c.createdAt)c.createdAt=dateNow();
   if(!c.updatedAt)c.updatedAt=c.createdAt;
   if(!Array.isArray(c.evidence))c.evidence=[];
-  if(!Array.isArray(c.activity))c.activity=[{id:makeId("ACT",[]),action:"Case imported into v6.0",details:c.notes||"Existing investigation record migrated.",analyst:c.analyst||"Demo Analyst",date:c.createdAt}];
+  if(!Array.isArray(c.activity))c.activity=[];
+  if(!Array.isArray(c.checklist))c.checklist=[];
+  if(!c.outcome)c.outcome="";
+  if(!c.closureReason)c.closureReason="";
+  if(!c.escalationReason)c.escalationReason="";
+  if(typeof c.escalated!=="boolean")c.escalated=c.status==="Escalated";
  });
-}
-function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
-function loadData(){
- try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)return JSON.parse(saved)}catch(e){console.warn("Could not load saved data",e)}
- return sampleData();
 }
 function expandCustomerDatabase(){
  const existing=new Set(db.customers.map(c=>c.id));
@@ -178,112 +383,210 @@ function expandCustomerDatabase(){
 function getCustomer(id){return db.customers.find(c=>c.id===id)}
 function getTransaction(id){return db.transactions.find(t=>t.id===id)}
 function getCase(id){return db.cases.find(c=>c.id===id)}
-function recordCaseActivity(c,action,details,analyst){
- c.activity=c.activity||[];c.activity.unshift({id:makeId("ACT",c.activity),action,details,analyst:analyst||"Demo Analyst",date:dateNow()});c.updatedAt=dateNow();
- audit(action,"Case",c.id,details,analyst||"Demo Analyst");saveData();
+
+/* SUPABASE DATABASE ADAPTER
+   Each operational record is stored as:
+   { id: text, data: jsonb, updated_at: timestamptz }
+*/
+function tableRows(table){
+ if(table==="customers")return db.customers;
+ if(table==="transactions")return db.transactions;
+ if(table==="cases")return db.cases;
+ return db.auditLog;
+}
+async function fetchTable(table){
+ const {data,error}=await supabase.from(table).select("id,data,updated_at");
+ if(error)throw new Error(table+": "+error.message);
+ return (data||[]).map(row=>row.data).filter(Boolean);
+}
+async function loadCloudDatabase(){
+ setConnection("Loading cloud data...");
+ const [customers,transactions,cases,auditLog]=await Promise.all([
+  fetchTable(TABLES.customers),
+  fetchTable(TABLES.transactions),
+  fetchTable(TABLES.cases),
+  fetchTable(TABLES.auditLog)
+ ]);
+ const total=customers.length+transactions.length+cases.length+auditLog.length;
+ if(total===0){
+  // First-time migration: upload existing browser data only when cloud is empty.
+  migrate();
+  expandCustomerDatabase();
+  recalculateAllRisk();
+  await syncToCloud(true);
+  audit("Initial database migration","System","DATABASE","Existing browser demonstration records uploaded to Supabase.");
+  await syncToCloud(true);
+ }else{
+  // The cloud database is authoritative after initial migration.
+  db={customers,transactions,cases,auditLog};
+  migrate();
+  recalculateAllRisk();
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+ }
+ cloudReady=true;
+ renderAll();
+ setConnection("Connected · Supabase",true);
+ notify("Supabase database loaded successfully.");
+}
+async function syncToCloud(initial=false){
+ if(!supabase||!currentUser)return;
+ if(syncing){saveQueued=true;return}
+ syncing=true;
+ setConnection("Synchronising...");
+ try{
+  for(const table of Object.values(TABLES)){
+   const records=tableRows(table);
+   // Small batches avoid oversized requests.
+   for(let i=0;i<records.length;i+=100){
+    const batch=records.slice(i,i+100).map(record=>({
+     id:String(record.id),
+     data:record,
+     updated_at:dateNow()
+    }));
+    if(batch.length){
+     const {error}=await supabase.from(table).upsert(batch,{onConflict:"id"});
+     if(error)throw new Error(table+": "+error.message);
+    }
+   }
+  }
+  setConnection("Connected · Synced",true);
+  if(!initial)$("syncDescription").textContent="All records synchronised";
+ }catch(error){
+  console.error("Supabase sync failed:",error);
+  setConnection("Sync error",false);
+  notify("Database sync failed: "+error.message,true);
+ }finally{
+  syncing=false;
+  if(saveQueued){
+   saveQueued=false;
+   syncToCloud();
+  }
+ }
+}
+async function syncNow(){
+ if(!currentUser){notify("Please sign in first.",true);return}
+ await syncToCloud();
+}
+async function logout(){
+ if(!supabase)return;
+ const {error}=await supabase.auth.signOut();
+ if(error){notify(error.message,true);return}
+ cloudReady=false;currentUser=null;
+ $("app").style.display="none";
+ $("loginScreen").style.display="flex";
+ $("loginPassword").value="";
 }
 
-/* V6.0 INTELLIGENT RISK ENGINE */
+/* AUTHENTICATION */
+async function signIn(email,password){
+ $("loginError").textContent="";
+ $("loginButton").disabled=true;
+ $("loginButton").textContent="Signing in...";
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  currentUser=data.user;
+  await startAuthenticatedApp();
+ }catch(error){
+  $("loginError").textContent=error.message;
+ }finally{
+  $("loginButton").disabled=false;
+  $("loginButton").textContent="Sign in securely";
+ }
+}
+async function startAuthenticatedApp(){
+ if(!currentUser)return;
+ $("loginScreen").style.display="none";
+ $("app").style.display="flex";
+ $("analystLabel").textContent=currentUser.email||"Analyst";
+ cloudReady=false;
+ try{
+  await loadCloudDatabase();
+ }catch(error){
+  console.error(error);
+  setConnection("Database unavailable",false);
+  notify("Could not load Supabase data: "+error.message,true);
+  // Do not silently replace cloud data with sample records.
+  $("app").style.display="none";
+  $("loginScreen").style.display="flex";
+  $("loginError").textContent="Database error: "+error.message;
+  await supabase.auth.signOut();
+ }
+}
+
+/* AUDIT AND CASE ACTIVITY */
+function audit(action,entityType,entityId,details,analyst=analystName()){
+ db.auditLog=db.auditLog||[];
+ db.auditLog.unshift({id:makeId("AUD",db.auditLog),action,entityType,entityId,details,analyst,timestamp:dateNow()});
+ if(db.auditLog.length>3000)db.auditLog.length=3000;
+}
+function recordCaseActivity(c,action,details,analyst){
+ c.activity=c.activity||[];
+ c.activity.unshift({id:makeId("ACT",c.activity),action,details,analyst:analyst||analystName(),date:dateNow()});
+ c.updatedAt=dateNow();
+ audit(action,"Case",c.id,details,analyst||analystName());
+ saveData();
+}
 function safeDate(value){
  if(!value)return null;
  const d=new Date(value);
  return Number.isNaN(d.getTime())?null:d;
 }
+
+/* RISK ENGINE */
+function getPriorTransactions(transaction){
+ const currentDate=safeDate(transaction.date);
+ return db.transactions.filter(t=>{
+  if(t.customerId!==transaction.customerId||t.id===transaction.id)return false;
+  const otherDate=safeDate(t.date);
+  return !currentDate||otherDate&&otherDate.getTime()<=currentDate.getTime();
+ });
+}
 function calculateRisk(transaction){
  const customer=getCustomer(transaction.customerId);
- const history=db.transactions.filter(t=>t.customerId===transaction.customerId&&t.id!==transaction.id);
+ const history=getPriorTransactions(transaction);
  const reasons=[];
  let score=0;
-
  const amounts=history.map(t=>Number(t.amount)).filter(n=>Number.isFinite(n)&&n>0);
  const average=amounts.length?amounts.reduce((a,b)=>a+b,0)/amounts.length:0;
  const amount=Number(transaction.amount)||0;
-
- if(average>0&&amount>=average*3){
-  score+=30;
-  reasons.push(`Transaction amount is at least 3 times the customer's historical average (${money(average)}). +30`);
- }else if(amount>=50000){
-  score+=25;
-  reasons.push("Transaction amount is R50,000 or more. +25");
- }else if(amount>=20000){
-  score+=15;
-  reasons.push("Transaction amount is R20,000 or more. +15");
- }
-
+ if(average>0&&amount>=average*3){score+=30;reasons.push("Transaction amount is at least 3 times historical average. +30")}
+ else if(amount>=50000){score+=25;reasons.push("Transaction value is R50,000 or more. +25")}
+ else if(amount>=20000){score+=15;reasons.push("Transaction value is R20,000 or more. +15")}
+ else reasons.push("Transaction value did not trigger a threshold. +0");
  const recipient=String(transaction.recipient||"").trim().toLowerCase();
- const knownRecipients=history.map(t=>String(t.recipient||"").trim().toLowerCase()).filter(Boolean);
- if(recipient&&knownRecipients.length&&!knownRecipients.includes(recipient)){
-  score+=20;
-  reasons.push("Beneficiary has not appeared in this customer's previous transaction history. +20");
- }else if(recipient&&knownRecipients.includes(recipient)){
-  reasons.push("Beneficiary matches a recipient in the customer's previous transaction history. +0");
- }else if(!knownRecipients.length){
-  reasons.push("No previous beneficiary history is available for comparison.");
- }
-
+ const known=history.map(t=>String(t.recipient||"").trim().toLowerCase()).filter(Boolean);
+ if(recipient&&known.length&&!known.includes(recipient)){score+=20;reasons.push("New beneficiary. +20")}
+ else reasons.push("No new-beneficiary trigger. +0");
  const currentDate=safeDate(transaction.date)||new Date();
- const windowStart=currentDate.getTime()-24*60*60*1000;
- const recent=history.filter(t=>{
-  const d=safeDate(t.date);
-  return d&&d.getTime()>=windowStart&&d.getTime()<=currentDate.getTime();
- }).length;
- if(recent>=5){
-  score+=30;
-  reasons.push(`${recent} other transactions found within the 24-hour assessment window. +30`);
- }else if(recent>=3){
-  score+=20;
-  reasons.push(`${recent} other transactions found within the 24-hour assessment window. +20`);
- }else if(recent>=2){
-  score+=10;
-  reasons.push(`${recent} other transactions found within the 24-hour assessment window. +10`);
- }else{
-  reasons.push(`${recent} other transaction(s) found within the 24-hour assessment window. +0`);
- }
-
+ const start=currentDate.getTime()-86400000;
+ const recent=history.filter(t=>{const d=safeDate(t.date);return d&&d.getTime()>=start&&d.getTime()<=currentDate.getTime()}).length;
+ if(recent>=5){score+=30;reasons.push("Five or more other transactions in 24 hours. +30")}
+ else if(recent>=3){score+=20;reasons.push("Three or more other transactions in 24 hours. +20")}
+ else if(recent>=2){score+=10;reasons.push("Two other transactions in 24 hours. +10")}
+ else reasons.push("No frequency trigger. +0");
  const customerScore=Number(customer?.riskScore)||0;
- if(customerScore>=75){
-  score+=20;
-  reasons.push(`Customer profile is rated high risk (${customerScore}/100). +20`);
- }else if(customerScore>=40){
-  score+=10;
-  reasons.push(`Customer profile is rated medium risk (${customerScore}/100). +10`);
- }else{
-  reasons.push(`Customer profile score is ${customerScore}/100. +0`);
- }
-
- if(customer&&customer.kyc!=="Verified"){
-  score+=10;
-  reasons.push(`Customer KYC status is "${customer.kyc}". +10`);
- }else{
-  reasons.push("Customer KYC is verified. +0");
- }
-
+ if(customerScore>=75){score+=20;reasons.push("Customer profile is high risk. +20")}
+ else if(customerScore>=40){score+=10;reasons.push("Customer profile is medium risk. +10")}
+ if(customer&&customer.kyc!=="Verified"){score+=10;reasons.push("KYC is not verified. +10")}
  score=Math.min(100,score);
- if(!reasons.some(r=>r.includes("+"))&&score===0)reasons.push("No configured risk rules were triggered.");
  return {score,level:riskLevel(score),reasons,average,frequency:recent};
 }
 function recalculateAllRisk(){
  db.transactions.forEach(t=>{
-  const result=calculateRisk(t);
-  t.score=result.score;
-  t.riskLevel=result.level;
-  t.riskReasons=result.reasons;
-  t.riskCalculatedAt=dateNow();
+  const r=calculateRisk(t);
+  t.score=r.score;t.riskLevel=r.level;t.riskReasons=r.reasons;t.riskCalculatedAt=dateNow();
  });
 }
-function riskReasonsHTML(t){
- const reasons=Array.isArray(t.riskReasons)?t.riskReasons:["Risk assessment details are not available."];
- return reasons.map(r=>`<div class="risk-reason">${esc(r)}</div>`).join("");
-}
 function riskAssessmentHTML(t){
- const result=calculateRisk(t);
- const color=result.level==="High"?"#dc4b58":result.level==="Medium"?"#d78a28":"#15966b";
- return `<div class="section-title">V6.0 automated risk assessment <span class="engine-tag">RULE-BASED ENGINE</span></div>
- <div class="risk-score">${result.score}<span style="font-size:14px;color:#778198"> / 100</span> ${pill(result.level)}</div>
- <div class="risk-meter"><span style="width:${result.score}%;background:${color}"></span></div>
- <div class="muted" style="font-size:12px;margin-bottom:10px">Explainable risk factors used for this assessment:</div>
- ${result.reasons.map(r=>`<div class="risk-reason">${esc(r)}</div>`).join("")}
- <div class="notice" style="margin-top:12px">Analyst guidance: Review the transaction context, confirm the beneficiary where appropriate, compare activity with the customer's expected behaviour and follow your organisation's escalation process. This score supports human review; it does not establish fraud.</div>`;
+ const r=calculateRisk(t);
+ const color=r.level==="High"?"#dc4b58":r.level==="Medium"?"#d78a28":"#15966b";
+ return `<div class="section-title">Automated risk assessment <span class="engine-tag">RULE-BASED ENGINE</span></div>
+ <div class="risk-score">${r.score}<span style="font-size:14px;color:#778198"> / 100</span> ${pill(r.level)}</div>
+ <div class="risk-meter"><span style="width:${r.score}%;background:${color}"></span></div>
+ <div class="muted" style="font-size:12px">Explainable risk factors:</div>
+ ${r.reasons.map(x=>`<div class="risk-reason">${esc(x)}</div>`).join("")}
+ <div class="notice" style="margin-top:12px">Review transaction context and follow your organisation's escalation process. A score is not proof of fraud.</div>`;
 }
 
 /* NAVIGATION */
@@ -291,9 +594,22 @@ function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  $(page)?.classList.add("active");
- const titles={dashboard:["Dashboard","Fraud operations overview and monitoring."],transactions:["Transactions","Review customer transaction activity."],customers:["Customers","Manage customer profiles and KYC records."],investigations:["Investigations","Manage cases, assignments and evidence."],alerts:["Risk Alerts","Transactions requiring additional review."],audit:["Audit Trail","A chronological record of system activity."],reports:["Reports & Exports","Export and analyse your demonstration data."],settings:["Settings","Manage the local demonstration environment."]};
- $("pageTitle").textContent=titles[page][0];$("pageSubtitle").textContent=titles[page][1];
+ const titles={
+ dashboard:["Dashboard","Fraud operations overview and monitoring."],
+ transactions:["Transactions","Review customer transaction activity."],
+ customers:["Customers","Manage customer profiles and KYC records."],
+ investigations:["Investigations","Manage cases, assignments and evidence."],
+ alerts:["Risk Alerts","Transactions requiring additional review."],
+ audit:["Audit Trail","A chronological record of system activity."],
+ reports:["Reports & Exports","Export and analyse your demonstration data."],
+ settings:["Settings","Manage your connected environment."]
+ };
+ $("pageTitle").textContent=titles[page][0];
+ $("pageSubtitle").textContent=titles[page][1];
  $("sidebar").classList.remove("open");
+ renderAllViews(page);
+}
+function renderAllViews(page){
  if(page==="dashboard")renderDashboard();
  if(page==="transactions")renderTransactions();
  if(page==="customers")renderCustomers();
@@ -306,45 +622,66 @@ function toggleMenu(){$("sidebar").classList.toggle("open")}
 function closeModal(id){$(id).classList.remove("show")}
 function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
 function openForm(title,html,onSave){
- $("formTitle").textContent=title;$("formContent").innerHTML=html;$("formBackdrop").classList.add("show");
- $("dynamicForm").onsubmit=e=>{e.preventDefault();onSave(new FormData(e.target));};
+ $("formTitle").textContent=title;
+ $("formContent").innerHTML=html;
+ $("formBackdrop").classList.add("show");
+ $("dynamicForm").onsubmit=e=>{e.preventDefault();onSave(new FormData(e.target))};
 }
 
 /* DASHBOARD */
 function renderDashboard(){
  const high=db.transactions.filter(t=>riskLevel(t.score)==="High").length;
- const pending=db.transactions.filter(t=>!t.reviewed).length;
  const open=db.cases.filter(c=>c.status!=="Resolved").length;
+ const escalated=db.cases.filter(c=>c.status==="Escalated").length;
  $("dashboardStats").innerHTML=[
  ["Total customers",db.customers.length,"Fictional customer profiles"],
  ["Transactions monitored",db.transactions.length,"Linked transaction records"],
  ["High-risk transactions",high,"Require additional review"],
- ["Active investigations",open,"Cases not yet resolved"]
+ ["Active investigations",open,escalated+" escalated cases"]
  ].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="number">${x[1].toLocaleString()}</div><div class="hint">${x[2]}</div></div>`).join("");
- const counts=[["High",db.transactions.filter(t=>riskLevel(t.score)==="High").length],["Medium",db.transactions.filter(t=>riskLevel(t.score)==="Medium").length],["Low",db.transactions.filter(t=>riskLevel(t.score)==="Low").length]];
+ const counts=["High","Medium","Low"].map(level=>[level,db.transactions.filter(t=>riskLevel(t.score)===level).length]);
  const max=Math.max(1,...counts.map(x=>x[1]));
  $("riskDistribution").innerHTML=counts.map(x=>`<div style="margin:16px 0"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><strong>${x[0]} risk</strong><span>${x[1]}</span></div><div class="bar"><span style="width:${x[1]/max*100}%;background:${x[0]==="High"?"#dc4b58":x[0]==="Medium"?"#d78a28":"#15966b"}"></span></div></div>`).join("");
  const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
  const vals=days.map((_,i)=>db.transactions.filter(t=>{const d=safeDate(t.date);return d&&d.getDay()===(i+1)%7}).length);
  const maxv=Math.max(1,...vals);
- $("dashboardChart").innerHTML=`<div class="chart-bars">${vals.map((v,i)=>`<div class="chart-col"><i style="height:${Math.max(5,v/maxv*100)}%"></i><small>${days[i]}</small></div>`).join("")}</div><div class="footer-note">Illustrative transaction volume by weekday based on records currently stored in this browser.</div>`;
- $("recentCases").innerHTML=db.cases.slice().sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt)).slice(0,5).map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(getCustomer(c.customerId)?.name||"Unknown")}</td><td>${pill(c.priority)}</td><td>${esc(c.analyst)}</td><td>${pill(c.status)}</td><td><button class="small" onclick="openWorkspace('${c.id}')">Open</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No investigations yet.</td></tr>`;
+ $("dashboardChart").innerHTML=`<div class="chart-bars">${vals.map((v,i)=>`<div class="chart-col"><i style="height:${Math.max(5,v/maxv*100)}%"></i><small>${days[i]}</small></div>`).join("")}</div><div class="footer-note">Illustrative transaction volume by weekday.</div>`;
+ $("recentCases").innerHTML=db.cases.slice().sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt)).slice(0,5).map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(getCustomer(c.customerId)?.name||"Unknown")}</td><td>${pill(c.priority)}</td><td>${esc(c.analyst||"Unassigned")}</td><td>${pill(c.status)}</td><td><button class="small" onclick="openWorkspace('${c.id}')">Open</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No investigations yet.</td></tr>`;
 }
+
+/* TRANSACTIONS */
 function renderTransactions(){
- const q=($("transactionSearch")?.value||"").toLowerCase(),risk=$("transactionRiskFilter")?.value||"",status=$("transactionStatusFilter")?.value||"";
- const rows=db.transactions.filter(t=>{const c=getCustomer(t.customerId);return (!q||[t.id,t.customerId,t.recipient,c?.name].join(" ").toLowerCase().includes(q))&&(!risk||riskLevel(t.score)===risk)&&(!status||(t.reviewed?"Reviewed":"Pending")===status)});
- $("transactionTable").innerHTML=rows.map(t=>{const c=getCustomer(t.customerId);return `<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(c?.name||"Unknown")}</td><td>${money(t.amount)}</td><td>${esc(t.type)}</td><td>${t.score}/100</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td><td><div class="actions"><button class="secondary small" onclick="viewTransaction('${t.id}')">Explain</button>${t.reviewed?"":`<button class="small" onclick="reviewTransaction('${t.id}')">Review</button>`}</div></td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No matching transactions.</td></tr>`;
+ const q=($("transactionSearch")?.value||"").toLowerCase();
+ const risk=$("transactionRiskFilter")?.value||"";
+ const status=$("transactionStatusFilter")?.value||"";
+ const rows=db.transactions.filter(t=>{
+  const c=getCustomer(t.customerId);
+  return (!q||[t.id,t.customerId,t.recipient,c?.name].join(" ").toLowerCase().includes(q))&&(!risk||riskLevel(t.score)===risk)&&(!status||(t.reviewed?"Reviewed":"Pending")===status);
+ });
+ $("transactionTable").innerHTML=rows.map(t=>`<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(getCustomer(t.customerId)?.name||"Unknown")}</td><td>${money(t.amount)}</td><td>${esc(t.type)}</td><td>${t.score}/100</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td><td><div class="actions"><button class="secondary small" onclick="viewTransaction('${t.id}')">Explain</button>${t.reviewed?"":`<button class="small" onclick="reviewTransaction('${t.id}')">Review</button>`}</div></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No matching transactions.</td></tr>`;
 }
+
+/* CUSTOMERS */
 function renderCustomers(){
- const q=($("customerSearch")?.value||"").toLowerCase(),type=$("customerTypeFilter")?.value||"",kyc=$("customerKycFilter")?.value||"";
+ const q=($("customerSearch")?.value||"").toLowerCase();
+ const type=$("customerTypeFilter")?.value||"";
+ const kyc=$("customerKycFilter")?.value||"";
  const rows=db.customers.filter(c=>(!q||[c.id,c.name,c.email].join(" ").toLowerCase().includes(q))&&(!type||c.accountType===type)&&(!kyc||c.kyc===kyc));
- $("customerCount").textContent=`(${db.customers.length} total)`;$("customerTable").innerHTML=rows.map(c=>`<tr><td><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.email)}</span></td><td>${esc(c.id)}</td><td>${esc(c.accountType)}</td><td>${pill(c.kyc)}</td><td>${pill(c.risk)} · ${c.riskScore}</td><td>${db.transactions.filter(t=>t.customerId===c.id).length}</td><td><button class="small" onclick="viewCustomer('${c.id}')">Profile</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No matching customers.</td></tr>`;
+ $("customerCount").textContent=`(${db.customers.length} total)`;
+ $("customerTable").innerHTML=rows.map(c=>`<tr><td><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.email)}</span></td><td>${esc(c.id)}</td><td>${esc(c.accountType)}</td><td>${pill(c.kyc)}</td><td>${pill(c.risk)} · ${c.riskScore}</td><td>${db.transactions.filter(t=>t.customerId===c.id).length}</td><td><button class="small" onclick="viewCustomer('${c.id}')">Profile</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No matching customers.</td></tr>`;
 }
+
+/* CASES */
 function renderCases(){
- const q=($("caseSearch")?.value||"").toLowerCase(),status=$("caseStatusFilter")?.value||"",priority=$("casePriorityFilter")?.value||"";
- const rows=db.cases.filter(c=>{const customer=getCustomer(c.customerId);return (!q||[c.id,c.analyst,customer?.name,c.customerId].join(" ").toLowerCase().includes(q))&&(!status||c.status===status)&&(!priority||c.priority===priority)});
- const open=db.cases.filter(c=>c.status==="Open").length,review=db.cases.filter(c=>c.status==="Under Review").length,resolved=db.cases.filter(c=>c.status==="Resolved").length;
- $("caseStats").innerHTML=[["Open cases",open],["Under review",review],["Resolved",resolved],["Total cases",db.cases.length]].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="number">${x[1]}</div></div>`).join("");
+ const q=($("caseSearch")?.value||"").toLowerCase();
+ const status=$("caseStatusFilter")?.value||"";
+ const priority=$("casePriorityFilter")?.value||"";
+ const rows=db.cases.filter(c=>{
+  const customer=getCustomer(c.customerId);
+  return (!q||[c.id,c.analyst,customer?.name,c.customerId].join(" ").toLowerCase().includes(q))&&(!status||c.status===status)&&(!priority||c.priority===priority);
+ });
+ const statuses=["Open","Under Review","Escalated","Resolved"];
+ $("caseStats").innerHTML=statuses.map(s=>`<div class="stat"><div class="label">${s}</div><div class="number">${db.cases.filter(c=>c.status===s).length}</div></div>`).join("");
  $("caseTable").innerHTML=rows.map(c=>`<tr><td><strong>${esc(c.id)}</strong></td><td>${esc(getCustomer(c.customerId)?.name||"Unknown")}</td><td>${esc(c.transactionId||"—")}</td><td>${pill(c.priority)}</td><td>${esc(c.analyst||"Unassigned")}</td><td>${pill(c.status)}</td><td>${dateText(c.updatedAt)}</td><td><button class="small" onclick="openWorkspace('${c.id}')">Workspace</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No matching cases.</td></tr>`;
 }
 function renderAlerts(){
@@ -352,127 +689,296 @@ function renderAlerts(){
  $("alertTable").innerHTML=rows.map(t=>`<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(getCustomer(t.customerId)?.name||"Unknown")}</td><td>${money(t.amount)}</td><td><strong>${t.score}/100</strong> ${pill(riskLevel(t.score))}</td><td>${(t.riskReasons||[]).slice(0,3).map(r=>`<div class="risk-reason">${esc(r)}</div>`).join("")}</td><td><div class="actions"><button class="secondary small" onclick="viewTransaction('${t.id}')">Explain</button><button class="small" onclick="reviewTransaction('${t.id}')">Mark reviewed</button><button class="secondary small" onclick="createCaseForTransaction('${t.id}')">Create case</button></div></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No pending risk alerts.</td></tr>`;
 }
 function renderAudit(){
- const q=($("auditSearch")?.value||"").toLowerCase(),entity=$("auditEntityFilter")?.value||"";
+ const q=($("auditSearch")?.value||"").toLowerCase();
+ const entity=$("auditEntityFilter")?.value||"";
  const rows=db.auditLog.filter(a=>(!q||[a.action,a.entityId,a.details,a.analyst,a.entityType].join(" ").toLowerCase().includes(q))&&(!entity||a.entityType===entity));
  $("auditTable").innerHTML=rows.map(a=>`<tr><td>${dateText(a.timestamp)}</td><td><strong>${esc(a.action)}</strong></td><td>${esc(a.entityType)}</td><td>${esc(a.entityId)}</td><td>${esc(a.details)}</td><td>${esc(a.analyst)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No audit entries match your search.</td></tr>`;
 }
 function renderReports(){
  $("reportStats").innerHTML=[["Customers",db.customers.length],["Transactions",db.transactions.length],["Investigations",db.cases.length],["Audit events",db.auditLog.length]].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="number">${x[1]}</div></div>`).join("");
+ const outcomes=["Confirmed suspicious activity","No fraud identified","Customer confirmed transaction","Insufficient evidence","Other"];
+ $("outcomeStats").innerHTML=outcomes.map(o=>`<div style="margin:10px 0;display:flex;justify-content:space-between"><span>${esc(o)}</span><strong>${db.cases.filter(c=>c.outcome===o).length}</strong></div>`).join("");
 }
 
-/* CUSTOMER PROFILE */
+/* CUSTOMER WORKSPACE */
 function viewCustomer(id){
  const c=getCustomer(id);if(!c)return;
- const tx=db.transactions.filter(t=>t.customerId===id),cases=db.cases.filter(k=>k.customerId===id);
- $("workspaceTitle").textContent=c.name;$("workspaceSub").textContent="Customer profile · "+c.id;
- $("workspaceContent").innerHTML=`<div class="section-title">Customer information</div><div class="profile-grid">${[["Customer ID",c.id],["Email",c.email],["Phone",c.phone],["Account type",c.accountType],["Account reference",c.accountNumber],["Identification",c.identificationType],["Occupation / activity",c.occupation],["KYC status",c.kyc],["Risk level",c.risk],["Risk score",c.riskScore+"/100"],["Risk reason",c.riskReason],["Verification date",c.verificationDate||"Not verified"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div><div class="section-title">Linked transactions (${tx.length})</div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Risk</th><th>Review</th></tr></thead><tbody>${tx.map(t=>`<tr><td>${esc(t.id)}</td><td>${money(t.amount)}</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td></tr>`).join("")}</tbody></table></div><div class="section-title">Investigation history (${cases.length})</div>${cases.map(k=>`<div class="profile-field" style="margin-bottom:8px"><strong>${esc(k.id)}</strong> · ${pill(k.status)}<p>${esc(k.notes||"No notes")}</p><button class="small" onclick="openWorkspace('${k.id}')">Open case</button></div>`).join("")||"<p class='muted'>No linked investigations.</p>"}<div class="modal-actions"><button class="secondary" onclick="editCustomer('${id}')">Edit customer</button><button onclick="updateKyc('${id}')">Update KYC</button></div>`;
+ const tx=db.transactions.filter(t=>t.customerId===id);
+ const cases=db.cases.filter(k=>k.customerId===id);
+ $("workspaceTitle").textContent=c.name;
+ $("workspaceSub").textContent="Customer profile · "+c.id;
+ $("workspaceContent").innerHTML=`
+ <div class="section-title">Customer information</div>
+ <div class="profile-grid">${[["Customer ID",c.id],["Email",c.email],["Phone",c.phone],["Account type",c.accountType],["Account reference",c.accountNumber],["Identification",c.identificationType],["Occupation / activity",c.occupation],["KYC status",c.kyc],["Risk level",c.risk],["Risk score",c.riskScore+"/100"],["Risk reason",c.riskReason],["Verification date",c.verificationDate||"Not verified"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div>
+ <div class="section-title">Linked transactions (${tx.length})</div>
+ <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Risk</th><th>Review</th></tr></thead><tbody>${tx.map(t=>`<tr><td>${esc(t.id)}</td><td>${money(t.amount)}</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td></tr>`).join("")}</tbody></table></div>
+ <div class="section-title">Investigation history (${cases.length})</div>
+ ${cases.map(k=>`<div class="profile-field" style="margin-bottom:8px"><strong>${esc(k.id)}</strong> · ${pill(k.status)}<p>${esc(k.notes||"No notes")}</p><button class="small" onclick="openWorkspace('${k.id}')">Open case</button></div>`).join("")||"<p class='muted'>No linked investigations.</p>"}
+ <div class="modal-actions"><button class="secondary" onclick="editCustomer('${id}')">Edit customer</button><button onclick="updateKyc('${id}')">Update KYC</button></div>`;
  $("workspaceBackdrop").classList.add("show");
 }
 function viewTransaction(id){
- const t=getTransaction(id);if(!t)return;const c=getCustomer(t.customerId);
- $("workspaceTitle").textContent="Transaction risk explanation";$("workspaceSub").textContent=t.id+" · "+(c?.name||"Unknown customer");
- $("workspaceContent").innerHTML=`<div class="profile-grid">${[["Transaction ID",t.id],["Customer",c?.name||"Unknown"],["Customer ID",t.customerId],["Amount",money(t.amount)],["Type",t.type],["Recipient / beneficiary",t.recipient],["Date",t.date],["Review status",t.reviewed?"Reviewed":"Pending"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div>${riskAssessmentHTML(t)}<div class="modal-actions"><button class="secondary" onclick="viewCustomer('${t.customerId}')">View customer</button><button class="secondary" onclick="createCaseForTransaction('${id}')">Create investigation</button>${!t.reviewed?`<button onclick="reviewTransaction('${id}');viewTransaction('${id}')">Mark reviewed</button>`:""}</div>`;
+ const t=getTransaction(id);if(!t)return;
+ const c=getCustomer(t.customerId);
+ $("workspaceTitle").textContent="Transaction risk explanation";
+ $("workspaceSub").textContent=t.id+" · "+(c?.name||"Unknown customer");
+ $("workspaceContent").innerHTML=`
+ <div class="profile-grid">${[["Transaction ID",t.id],["Customer",c?.name||"Unknown"],["Customer ID",t.customerId],["Amount",money(t.amount)],["Type",t.type],["Recipient",t.recipient],["Date",t.date],["Review status",t.reviewed?"Reviewed":"Pending"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div>
+ ${riskAssessmentHTML(t)}
+ <div class="modal-actions"><button class="secondary" onclick="viewCustomer('${t.customerId}')">View customer</button><button class="secondary" onclick="createCaseForTransaction('${id}')">Create investigation</button>${!t.reviewed?`<button onclick="reviewTransaction('${id}');viewTransaction('${id}')">Mark reviewed</button>`:""}</div>`;
  $("workspaceBackdrop").classList.add("show");
 }
 
 /* INVESTIGATION WORKSPACE */
+const CHECKLIST=[
+ "Review customer profile and KYC information",
+ "Review transaction history and account activity",
+ "Assess beneficiary or recipient information",
+ "Document customer contact or verification attempts",
+ "Review supporting evidence",
+ "Record investigation findings and decision"
+];
 function openWorkspace(id){
- const c=getCase(id);if(!c)return;activeCaseId=id;
- $("workspaceTitle").textContent="Investigation workspace";$("workspaceSub").textContent=c.id+" · "+(getCustomer(c.customerId)?.name||"Unknown customer");
+ const c=getCase(id);if(!c)return;
+ activeCaseId=id;
+ const customer=getCustomer(c.customerId);
  const tx=getTransaction(c.transactionId);
  const timeline=(c.activity||[]).map(a=>`<div class="event"><strong>${esc(a.action)}</strong><p>${esc(a.details)}</p><small>${esc(a.analyst)} · ${dateText(a.date)}</small></div>`).join("");
+ $("workspaceTitle").textContent="Investigation workspace";
+ $("workspaceSub").textContent=c.id+" · "+(customer?.name||"Unknown customer");
+ const checklistHTML=CHECKLIST.map((item,index)=>`<label class="check-row"><input type="checkbox" ${c.checklist.includes(index)?"checked":""} onchange="toggleChecklist('${id}',${index},this.checked)"><span>${esc(item)}</span></label>`).join("");
+ const evidenceHTML=(c.evidence||[]).map((e,index)=>`<div class="evidence-item"><div><strong>${esc(e.reference)}</strong><br><small class="muted">${dateText(e.date)} · ${esc(e.analyst)}</small></div><button class="danger small" onclick="removeEvidence('${id}',${index})">Remove</button></div>`).join("")||`<p class="muted">No evidence references added.</p>`;
  $("workspaceContent").innerHTML=`
- <div class="notice">Manage the case below. Changes are saved in this browser and recorded in the demonstration audit trail.</div>
- <div class="profile-grid"><div class="profile-field"><small>Customer</small><strong>${esc(getCustomer(c.customerId)?.name||"Unknown")}</strong><br><button class="secondary small" style="margin-top:8px" onclick="viewCustomer('${c.customerId}')">View customer</button></div><div class="profile-field"><small>Linked transaction</small><strong>${esc(c.transactionId||"Not linked")}</strong><br>${tx?`<button class="secondary small" style="margin-top:8px" onclick="viewTransaction('${tx.id}')">View transaction risk</button>`:""}</div></div>
+ <div class="case-banner"><strong>${esc(c.id)}</strong> &nbsp; ${pill(c.priority)} ${pill(c.status)}<p class="muted">Created ${dateText(c.createdAt)} · Updated ${dateText(c.updatedAt)}</p></div>
+ <div class="profile-grid">
+ <div class="profile-field"><small>Customer</small><strong>${esc(customer?.name||"Unknown")}</strong><br><button class="secondary small" style="margin-top:8px" onclick="viewCustomer('${c.customerId}')">View customer</button></div>
+ <div class="profile-field"><small>Linked transaction</small><strong>${esc(c.transactionId||"Not linked")}</strong><br>${tx?`<button class="secondary small" style="margin-top:8px" onclick="viewTransaction('${tx.id}')">View transaction risk</button>`:""}</div>
+ </div>
  ${tx?riskAssessmentHTML(tx):""}
- <div class="section-title">Case controls</div>
+ <div class="section-title">1. Case management</div>
  <form id="caseUpdateForm"><div class="form-grid">
  <div class="form-group"><label>Assigned analyst</label><select name="analyst">${ANALYSTS.map(a=>`<option ${a===c.analyst?"selected":""}>${esc(a)}</option>`).join("")}</select></div>
  <div class="form-group"><label>Priority</label><select name="priority">${["High","Medium","Low"].map(a=>`<option ${a===c.priority?"selected":""}>${a}</option>`).join("")}</select></div>
- <div class="form-group"><label>Status</label><select name="status">${["Open","Under Review","Resolved"].map(a=>`<option ${a===c.status?"selected":""}>${a}</option>`).join("")}</select></div>
- <div class="form-group"><label>Case created</label><input value="${esc(dateText(c.createdAt))}" disabled></div>
+ <div class="form-group"><label>Case status</label><select name="status">${["Open","Under Review","Escalated","Resolved"].map(a=>`<option ${a===c.status?"selected":""}>${a}</option>`).join("")}</select></div>
  </div><div class="modal-actions"><button type="submit">Save case changes</button></div></form>
- <div class="section-title">Add investigation note</div><form id="noteForm"><div class="form-group"><textarea name="note" required placeholder="Record the investigation update, findings or next steps..."></textarea></div><div class="modal-actions"><button type="submit">Add note to timeline</button></div></form>
- <div class="section-title">Evidence references</div><form id="evidenceForm"><div class="form-grid"><div class="form-group full"><label>Evidence reference / URL / document label</label><input name="evidence" required placeholder="e.g. EVID-001 or secure document reference"></div></div><div class="modal-actions"><button type="submit">Add evidence reference</button></div></form>
- ${(c.evidence||[]).length?`<div class="section-title">Evidence register</div>${c.evidence.map(e=>`<div class="profile-field" style="margin-bottom:7px"><strong>${esc(e.reference)}</strong><br><small>${dateText(e.date)} · ${esc(e.analyst)}</small></div>`).join("")}`:""}
- <div class="section-title">Investigation activity timeline</div><div class="timeline">${timeline||"<p class='muted'>No activity recorded yet.</p>"}</div>`;
- $("caseUpdateForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const changes=[];["analyst","priority","status"].forEach(key=>{const val=f.get(key);if(c[key]!==val){changes.push(`${key} changed from ${c[key]||"—"} to ${val}`);c[key]=val}});if(changes.length)recordCaseActivity(c,"Case details updated",changes.join("; "),c.analyst);else alert("No changes to save.");openWorkspace(id);renderAll()};
- $("noteForm").onsubmit=e=>{e.preventDefault();const note=new FormData(e.target).get("note").trim();if(!note)return;recordCaseActivity(c,"Investigation note added",note,c.analyst);openWorkspace(id);renderAll()};
- $("evidenceForm").onsubmit=e=>{e.preventDefault();const ref=new FormData(e.target).get("evidence").trim();if(!ref)return;c.evidence=c.evidence||[];c.evidence.unshift({reference:ref,date:dateNow(),analyst:c.analyst||"Demo Analyst"});recordCaseActivity(c,"Evidence reference added",ref,c.analyst);openWorkspace(id);renderAll()};
+ <div class="section-title">2. Investigation checklist</div>${checklistHTML}
+ <p class="muted">${c.checklist.length} of ${CHECKLIST.length} tasks completed.</p>
+ <div class="section-title">3. Escalation management</div>
+ <div class="profile-field"><small>Escalation status</small><strong>${c.escalated?"Escalated":"Not escalated"}</strong><p>${esc(c.escalationReason||"No escalation reason recorded.")}</p></div>
+ <form id="escalationForm"><div class="form-group"><label>Reason for escalation</label><textarea name="reason" placeholder="Explain why senior review is required...">${esc(c.escalationReason||"")}</textarea></div><div class="modal-actions"><button type="submit" class="warning">Escalate case</button><button type="button" class="secondary" onclick="clearEscalation('${id}')">Remove escalation</button></div></form>
+ <div class="section-title">4. Investigation notes</div>
+ <form id="noteForm"><div class="form-group"><label>New investigation note</label><textarea name="note" required placeholder="Record findings or next steps..."></textarea></div><div class="modal-actions"><button type="submit">Add note to timeline</button></div></form>
+ <div class="section-title">5. Evidence register</div>
+ <div class="notice">This stores evidence references only, not actual document uploads.</div>
+ <form id="evidenceForm"><div class="form-group"><label>Evidence reference / document label</label><input name="evidence" required placeholder="EVID-001 or document name"></div><div class="modal-actions"><button type="submit">Add evidence reference</button></div></form>${evidenceHTML}
+ <div class="section-title">6. Final investigation decision</div>
+ <form id="outcomeForm"><div class="form-grid">
+ <div class="form-group"><label>Investigation outcome</label><select name="outcome"><option value="">Select outcome</option>${["Confirmed suspicious activity","No fraud identified","Customer confirmed transaction","Insufficient evidence","Other"].map(o=>`<option ${o===c.outcome?"selected":""}>${o}</option>`).join("")}</select></div>
+ <div class="form-group"><label>Closure reason / findings</label><textarea name="closureReason">${esc(c.closureReason||"")}</textarea></div>
+ </div><div class="notice">An outcome and closure reason are required before resolving a case.</div><div class="modal-actions"><button type="submit">Save investigation outcome</button></div></form>
+ <div class="section-title">7. Investigation activity timeline</div><div class="timeline">${timeline||"<p class='muted'>No activity recorded yet.</p>"}</div>`;
+ $("caseUpdateForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const status=f.get("status");
+  if(status==="Resolved"&&(!c.outcome||!c.closureReason)){notify("Record an outcome and closure reason first.",true);return}
+  const changes=[];
+  ["analyst","priority","status"].forEach(k=>{const v=f.get(k);if(c[k]!==v){changes.push(k+" changed from "+c[k]+" to "+v);c[k]=v}});
+  if(changes.length){recordCaseActivity(c,"Case details updated",changes.join("; "),c.analyst);renderAll();openWorkspace(id)}
+  else notify("No changes to save.");
+ };
+ $("noteForm").onsubmit=e=>{
+  e.preventDefault();const note=String(new FormData(e.target).get("note")||"").trim();if(!note)return;
+  recordCaseActivity(c,"Investigation note added",note,c.analyst);renderAll();openWorkspace(id);
+ };
+ $("evidenceForm").onsubmit=e=>{
+  e.preventDefault();const ref=String(new FormData(e.target).get("evidence")||"").trim();if(!ref)return;
+  c.evidence.unshift({reference:ref,date:dateNow(),analyst:c.analyst});
+  recordCaseActivity(c,"Evidence reference added",ref,c.analyst);renderAll();openWorkspace(id);
+ };
+ $("escalationForm").onsubmit=e=>{
+  e.preventDefault();const reason=String(new FormData(e.target).get("reason")||"").trim();
+  if(!reason){notify("Enter an escalation reason.",true);return}
+  c.escalated=true;c.escalationReason=reason;c.status="Escalated";c.priority="High";
+  recordCaseActivity(c,"Case escalated",reason,c.analyst);renderAll();openWorkspace(id);
+ };
+ $("outcomeForm").onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const outcome=String(f.get("outcome")||"").trim();
+  const reason=String(f.get("closureReason")||"").trim();
+  if(!outcome||!reason){notify("Select an outcome and enter findings.",true);return}
+  c.outcome=outcome;c.closureReason=reason;c.status="Resolved";
+  recordCaseActivity(c,"Investigation outcome recorded",outcome+": "+reason,c.analyst);
+  renderAll();openWorkspace(id);
+ };
  $("workspaceBackdrop").classList.add("show");
 }
+function toggleChecklist(id,index,checked){
+ const c=getCase(id);if(!c)return;
+ if(checked&&!c.checklist.includes(index))c.checklist.push(index);
+ if(!checked)c.checklist=c.checklist.filter(x=>x!==index);
+ recordCaseActivity(c,"Investigation checklist updated",CHECKLIST[index]+(checked?" – completed":" – reopened"),c.analyst);
+ renderAll();openWorkspace(id);
+}
+function removeEvidence(id,index){
+ const c=getCase(id);if(!c||!c.evidence[index])return;
+ if(!confirm("Remove this evidence reference?"))return;
+ const item=c.evidence.splice(index,1)[0];
+ recordCaseActivity(c,"Evidence reference removed",item.reference,c.analyst);
+ renderAll();openWorkspace(id);
+}
+function clearEscalation(id){
+ const c=getCase(id);if(!c||!c.escalated)return;
+ if(!confirm("Remove the escalation flag?"))return;
+ c.escalated=false;c.escalationReason="";c.status="Under Review";
+ recordCaseActivity(c,"Escalation removed","Case returned to Under Review.",c.analyst);
+ renderAll();openWorkspace(id);
+}
 
-/* CREATE CASE */
+/* CASE CREATION */
 function openCaseForm(customerId="",transactionId=""){
  const customerOptions=db.customers.map(c=>`<option value="${c.id}" ${c.id===customerId?"selected":""}>${esc(c.name)} (${c.id})</option>`).join("");
  const txOptions=db.transactions.map(t=>`<option value="${t.id}" ${t.id===transactionId?"selected":""}>${esc(t.id)} – ${esc(getCustomer(t.customerId)?.name||"")}</option>`).join("");
- openForm("Create investigation",`<form id="dynamicForm"><div class="form-grid"><div class="form-group full"><label>Customer</label><select name="customerId" required>${customerOptions}</select></div><div class="form-group full"><label>Linked transaction</label><select name="transactionId"><option value="">No transaction linked</option>${txOptions}</select></div><div class="form-group"><label>Priority</label><select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div><div class="form-group"><label>Assigned analyst</label><select name="analyst">${ANALYSTS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div><div class="form-group full"><label>Initial investigation note</label><textarea name="notes" required placeholder="Explain why this case has been opened..."></textarea></div></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('formBackdrop')">Cancel</button><button type="submit">Create case</button></div></form>`,f=>{
-  const customerId=f.get("customerId"),transactionId=f.get("transactionId"),analyst=f.get("analyst"),id=makeId("CASE",db.cases);
-  const c={id,customerId,transactionId,priority:f.get("priority"),analyst,status:"Open",notes:f.get("notes").trim(),createdAt:dateNow(),updatedAt:dateNow(),evidence:[],activity:[]};
-  db.cases.unshift(c);recordCaseActivity(c,"Case created",c.notes,analyst);closeModal("formBackdrop");renderAll();openWorkspace(id);
+ openForm("Create investigation",`<form id="dynamicForm"><div class="form-grid">
+ <div class="form-group full"><label>Customer</label><select name="customerId" required>${customerOptions}</select></div>
+ <div class="form-group full"><label>Linked transaction</label><select name="transactionId"><option value="">No transaction linked</option>${txOptions}</select></div>
+ <div class="form-group"><label>Priority</label><select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+ <div class="form-group"><label>Assigned analyst</label><select name="analyst">${ANALYSTS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
+ <div class="form-group full"><label>Initial investigation note</label><textarea name="notes" required></textarea></div>
+ </div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('formBackdrop')">Cancel</button><button type="submit">Create case</button></div></form>`,f=>{
+  const id=makeId("CASE",db.cases);
+  const c={id,customerId:f.get("customerId"),transactionId:f.get("transactionId"),priority:f.get("priority"),analyst:f.get("analyst"),status:"Open",notes:String(f.get("notes")).trim(),createdAt:dateNow(),updatedAt:dateNow(),evidence:[],activity:[],checklist:[],outcome:"",closureReason:"",escalated:false,escalationReason:""};
+  db.cases.unshift(c);recordCaseActivity(c,"Case created",c.notes,c.analyst);
+  closeModal("formBackdrop");renderAll();openWorkspace(id);
  });
 }
-function createCaseForTransaction(id){const t=getTransaction(id);if(!t)return;openCaseForm(t.customerId,id)}
+function createCaseForTransaction(id){
+ const t=getTransaction(id);if(t)openCaseForm(t.customerId,id);
+}
 
 /* CUSTOMER MANAGEMENT */
 function openCustomerForm(){
- openForm("Add customer",`<form id="dynamicForm"><div class="form-grid"><div class="form-group"><label>Full name / business name</label><input name="name" required></div><div class="form-group"><label>Email</label><input name="email" type="email" required></div><div class="form-group"><label>Phone</label><input name="phone"></div><div class="form-group"><label>Customer type</label><select name="accountType"><option>Personal</option><option>Business</option></select></div><div class="form-group"><label>KYC status</label><select name="kyc"><option>Pending</option><option>Verified</option><option>Review Required</option></select></div><div class="form-group"><label>Occupation / activity</label><input name="occupation"></div></div><div class="modal-actions"><button type="submit">Save customer</button></div></form>`,f=>{
- const id=makeId("CUS",db.customers);const c={id,name:f.get("name").trim(),email:f.get("email").trim(),phone:f.get("phone"),accountType:f.get("accountType"),accountNumber:"****"+id.slice(-4),kyc:f.get("kyc"),risk:"Low",riskScore:15,riskReason:"New customer profile – initial review",occupation:f.get("occupation"),identificationType:f.get("accountType")==="Business"?"Company registration":"South African ID",verificationDate:"",createdDate:new Date().toISOString().slice(0,10)};
- db.customers.unshift(c);audit("Customer created","Customer",id,"New customer profile created");saveData();closeModal("formBackdrop");renderAll();
+ openForm("Add customer",`<form id="dynamicForm"><div class="form-grid">
+ <div class="form-group"><label>Full name / business name</label><input name="name" required></div>
+ <div class="form-group"><label>Email</label><input name="email" type="email" required></div>
+ <div class="form-group"><label>Phone</label><input name="phone"></div>
+ <div class="form-group"><label>Customer type</label><select name="accountType"><option>Personal</option><option>Business</option></select></div>
+ <div class="form-group"><label>KYC status</label><select name="kyc"><option>Pending</option><option>Verified</option><option>Review Required</option></select></div>
+ <div class="form-group"><label>Occupation / activity</label><input name="occupation"></div>
+ </div><div class="modal-actions"><button type="submit">Save customer</button></div></form>`,f=>{
+  const id=makeId("CUS",db.customers);
+  const c={id,name:f.get("name").trim(),email:f.get("email").trim(),phone:f.get("phone"),accountType:f.get("accountType"),accountNumber:"****"+id.slice(-4),kyc:f.get("kyc"),risk:"Low",riskScore:15,riskReason:"New customer profile – initial review",occupation:f.get("occupation"),identificationType:f.get("accountType")==="Business"?"Company registration":"South African ID",verificationDate:"",createdDate:new Date().toISOString().slice(0,10)};
+  db.customers.unshift(c);audit("Customer created","Customer",id,"New customer profile created");
+  saveData();closeModal("formBackdrop");renderAll();
  });
 }
 function editCustomer(id){
  const c=getCustomer(id);if(!c)return;
- openForm("Edit customer",`<form id="dynamicForm"><div class="form-grid"><div class="form-group"><label>Name</label><input name="name" value="${esc(c.name)}" required></div><div class="form-group"><label>Email</label><input name="email" type="email" value="${esc(c.email)}"></div><div class="form-group"><label>Phone</label><input name="phone" value="${esc(c.phone)}"></div><div class="form-group"><label>Occupation / activity</label><input name="occupation" value="${esc(c.occupation)}"></div></div><div class="modal-actions"><button type="submit">Save changes</button></div></form>`,f=>{c.name=f.get("name").trim();c.email=f.get("email").trim();c.phone=f.get("phone");c.occupation=f.get("occupation");audit("Customer profile updated","Customer",id,"Customer details edited");saveData();closeModal("formBackdrop");closeModal("workspaceBackdrop");renderAll();viewCustomer(id)});
+ openForm("Edit customer",`<form id="dynamicForm"><div class="form-grid">
+ <div class="form-group"><label>Name</label><input name="name" value="${esc(c.name)}" required></div>
+ <div class="form-group"><label>Email</label><input name="email" type="email" value="${esc(c.email)}"></div>
+ <div class="form-group"><label>Phone</label><input name="phone" value="${esc(c.phone)}"></div>
+ <div class="form-group"><label>Occupation / activity</label><input name="occupation" value="${esc(c.occupation)}"></div>
+ </div><div class="modal-actions"><button type="submit">Save changes</button></div></form>`,f=>{
+  c.name=f.get("name").trim();c.email=f.get("email").trim();c.phone=f.get("phone");c.occupation=f.get("occupation");
+  audit("Customer profile updated","Customer",id,"Customer details edited");
+  saveData();closeModal("formBackdrop");closeModal("workspaceBackdrop");renderAll();viewCustomer(id);
+ });
 }
 function updateKyc(id){
- const c=getCustomer(id);if(!c)return;const choices=["Pending","Verified","Review Required"];const next=choices[(choices.indexOf(c.kyc)+1)%choices.length];const old=c.kyc;c.kyc=next;if(next==="Verified")c.verificationDate=new Date().toISOString().slice(0,10);audit("KYC status changed","Customer",id,`KYC status changed from ${old} to ${next}`);recalculateAllRisk();saveData();closeModal("workspaceBackdrop");renderAll();viewCustomer(id);
+ const c=getCustomer(id);if(!c)return;
+ const choices=["Pending","Verified","Review Required"];
+ const next=choices[(choices.indexOf(c.kyc)+1)%choices.length];
+ const old=c.kyc;c.kyc=next;
+ if(next==="Verified")c.verificationDate=new Date().toISOString().slice(0,10);
+ audit("KYC status changed","Customer",id,`KYC status changed from ${old} to ${next}`);
+ recalculateAllRisk();saveData();closeModal("workspaceBackdrop");renderAll();viewCustomer(id);
 }
 
-/* TRANSACTION CREATION: SCORE IS AUTOMATIC */
+/* TRANSACTION MANAGEMENT */
 function openTransactionForm(){
- openForm("Add transaction – automatic risk scoring",`<div class="notice">The risk engine will calculate the score automatically after you save this transaction. You do not need to enter a risk score.</div><form id="dynamicForm"><div class="form-grid"><div class="form-group full"><label>Customer</label><select name="customerId" required>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} (${c.id})</option>`).join("")}</select></div><div class="form-group"><label>Amount (R)</label><input name="amount" type="number" min="1" step=".01" required></div><div class="form-group"><label>Transaction type</label><select name="type"><option>Electronic transfer</option><option>Card payment</option><option>Online purchase</option><option>Business payment</option><option>Cash withdrawal</option></select></div><div class="form-group full"><label>Recipient / beneficiary</label><input name="recipient" required placeholder="Enter beneficiary or merchant name"></div><div class="form-group"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div></div><div class="modal-actions"><button type="submit">Save and assess risk</button></div></form>`,f=>{
- const id=makeId("TXN",db.transactions);
- const transaction={id,customerId:f.get("customerId"),amount:Number(f.get("amount")),type:f.get("type"),recipient:f.get("recipient").trim(),status:"Pending",date:f.get("date"),score:0,reviewed:false};
- db.transactions.unshift(transaction);
- recalculateAllRisk();
- const result=calculateRisk(transaction);
- audit("Transaction created and risk assessed","Transaction",id,`Automatic risk score ${result.score}/100 (${result.level}). Reasons: ${result.reasons.join(" | ")}`);
- saveData();closeModal("formBackdrop");renderAll();viewTransaction(id);
+ openForm("Add transaction – automatic risk scoring",`<div class="notice">Risk scoring is calculated automatically after saving.</div>
+ <form id="dynamicForm"><div class="form-grid">
+ <div class="form-group full"><label>Customer</label><select name="customerId" required>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} (${c.id})</option>`).join("")}</select></div>
+ <div class="form-group"><label>Amount (R)</label><input name="amount" type="number" min="1" step=".01" required></div>
+ <div class="form-group"><label>Transaction type</label><select name="type"><option>Electronic transfer</option><option>Card payment</option><option>Online purchase</option><option>Business payment</option><option>Cash withdrawal</option></select></div>
+ <div class="form-group full"><label>Recipient / beneficiary</label><input name="recipient" required></div>
+ <div class="form-group"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div>
+ </div><div class="modal-actions"><button type="submit">Save and assess risk</button></div></form>`,f=>{
+  const id=makeId("TXN",db.transactions);
+  const t={id,customerId:f.get("customerId"),amount:Number(f.get("amount")),type:f.get("type"),recipient:f.get("recipient").trim(),status:"Pending",date:f.get("date"),score:0,reviewed:false};
+  db.transactions.unshift(t);recalculateAllRisk();
+  const r=calculateRisk(t);
+  audit("Transaction created and risk assessed","Transaction",id,`Automatic risk score ${r.score}/100 (${r.level}).`);
+  saveData();closeModal("formBackdrop");renderAll();viewTransaction(id);
  });
 }
 function reviewTransaction(id){
- const t=getTransaction(id);if(!t)return;
- if(t.reviewed){alert("This transaction is already marked as reviewed.");return}
- t.reviewed=true;audit("Transaction reviewed","Transaction",id,"Transaction marked as reviewed");saveData();renderAll();
+ const t=getTransaction(id);if(!t||t.reviewed)return;
+ t.reviewed=true;
+ audit("Transaction reviewed","Transaction",id,"Transaction marked as reviewed");
+ saveData();renderAll();
 }
 
 /* EXPORTS */
 function exportCSV(type){
- const maps={customers:[["id","name","email","phone","accountType","accountNumber","kyc","risk","riskScore","riskReason"],db.customers],transactions:[["id","customerId","amount","type","recipient","status","date","score","riskLevel","riskReasons","reviewed"],db.transactions],cases:[["id","customerId","transactionId","priority","analyst","status","notes","createdAt","updatedAt"],db.cases],audit:[["id","timestamp","action","entityType","entityId","details","analyst"],db.auditLog]};
- const [keys,rows]=maps[type];const quote=v=>'"'+String(Array.isArray(v)?v.join(" | "):v??"").replace(/"/g,'""')+'"';
+ const maps={
+ customers:[["id","name","email","phone","accountType","accountNumber","kyc","risk","riskScore","riskReason"],db.customers],
+ transactions:[["id","customerId","amount","type","recipient","status","date","score","riskLevel","riskReasons","reviewed"],db.transactions],
+ cases:[["id","customerId","transactionId","priority","analyst","status","notes","createdAt","updatedAt","escalated","escalationReason","outcome","closureReason","checklist","evidence","activity"],db.cases],
+ audit:[["id","timestamp","action","entityType","entityId","details","analyst"],db.auditLog]
+ };
+ const [keys,rows]=maps[type];
+ const quote=v=>'"'+String(Array.isArray(v)?JSON.stringify(v):v&&typeof v==="object"?JSON.stringify(v):v??"").replace(/"/g,'""')+'"';
  const csv=[keys.join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\n");
  downloadFile("fraudguard_"+type+".csv",csv,"text/csv;charset=utf-8");
 }
-function exportBackup(){downloadFile("fraudguard_backup.json",JSON.stringify(db,null,2),"application/json")}
+function exportBackup(){
+ downloadFile("fraudguard_v8_backup.json",JSON.stringify(db,null,2),"application/json");
+}
 function downloadFile(name,content,type){
- const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-function resetData(){
- if(!confirm("This will replace the current local demo database with fresh fictional data. Have you downloaded a backup if needed?"))return;
- localStorage.removeItem(STORAGE_KEY);db=sampleData();expandCustomerDatabase();recalculateAllRisk();audit("Demo database reset","System","DATABASE","Fresh fictional demo records generated");saveData();renderAll();showPage("dashboard");alert("Demo database reset. Your fresh fictional customer records are ready.");
+function renderAll(){
+ renderDashboard();renderTransactions();renderCustomers();renderCases();renderAlerts();renderAudit();renderReports();saveData();
 }
-function renderAll(){renderDashboard();renderTransactions();renderCustomers();renderCases();renderAlerts();renderAudit();renderReports();saveData()}
 
-/* INITIALISE: load first, then expand and calculate risk */
-db=loadData();
-expandCustomerDatabase();
-recalculateAllRisk();
-if(!db.auditLog.length)audit("FraudGuard v6.0 initialised","System","DATABASE","Intelligent explainable risk engine enabled");
-else audit("FraudGuard v6.0 loaded","System","RISK ENGINE","Risk scores recalculated using v6.0 rules");
-saveData();
-renderAll();
-document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+/* APPLICATION STARTUP */
+async function initialise(){
+ if(!window.supabase||!window.supabase.createClient){
+  $("loginError").textContent="Supabase library could not load. Check your internet connection and reload.";
+  return;
+ }
+ supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ $("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  signIn($("loginEmail").value.trim(),$("loginPassword").value);
+ });
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+ });
+ try{
+  const {data,error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(data.session){
+   currentUser=data.session.user;
+   await startAuthenticatedApp();
+  }
+ }catch(error){
+  $("loginError").textContent="Authentication initialisation error: "+error.message;
+ }
+ supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+   currentUser=null;cloudReady=false;
+   $("app").style.display="none";
+   $("loginScreen").style.display="flex";
+  }
+ });
+}
+initialise();
 </script>
 </body>
 </html>
