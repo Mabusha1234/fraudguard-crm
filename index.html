@@ -1,984 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FraudGuard CRM v8.0</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FraudGuard CRM v8.6</title>
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--nav:#111c32;--nav2:#1c2b49;--text:#182238;--muted:#778198;--line:#e7eaf1;--blue:#4169e1;--green:#15966b;--red:#dc4b58;--orange:#d78a28;--shadow:0 8px 25px #1725440b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:14px}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}
-button:hover{filter:brightness(.95)}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary{background:#edf0f6;color:#35415a}
-button.danger{background:#fff0f1;color:var(--red)}
-button.success{background:#e7f7f0;color:var(--green)}
-button.warning{background:#fff3df;color:#9a6514}
-button.small{padding:7px 10px;font-size:12px}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:var(--nav);color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5}
-.brand{font-size:21px;font-weight:800;padding:5px 10px 25px}
-.brand span{color:#80a0ff}
-.brand small{display:block;color:#98a5bc;font-size:10px;font-weight:500;letter-spacing:2px;margin-top:5px}
-.nav-label{font-size:10px;color:#7786a2;text-transform:uppercase;letter-spacing:1.4px;padding:15px 10px 8px}
-.nav-btn{width:100%;text-align:left;background:transparent;color:#b9c4d8;margin:3px 0;padding:12px;font-weight:500}
-.nav-btn.active,.nav-btn:hover{background:var(--nav2);color:white}
-.nav-btn span{display:inline-block;width:25px}
-.sidebar-foot{font-size:11px;color:#8492aa;padding:20px 10px;line-height:1.6}
-.main{margin-left:245px;width:calc(100% - 245px);padding:28px 32px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
-.topbar h1{font-size:25px;margin:0}
-.topbar p{margin:6px 0 0;color:var(--muted)}
-.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.user-pill{background:white;border:1px solid var(--line);border-radius:20px;padding:9px 13px;font-size:12px}
-.page{display:none}.page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
-.stat{padding:18px}.stat .label{color:var(--muted);font-size:12px}
-.stat .number{font-size:27px;font-weight:800;margin:10px 0 5px}
-.stat .hint{font-size:11px;color:var(--muted)}
-.panel{padding:19px;margin-bottom:18px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.panel h3{margin:0;font-size:16px}.muted{color:var(--muted)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-.toolbar input,.toolbar select{max-width:230px}
-input,select,textarea{border:1px solid #dfe4ed;border-radius:8px;padding:10px 11px;background:white;color:var(--text);width:100%;min-width:0}
-input:focus,select:focus,textarea:focus{outline:2px solid #dce4ff;border-color:#8298ee}
-textarea{min-height:85px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#59657a}
-.form-group.full{grid-column:1/-1}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:650px}
-th{text-align:left;color:#778198;font-size:11px;text-transform:uppercase;background:#fafbfe}
-th,td{padding:13px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
-td{font-size:12px}tbody tr:hover{background:#fafbff}
-.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
-.high,.critical,.escalated{background:#ffebed;color:#c83b49}
-.medium,.under-review{background:#fff3df;color:#a96c12}
-.low,.resolved,.verified,.completed{background:#e6f7ef;color:#13815c}
-.open{background:#edf1ff;color:#4564c5}
-.pending{background:#f0edff;color:#7456b9}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-.actions button{font-size:11px;padding:7px 9px}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.bar{height:8px;background:#edf0f5;border-radius:10px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--blue);border-radius:10px}
-.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
-.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.profile-field{background:#f7f8fb;padding:12px;border-radius:8px;overflow-wrap:anywhere}
-.profile-field small{display:block;color:var(--muted);margin-bottom:5px}
-.profile-field strong{font-size:12px}
-.notice{padding:12px;background:#edf2ff;color:#425b9f;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:14px}
-.mobile-menu{display:none}
-.chart-bars{display:flex;align-items:end;gap:10px;height:140px;padding:15px 5px 0}
-.chart-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:6px}
-.chart-col i{display:block;background:#7891ec;border-radius:5px 5px 0 0;min-height:4px}
-.chart-col small{font-size:10px;color:var(--muted)}
-.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
-.risk-reason{padding:9px 11px;background:#f7f8fb;border-radius:7px;margin:6px 0;font-size:12px;line-height:1.5}
-.risk-score{font-size:30px;font-weight:800}
-.risk-meter{height:12px;background:#edf0f5;border-radius:10px;overflow:hidden;margin:10px 0 14px}
-.risk-meter span{display:block;height:100%;border-radius:10px}
-.engine-tag{font-size:10px;background:#edf1ff;color:#4564c5;padding:5px 8px;border-radius:15px}
-.check-row{display:flex;gap:9px;align-items:flex-start;padding:10px;background:#f7f8fb;border-radius:8px;margin:6px 0;font-size:12px}
-.check-row input{width:auto;margin-top:2px}
-.case-banner{padding:14px;border-radius:10px;background:#f7f8fb;margin-bottom:12px}
-.evidence-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#f7f8fb;border-radius:8px;margin:7px 0}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#10192b99;z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal-backdrop.show{display:flex}
-.modal{background:white;width:min(850px,100%);max-height:92vh;overflow:auto;border-radius:15px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-head h2{font-size:19px;margin:0}
-.close{background:#f0f2f7;color:#35415a;padding:7px 11px}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
-.section-title{font-weight:800;font-size:13px;margin:20px 0 10px}
-.timeline{border-left:2px solid #dce4fa;margin:10px 0 10px 8px;padding-left:18px}
-.event{position:relative;margin:0 0 18px}
-.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue);left:-24px;top:4px}
-.event p{margin:5px 0;color:#59657a;font-size:12px;line-height:1.5}
-.event small{color:var(--muted);font-size:10px}
-.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#111c32,#263b65);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
-.login-card{background:white;border-radius:16px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px #0004}
-.login-card h1{margin:0 0 5px;font-size:25px}
-.login-card p{color:var(--muted);font-size:13px;line-height:1.5}
-.login-card .form-group{margin:16px 0}
-.login-card button{width:100%}
-#connectionStatus{font-size:11px;border-radius:20px;padding:7px 10px;background:#fff3df;color:#9a6514}
-#toast{position:fixed;bottom:18px;right:18px;z-index:200;background:#172544;color:white;padding:13px 17px;border-radius:9px;max-width:90%;display:none;box-shadow:0 8px 30px #0003}
-#toast.error{background:#a52c3b}
-@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px 18px}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:17px 13px}.mobile-menu{display:inline-block}.topbar h1{font-size:20px}.topbar{align-items:flex-start}.user-pill{display:none}.two-col{grid-template-columns:1fr}.cards{gap:9px}.stat{padding:13px}.stat .number{font-size:23px}.panel{padding:14px}.form-grid,.profile-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.toolbar input,.toolbar select{max-width:none;flex:1 1 140px}}
+:root{--bg:#f3f6fb;--white:#fff;--nav:#14213b;--nav2:#243957;--text:#1b2940;--muted:#78869b;--line:#e5eaf2;--blue:#3268d5;--red:#c83e4d;--amber:#b87918;--green:#21845b;--shadow:0 8px 26px rgba(22,42,75,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}button.secondary{background:#edf2fa;color:#29415f}button.danger{background:#fff0f1;color:var(--red)}button.small{padding:6px 9px;font-size:12px}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--nav);color:white;padding:22px 14px;flex-shrink:0}.brand{font-size:20px;font-weight:800;padding:0 12px 4px}.brand span{color:#8eb2ff}.subbrand{font-size:11px;color:#aab8ce;padding:0 12px 24px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8192ac;padding:13px 12px 7px}.nav button{display:flex;width:100%;background:transparent;color:#cbd6e6;text-align:left;padding:10px 12px;margin:2px 0;font-weight:550}.nav button.active,.nav button:hover{background:var(--nav2);color:white}.main{min-width:0;flex:1;padding:24px 28px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.topbar h1{font-size:24px;margin:0}.date,.muted{color:var(--muted);font-size:12px}.analyst{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:12px}.notice{background:#eef4ff;border:1px solid #d9e5ff;color:#36527d;padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:12px}.warning{background:#fff7e9;border:1px solid #f2dfb9;color:#805813;padding:12px 14px;border-radius:10px;margin:12px 0;font-size:12px}.section{display:none}.section.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}.sectionhead h2{font-size:18px;margin:0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);margin-bottom:16px}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:27px;font-weight:800;margin-top:7px}.metric .hint{font-size:11px;color:var(--muted);margin-top:4px}.panel h3{margin:0 0 14px;font-size:15px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px}.field,input,select,textarea{background:#fff;border:1px solid #dce3ed;border-radius:8px;padding:10px 11px;color:var(--text);width:100%;min-width:0}.toolbar input,.toolbar select{max-width:260px;width:auto;flex:1}.fieldlabel{font-size:12px;font-weight:650;margin:10px 0 5px;display:block}textarea{min-height:75px;resize:vertical}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#fafbfd}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#edf1f7;color:#52637a}.Critical,.High,.Expired,.Potential-Match,.Confirmed-Match{background:#fff0f1;color:#bb3342}.Medium,.Overdue{background:#fff5e5;color:#a56b13}.Low,.Closed,.Resolved,.Verified,.Active,.Clear,.Complete{background:#eaf7f0;color:#21845b}.Open,.Under-Review,.Pending,.Escalated,.Not-Started{background:#edf3ff;color:#3864b0}.riskreasons{display:flex;gap:5px;flex-wrap:wrap}.reason{font-size:10px;background:#f1f4f8;padding:4px 7px;border-radius:6px;color:#53647a}.empty{padding:25px;text-align:center;color:var(--muted)}.bar{height:8px;border-radius:10px;background:#edf1f6;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}.modalback{position:fixed;inset:0;background:#101b2d88;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:15px;width:min(800px,100%);max-height:92vh;overflow:auto;padding:21px;box-shadow:0 20px 70px #0d1b3370}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h3{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.span2{grid-column:1/-1}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.detailrow{display:grid;grid-template-columns:150px 1fr;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.detailrow b{color:var(--muted)}.footer{font-size:11px;color:var(--muted);text-align:center;margin-top:28px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:10px;border-bottom:1px solid var(--line);font-size:12px}.checkrow input{width:auto;margin-top:3px}.timeline{border-left:2px solid #dce5f2;margin:12px 0 12px 7px;padding-left:15px}.timelineitem{position:relative;padding:0 0 14px;font-size:12px}.timelineitem:before{content:"";position:absolute;left:-21px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--blue)}.subpanel{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:13px;margin:13px 0}.subpanel h4{margin:0 0 9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inline-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:850px){.sidebar{width:200px}.main{padding:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.app{display:block}.sidebar{width:auto;padding:12px;position:sticky;top:0;z-index:3}.brand{display:inline-block;padding:0 8px}.subbrand,.navlabel{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:9px}.nav button{width:auto;white-space:nowrap;margin:0;padding:8px 10px;font-size:11px}.main{padding:15px}.topbar h1{font-size:20px}.analyst{display:none}.cards{gap:9px}.metric{padding:13px}.metric .value{font-size:23px}.formgrid,.two{grid-template-columns:1fr}.span2{grid-column:auto}.sectionhead{align-items:flex-start;flex-direction:column}.detailrow{grid-template-columns:110px 1fr}}
 </style>
 </head>
 <body>
-
-<div class="login-screen" id="loginScreen">
- <div class="login-card">
-  <h1>◈ Fraud<span style="color:#4169e1">Guard</span></h1>
-  <p>Fraud Operations CRM · v8.0</p>
-  <div class="notice">Sign in using the analyst account you created in Supabase.</div>
-  <form id="loginForm">
-   <div class="form-group"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Analyst email"></div>
-   <div class="form-group"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"></div>
-   <button id="loginButton" type="submit">Sign in securely</button>
-  </form>
-  <p id="loginError" style="color:#dc4b58"></p>
-  <p style="font-size:11px">Demo environment · Fictional customer records only.</p>
- </div>
-</div>
-
-<div class="app" id="app" style="display:none">
-<aside class="sidebar" id="sidebar">
- <div class="brand">◈ Fraud<span>Guard</span><small>FRAUD OPERATIONS CRM · v8.0</small></div>
- <div class="nav-label">Workspace</div>
- <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
- <button class="nav-btn" data-page="transactions"><span>⇄</span>Transactions</button>
- <button class="nav-btn" data-page="customers"><span>♙</span>Customers</button>
- <button class="nav-btn" data-page="investigations"><span>⌕</span>Investigations</button>
- <button class="nav-btn" data-page="alerts"><span>⚑</span>Risk Alerts</button>
- <div class="nav-label">Management</div>
- <button class="nav-btn" data-page="audit"><span>▤</span>Audit Trail</button>
- <button class="nav-btn" data-page="reports"><span>▥</span>Reports & Exports</button>
- <button class="nav-btn" data-page="settings"><span>⚙</span>Settings</button>
- <div class="sidebar-foot">FraudGuard demonstration environment.<br>All customer records are fictional.</div>
-</aside>
-
+<div class="app">
+<aside class="sidebar">
+<div class="brand">Fraud<span>Guard</span></div><div class="subbrand">FRAUD OPERATIONS & COMPLIANCE · v8.6</div>
+<div class="navlabel">Workspace</div>
+<nav class="nav">
+<button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="transactions">⇄ Transactions</button><button data-page="customers">♙ Customers</button><button data-page="compliance">▣ AML & KYC</button><button data-page="cases">▤ Investigations</button><button data-page="evidence">▣ Evidence register</button><button data-page="alerts">⚑ Risk alerts</button><button data-page="audit">◷ Audit trail</button><button data-page="reports">▥ Reports & exports</button><button data-page="settings">⚙ Settings</button>
+</nav></aside>
 <main class="main">
-<header class="topbar">
- <div style="display:flex;gap:10px;align-items:center">
-  <button class="mobile-menu secondary" onclick="toggleMenu()">☰</button>
-  <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Fraud operations overview and monitoring.</p></div>
- </div>
- <div class="top-actions">
-  <span id="connectionStatus">Connecting...</span>
-  <span class="user-pill" id="analystLabel">Analyst</span>
-  <button onclick="openCaseForm()">+ New Case</button>
-  <button class="secondary small" onclick="logout()">Sign out</button>
- </div>
-</header>
-
-<section class="page active" id="dashboard">
- <div class="cards" id="dashboardStats"></div>
- <div class="two-col">
-  <div class="panel"><div class="panel-head"><h3>Transaction monitoring</h3><button class="secondary small" onclick="showPage('transactions')">View transactions</button></div><div id="dashboardChart"></div></div>
-  <div class="panel"><div class="panel-head"><h3>Risk distribution</h3></div><div id="riskDistribution"></div></div>
- </div>
- <div class="panel"><div class="panel-head"><h3>Recent investigations</h3><button class="secondary small" onclick="showPage('investigations')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Customer</th><th>Priority</th><th>Analyst</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentCases"></tbody></table></div></div>
+<div class="topbar"><div><h1 id="pageTitle">Dashboard</h1><div class="date" id="dateLabel"></div></div><div class="analyst">Analyst workspace · Demo environment</div></div>
+<div class="notice"><b>Portfolio demonstration only.</b> All records are fictional. Risk indicators support human review and are not proof of fraud. Data is stored in this browser only; this app is not connected to bank systems.</div>
+<section id="dashboard" class="section active"><div class="cards" id="dashMetrics"></div><div class="grid2"><div class="panel"><h3>Risk distribution</h3><div id="riskDistribution"></div></div><div class="panel"><h3>Monitoring overview</h3><div id="monitorSummary"></div></div></div><div class="panel"><h3>Recent high-priority transactions</h3><div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk</th><th>Indicators</th><th></th></tr></thead><tbody id="dashRecent"></tbody></table></div></div></section>
+<section id="transactions" class="section"><div class="sectionhead"><h2>Transaction monitoring</h2><button onclick="transactionForm()">+ Add transaction</button></div><div class="cards" id="txMetrics"></div><div class="panel"><div class="toolbar"><input id="txSearch" placeholder="Search transaction or customer" oninput="renderTransactions()"><select id="txRisk" onchange="renderTransactions()"><option value="">All risk levels</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="txIndicator" onchange="renderTransactions()"><option value="">All indicators</option><option value="Velocity">24-hour velocity</option><option value="Unusual amount">Unusual amount</option><option value="New beneficiary">First-time beneficiary</option><option value="High-risk customer">High-risk customer</option><option value="KYC">KYC gap</option></select></div><div class="tablewrap"><table><thead><tr><th>Transaction ID</th><th>Customer</th><th>Amount</th><th>Date</th><th>Risk score</th><th>Risk</th><th>Indicators</th><th>Action</th></tr></thead><tbody id="txTable"></tbody></table></div></div></section>
+<section id="customers" class="section"><div class="sectionhead"><h2>Customer 360° profiles</h2><button onclick="customerForm()">+ Add customer</button></div><div class="panel"><div class="toolbar"><input id="customerSearch" placeholder="Search name, ID, city" oninput="renderCustomers()"><select id="customerRisk" onchange="renderCustomers()"><option value="">All risk profiles</option><option>High</option><option>Medium</option><option>Low</option></select></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Type</th><th>Location</th><th>KYC</th><th>Risk profile</th><th>Transactions</th><th></th></tr></thead><tbody id="customerTable"></tbody></table></div></div></section>
+<section id="compliance" class="section">
+<div class="sectionhead"><h2>AML & KYC compliance management</h2><div class="inline-actions"><button class="secondary" onclick="exportCompliance()">Export compliance CSV</button><button onclick="runDemoScreening()">Run demo screening</button></div></div>
+<div class="warning"><b>Simulation notice:</b> PEP and sanctions screening below is fictional and is not connected to live external lists or screening providers. A potential match is not a confirmed match and must be reviewed by a qualified human analyst. This portfolio tool does not establish FICA or legal compliance.</div>
+<div class="cards" id="complianceMetrics"></div>
+<div class="panel"><h3>Customer due diligence register</h3><div class="toolbar"><input id="kycSearch" placeholder="Search customer or ID" oninput="renderCompliance()"><select id="kycFilter" onchange="renderCompliance()"><option value="">All KYC statuses</option><option>Verified</option><option>Pending</option><option>Expired</option><option>Overdue</option></select><select id="eddFilter" onchange="renderCompliance()"><option value="">All due diligence</option><option>EDD Required</option><option>EDD Complete</option><option>Standard CDD</option></select><select id="screenFilter" onchange="renderCompliance()"><option value="">All screening outcomes</option><option>Clear</option><option>Potential Match</option><option>Confirmed Match</option><option>Escalated for Review</option></select></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Risk</th><th>Identity</th><th>Address</th><th>CDD / EDD</th><th>PEP</th><th>Sanctions</th><th>Next review</th><th></th></tr></thead><tbody id="complianceTable"></tbody></table></div></div>
+<div class="grid2"><div class="panel"><h3>Review queue</h3><div id="reviewQueue"></div></div><div class="panel"><h3>Compliance overview</h3><div id="complianceOverview"></div></div></div>
 </section>
-
-<section class="page" id="transactions">
- <div class="panel">
-  <div class="panel-head"><h3>Transaction monitoring</h3><button onclick="openTransactionForm()">+ Add transaction</button></div>
-  <div class="notice"><strong>Automatic risk engine:</strong> Transaction history, beneficiary history, activity frequency, customer risk profile and KYC status.</div>
-  <div class="toolbar"><input id="transactionSearch" placeholder="Search transactions..." oninput="renderTransactions()"><select id="transactionRiskFilter" onchange="renderTransactions()"><option value="">All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select><select id="transactionStatusFilter" onchange="renderTransactions()"><option value="">All review statuses</option><option value="Pending">Pending</option><option value="Reviewed">Reviewed</option></select></div>
-  <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Type</th><th>Risk score</th><th>Risk</th><th>Review</th><th>Actions</th></tr></thead><tbody id="transactionTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="customers">
- <div class="panel">
-  <div class="panel-head"><h3>Customer database <span class="muted" id="customerCount"></span></h3><button onclick="openCustomerForm()">+ Add customer</button></div>
-  <div class="toolbar"><input id="customerSearch" placeholder="Search name, ID or email..." oninput="renderCustomers()"><select id="customerTypeFilter" onchange="renderCustomers()"><option value="">All customer types</option><option>Personal</option><option>Business</option></select><select id="customerKycFilter" onchange="renderCustomers()"><option value="">All KYC statuses</option><option>Verified</option><option>Pending</option><option>Review Required</option></select></div>
-  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Type</th><th>KYC</th><th>Risk</th><th>Linked transactions</th><th>Action</th></tr></thead><tbody id="customerTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="investigations">
- <div class="cards" id="caseStats"></div>
- <div class="panel">
-  <div class="panel-head"><h3>Investigation management</h3><button onclick="openCaseForm()">+ Create investigation</button></div>
-  <div class="toolbar"><input id="caseSearch" placeholder="Search case, customer or analyst..." oninput="renderCases()"><select id="caseStatusFilter" onchange="renderCases()"><option value="">All statuses</option><option>Open</option><option>Under Review</option><option>Escalated</option><option>Resolved</option></select><select id="casePriorityFilter" onchange="renderCases()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
-  <div class="table-wrap"><table><thead><tr><th>Case ID</th><th>Customer</th><th>Transaction</th><th>Priority</th><th>Analyst</th><th>Status</th><th>Updated</th><th>Workspace</th></tr></thead><tbody id="caseTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="alerts">
- <div class="panel"><div class="panel-head"><h3>Risk alerts</h3><span class="muted">Transactions requiring attention</span></div>
- <div class="notice">Alerts are indicators for human review, not proof of fraud.</div>
- <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Risk score</th><th>Risk reasons</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
-</section>
-
-<section class="page" id="audit">
- <div class="panel"><div class="panel-head"><h3>System audit trail</h3><button onclick="exportCSV('audit')">Export audit CSV</button></div>
- <div class="notice">Audit events are stored in the Supabase database. This demonstration is not a certified tamper-proof compliance system.</div>
- <div class="toolbar"><input id="auditSearch" placeholder="Search action, analyst or record..." oninput="renderAudit()"><select id="auditEntityFilter" onchange="renderAudit()"><option value="">All record types</option><option>Case</option><option>Customer</option><option>Transaction</option><option>System</option></select></div>
- <div class="table-wrap"><table><thead><tr><th>Date and time</th><th>Action</th><th>Record type</th><th>Record ID</th><th>Details</th><th>Analyst</th></tr></thead><tbody id="auditTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="reports">
- <div class="cards" id="reportStats"></div>
- <div class="panel"><div class="panel-head"><h3>Investigation outcomes</h3></div><div id="outcomeStats"></div></div>
- <div class="panel"><div class="panel-head"><h3>Export your data</h3></div><p class="muted">Download records as CSV files.</p><div class="actions"><button onclick="exportCSV('customers')">Export customers</button><button onclick="exportCSV('transactions')">Export transactions</button><button onclick="exportCSV('cases')">Export investigations</button><button onclick="exportCSV('audit')">Export audit trail</button></div></div>
-</section>
-
-<section class="page" id="settings">
- <div class="panel"><h3>FraudGuard environment</h3>
- <div class="notice">v8.0 uses Supabase authentication and central database storage. Local browser storage is retained as a recovery copy.</div>
- <div class="profile-grid">
- <div class="profile-field"><small>Version</small><strong>8.0 – Backend integration</strong></div>
- <div class="profile-field"><small>Database</small><strong>Supabase PostgreSQL</strong></div>
- <div class="profile-field"><small>Authentication</small><strong>Supabase Auth</strong></div>
- <div class="profile-field"><small>Data synchronisation</small><strong id="syncDescription">Waiting for connection</strong></div>
- </div>
- <div class="section-title">Risk engine rules</div>
- <div class="risk-reason">Transaction amount at least 3× historical average: +30 points.</div>
- <div class="risk-reason">Transaction amount at least R50,000: +25 points; at least R20,000: +15 points.</div>
- <div class="risk-reason">New beneficiary: +20 points.</div>
- <div class="risk-reason">Multiple transactions within 24 hours: +10 to +30 points.</div>
- <div class="risk-reason">Customer risk profile: +10 or +20 points.</div>
- <div class="risk-reason">KYC not verified: +10 points.</div>
- <p class="footer-note">Scores capped at 100. High: 75–100. Medium: 40–74. Low: 0–39. Illustrative rules, not a validated banking model.</p>
- <div class="section-title">Database tools</div>
- <div class="actions"><button class="secondary" onclick="exportBackup()">Download full backup</button><button class="secondary" onclick="syncNow()">Synchronise now</button></div>
- <p class="footer-note">The reset function is intentionally disabled in the connected version to prevent accidental deletion of your database.</p>
- </div>
-</section>
-</main>
-</div>
-
-<div class="modal-backdrop" id="formBackdrop" onclick="backdropClose(event,'formBackdrop')"><div class="modal"><div class="modal-head"><h2 id="formTitle">Add record</h2><button class="close" onclick="closeModal('formBackdrop')">✕</button></div><div id="formContent"></div></div></div>
-<div class="modal-backdrop" id="workspaceBackdrop" onclick="backdropClose(event,'workspaceBackdrop')"><div class="modal"><div class="modal-head"><div><h2 id="workspaceTitle">Workspace</h2><small class="muted" id="workspaceSub"></small></div><button class="close" onclick="closeModal('workspaceBackdrop')">✕</button></div><div id="workspaceContent"></div></div></div>
-<div id="toast"></div>
-
+<section id="cases" class="section"><div class="sectionhead"><h2>Investigation management</h2><button onclick="caseForm()">+ New case</button></div><div class="cards" id="caseMetrics"></div><div class="panel"><div class="toolbar"><input id="caseSearch" placeholder="Search case or customer" oninput="renderCases()"><select id="caseStatus" onchange="renderCases()"><option value="">All statuses</option><option>Open</option><option>Under Review</option><option>Escalated</option><option>Closed</option></select></div><div class="tablewrap"><table><thead><tr><th>Case ID</th><th>Customer</th><th>Reason</th><th>Priority</th><th>Status</th><th>Assigned to</th><th></th></tr></thead><tbody id="caseTable"></tbody></table></div></div></section>
+<section id="evidence" class="section"><div class="sectionhead"><h2>Evidence register</h2><button onclick="evidenceForm()">+ Register evidence</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Evidence ID</th><th>Case</th><th>Type</th><th>Reference</th><th>Description</th><th>Collected by</th><th>Date</th></tr></thead><tbody id="evidenceTable"></tbody></table></div></div></section>
+<section id="alerts" class="section"><div class="sectionhead"><h2>Risk alerts</h2><button class="secondary" onclick="recalculateAll()">↻ Re-run monitoring</button></div><div class="notice">Alerts are generated by transparent demo rules. An alert is a prompt for review, not a finding of fraud.</div><div id="alertList"></div></section>
+<section id="audit" class="section"><div class="sectionhead"><h2>Audit trail</h2><button class="secondary" onclick="exportAudit()">Export audit CSV</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Date & time</th><th>Analyst</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditTable"></tbody></table></div></div></section>
+<section id="reports" class="section"><div class="sectionhead"><h2>Reports & exports</h2></div><div class="cards" id="reportMetrics"></div><div class="panel"><h3>Export portfolio data</h3><p class="muted">Download fictional demo records as CSV files for review in Excel or Power BI.</p><div class="toolbar"><button onclick="exportCSV('transactions')">Transactions CSV</button><button onclick="exportCSV('customers')">Customers CSV</button><button onclick="exportCSV('cases')">Investigations CSV</button><button onclick="exportCompliance()">Compliance CSV</button><button class="secondary" onclick="exportAudit()">Audit CSV</button></div></div></section>
+<section id="settings" class="section"><div class="sectionhead"><h2>Settings & environment</h2></div><div class="panel"><h3>Application information</h3><div class="detailrow"><b>Application</b><span>FraudGuard CRM v8.6</span></div><div class="detailrow"><b>Environment</b><span>Fictional portfolio demonstration</span></div><div class="detailrow"><b>Storage</b><span>Browser local storage on this device</span></div><div class="detailrow"><b>Monitoring</b><span>Explainable rules-based scoring (0–100)</span></div><div class="detailrow"><b>Data source</b><span>Fictional customer profiles and generated activity</span></div><div class="detailrow"><b>Screening</b><span>Simulated only; no external PEP or sanctions lists</span></div><div class="detailrow"><b>Security status</b><span>Not production-ready; no authentication or server-side controls</span></div></div><div class="panel"><h3>Demo data management</h3><p class="muted">Reset restores the original fictional dataset and removes local changes. Export anything you need before resetting.</p><button class="danger" onclick="resetDemo()">Reset demo data</button></div></section>
+<div class="footer">FraudGuard CRM · v8.6 · Fictional data only · Human review required</div>
+</main></div>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Details</h3><button class="secondary small" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
-"use strict";
-
-/* SUPABASE CONFIGURATION */
-const SUPABASE_URL="https://qxmupehdyophvbbiwaal.supabase.co";
-const SUPABASE_KEY="sb_publishable_jmr-NQjD3vxE3sLbdItjzA_CdUKQM8k";
-const STORAGE_KEY="fraudguard_v3_database";
-const TABLES={
- customers:"customers",
- transactions:"transactions",
- cases:"cases",
- auditLog:"audit_logs"
-};
-const ANALYSTS=["Demo Analyst","Senior Fraud Analyst","KYC Review Team","Investigation Team","Risk Operations"];
-let db;
-let supabase;
-let currentUser=null;
-let activeCaseId=null;
-let cloudReady=false;
-let syncTimer=null;
-let syncing=false;
-let saveQueued=false;
-let toastTimer=null;
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=value=>"R "+Number(value||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateNow=()=>new Date().toISOString();
-const dateText=value=>value?new Date(value).toLocaleString():"—";
-const makeId=(prefix,list)=>{let id;do{id=prefix+Math.random().toString(36).slice(2,8).toUpperCase()}while((list||[]).some(x=>x.id===id));return id};
-const riskLevel=score=>Number(score)>=75?"High":Number(score)>=40?"Medium":"Low";
-const pill=value=>`<span class="pill ${String(value||"").toLowerCase().replace(/\s+/g,"-")}">${esc(value||"—")}</span>`;
-
-function notify(message,error=false){
- const el=$("toast");
- el.textContent=message;
- el.className=error?"error":"";
- el.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.style.display="none",4500);
+const $=id=>document.getElementById(id),STORE_KEY='fraudguard_v82_demo';
+let db={customers:[],transactions:[],cases:[],evidence:[],audit:[]};
+const names=['Aiden Mokoena','Naledi Dlamini','Thabo Nkosi','Lerato Khumalo','Sipho Ndlovu','Amara Naidoo','Kabelo Molefe','Zanele Mthembu','Neo Maseko','Palesa Botha','Musa Zulu','Karabo Pillay','Lindiwe Sithole','Tumelo van der Merwe','Bongani Cele','Refilwe Jacobs','Sizwe Mabena','Nokuthula Mhlongo','Mpho Radebe','Onthatile Daniels'];
+const cities=['Johannesburg','Pretoria','Soweto','Centurion','Midrand','Sandton','Kempton Park','Randburg','Benoni','Roodepoort'],banks=['First National Bank','Standard Bank','Absa','Nedbank','Capitec'];
+const pick=a=>a[Math.floor(Math.random()*a.length)],money=n=>'R '+Number(n||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateAgo=(days,hour=12)=>{let d=new Date();d.setDate(d.getDate()-days);d.setHours(hour,Math.floor(Math.random()*60),0,0);return d.toISOString()},now=()=>new Date().toISOString();
+function audit(action,details){db.audit.unshift({id:'AUD'+Date.now(),date:now(),analyst:'Demo Analyst',action,details});db.audit=db.audit.slice(0,500)}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(db))}
+function initCompliance(c,index=0){
+c.kycDetails=c.kycDetails||{};let k=c.kycDetails;
+k.identityStatus=k.identityStatus||c.kyc||'Pending';k.addressStatus=k.addressStatus||'Pending';k.proofOfIncome=k.proofOfIncome||'Not supplied';k.sourceOfFunds=k.sourceOfFunds||'Not recorded';k.lastReviewed=k.lastReviewed||dateAgo(90);k.reviewDue=k.reviewDue||dateAgo(-180);
+c.compliance=c.compliance||{};let x=c.compliance;
+x.cddStatus=x.cddStatus||((k.identityStatus==='Verified'&&k.addressStatus==='Verified'&&k.sourceOfFunds!=='Not recorded')?'Complete':'Pending');
+x.eddRequired=typeof x.eddRequired==='boolean'?x.eddRequired:c.riskProfile==='High';
+x.eddStatus=x.eddStatus||(x.eddRequired?'Pending':'Not Required');
+x.pepStatus=x.pepStatus||'Not Screened';x.sanctionsStatus=x.sanctionsStatus||'Not Screened';
+x.lastScreened=x.lastScreened||'';x.nextReview=x.nextReview||k.reviewDue;
+x.screeningNotes=x.screeningNotes||'';x.eddRationale=x.eddRationale||(x.eddRequired?'High-risk customer profile requires enhanced review.':'');
 }
-function setConnection(text,ok=false){
- $("connectionStatus").textContent=text;
- $("connectionStatus").style.background=ok?"#e6f7ef":"#fff3df";
- $("connectionStatus").style.color=ok?"#13815c":"#9a6514";
- $("syncDescription").textContent=text;
+function generateDemo(){
+let customers=[];
+for(let i=1;i<=100;i++){let kyc=i%13===0?'Pending':i%17===0?'Expired':'Verified';customers.push({id:'C'+String(i).padStart(4,'0'),name:(i>20?names[(i-1)%20]+' '+(Math.floor(i/20)+1):names[(i-1)%20]),type:i%5===0?'Business':'Personal',email:'customer'+i+'@example.test',phone:'07'+String(10000000+i).slice(-8),city:pick(cities),kyc,riskProfile:i%11===0?'High':i%4===0?'Medium':'Low',joined:dateAgo(30+i),notes:'Fictional demo customer profile.',accountNumber:'****'+(1000+i),accountType:i%5===0?'Business Current':'Cheque',accountStatus:'Active',occupation:i%5===0?'Small business owner':pick(['Teacher','Consultant','Administrator','Engineer','Retail manager','Student']),customerSegment:i%5===0?'SME':'Individual',kycDetails:{identityStatus:kyc,addressStatus:i%17===0?'Review due':'Verified',proofOfIncome:i%3===0?'On file':'Not supplied',lastReviewed:dateAgo(80),reviewDue:dateAgo(-180),sourceOfFunds:'Salary / business income'},beneficiaries:[{name:'Known beneficiary '+i,account:'****'+(2000+i),bank:pick(banks),added:dateAgo(120),status:'Active'}],activity:[]})}
+let transactions=[];for(let i=1;i<=180;i++){let c=customers[(i*7)%100],amt=Math.round((500+Math.random()*38000)/10)*10;if(i%37===0)amt=65000+Math.round(Math.random()*35000);transactions.push({id:'TX'+String(i).padStart(5,'0'),customerId:c.id,amount:amt,description:pick(['Online purchase','Electronic transfer','Account payment','Salary payment','Cash withdrawal','Business payment']),beneficiary:i%7===0?'New beneficiary '+i:'Known beneficiary '+c.id.slice(1),newBeneficiary:i%7===0,date:dateAgo(Math.floor(Math.random()*12),Math.floor(Math.random()*24)),status:pick(['Completed','Completed','Pending','Reviewed']),riskScore:0,risk:'Low',reasons:[]})}
+db={customers,transactions,cases:[],evidence:[],audit:[]};
+for(let i=1;i<=14;i++){let t=transactions[i*8],c=customers.find(x=>x.id===t.customerId);db.cases.push({id:'CASE'+String(i).padStart(4,'0'),customerId:c.id,transactionId:t.id,reason:'Unusual transaction activity',priority:i%4===0?'Critical':i%3===0?'High':'Medium',status:i%5===0?'Closed':i%4===0?'Under Review':'Open',assignedTo:pick(['Fraud Operations','Senior Analyst','AML Review Team']),notes:'Review transaction context, customer history and supporting records.',checklist:[],timeline:[],evidenceIds:[],decision:'Pending',decisionReason:'',escalatedTo:'',escalationReason:'',closureSummary:'',outcome:'',created:dateAgo(i*2),updated:dateAgo(i)})}
+transactions.forEach(t=>{let c=customers.find(x=>x.id===t.customerId);c.activity.push({date:t.date,description:t.description,amount:t.amount})});transactions.forEach(scoreRisk);customers.forEach((c,i)=>initCompliance(c,i));db.audit=[];audit('DEMO_INITIALISED','Generated fictional customer, transaction, investigation and compliance records.');save();
 }
-function analystName(){
- return currentUser?.email||"Authenticated Analyst";
-}
-
-/* SAMPLE DATA */
-function sampleData(){
- const customers=[
- {id:"CUS1001",name:"Thabo Mokoena",email:"thabo.m@example.test",phone:"071 000 1001",accountType:"Personal",accountNumber:"****1001",kyc:"Verified",risk:"Low",riskScore:18,riskReason:"Normal account activity",occupation:"Teacher",identificationType:"South African ID",verificationDate:"2026-02-12",createdDate:"2026-02-12"},
- {id:"CUS1002",name:"Naledi Dlamini",email:"naledi.d@example.test",phone:"071 000 1002",accountType:"Personal",accountNumber:"****1002",kyc:"Pending",risk:"High",riskScore:86,riskReason:"Unusual transaction pattern",occupation:"Consultant",identificationType:"South African ID",verificationDate:"",createdDate:"2026-03-05"},
- {id:"CUS1003",name:"Brightway Trading",email:"accounts@brightway.example",phone:"011 000 1003",accountType:"Business",accountNumber:"****1003",kyc:"Verified",risk:"Medium",riskScore:54,riskReason:"Higher-than-usual transaction value",occupation:"Retail trading",identificationType:"Company registration",verificationDate:"2026-01-20",createdDate:"2026-01-20"},
- {id:"CUS1004",name:"Lerato Nkosi",email:"lerato.n@example.test",phone:"071 000 1004",accountType:"Personal",accountNumber:"****1004",kyc:"Verified",risk:"Low",riskScore:22,riskReason:"No significant risk indicators",occupation:"Administrator",identificationType:"South African ID",verificationDate:"2026-02-18",createdDate:"2026-02-18"}
- ];
- const transactions=[
- {id:"TXN1001",customerId:"CUS1001",amount:1250,type:"Online purchase",recipient:"Retail merchant",status:"Completed",date:"2026-11-02",score:18,reviewed:true},
- {id:"TXN1002",customerId:"CUS1002",amount:48500,type:"Electronic transfer",recipient:"New beneficiary",status:"Pending",date:"2026-11-03",score:86,reviewed:false},
- {id:"TXN1003",customerId:"CUS1003",amount:27500,type:"Business payment",recipient:"Supplier account",status:"Completed",date:"2026-11-04",score:54,reviewed:false},
- {id:"TXN1004",customerId:"CUS1004",amount:890,type:"Card payment",recipient:"Grocery merchant",status:"Completed",date:"2026-11-05",score:22,reviewed:true}
- ];
- return {customers,transactions,cases:[
- {id:"CASE1001",transactionId:"TXN1002",customerId:"CUS1002",priority:"High",analyst:"Senior Fraud Analyst",status:"Under Review",notes:"Review unusual transfer to a new beneficiary."},
- {id:"CASE1002",transactionId:"TXN1003",customerId:"CUS1003",priority:"Medium",analyst:"Demo Analyst",status:"Open",notes:"Confirm payment pattern against expected business activity."}
- ],auditLog:[]};
-}
-
-/* LOCAL DATA */
-function loadData(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  if(saved){
-   const parsed=JSON.parse(saved);
-   if(parsed&&Array.isArray(parsed.customers)&&Array.isArray(parsed.transactions)&&Array.isArray(parsed.cases))return parsed;
-  }
- }catch(e){console.warn(e)}
- return sampleData();
-}
-function saveData(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
- catch(e){notify("Local storage unavailable. Download a backup.",true)}
- if(cloudReady){
-  clearTimeout(syncTimer);
-  syncTimer=setTimeout(()=>syncToCloud(),1200);
- }
-}
-function migrate(){
- db.customers=db.customers||[];
- db.transactions=db.transactions||[];
- db.cases=db.cases||[];
- db.auditLog=db.auditLog||[];
- db.cases.forEach(c=>{
-  if(!c.createdAt)c.createdAt=dateNow();
-  if(!c.updatedAt)c.updatedAt=c.createdAt;
-  if(!Array.isArray(c.evidence))c.evidence=[];
-  if(!Array.isArray(c.activity))c.activity=[];
-  if(!Array.isArray(c.checklist))c.checklist=[];
-  if(!c.outcome)c.outcome="";
-  if(!c.closureReason)c.closureReason="";
-  if(!c.escalationReason)c.escalationReason="";
-  if(typeof c.escalated!=="boolean")c.escalated=c.status==="Escalated";
- });
-}
-function expandCustomerDatabase(){
- const existing=new Set(db.customers.map(c=>c.id));
- for(let i=1;i<=100;i++){
-  const id="CUS"+(1000+i);
-  if(existing.has(id))continue;
-  const business=i%4===0;
-  const names=["Amara","Sipho","Lerato","Kabelo","Mpho","Thandi","Nokuthula","Neo","Karabo","Anele"];
-  const surnames=["Molefe","Nkosi","Mokoena","Dlamini","Pillay","Naidoo","Botha","Khumalo","Mahlangu","Mabena"];
-  const name=business?["Mahlangu Supplies","Ubuntu Digital","Bright Future Holdings","Khanyisa Trading","BluePeak Logistics"][i%5]:names[i%10]+" "+surnames[(i*3)%10];
-  const score=[16,27,42,58,73,84,33,21,66,49][i%10];
-  db.customers.push({id,name,email:(business?"info@":"customer")+i+"@example.test",phone:"07"+String(10000000+i),accountType:business?"Business":"Personal",accountNumber:"****"+String(1000+i),kyc:i%7===0?"Pending":"Verified",risk:riskLevel(score),riskScore:score,riskReason:score>=75?"Unusual transaction pattern":score>=40?"Activity requires monitoring":"No significant risk indicators",occupation:business?"Commercial services":"General employment",identificationType:business?"Company registration":"South African ID",verificationDate:i%7===0?"":"2026-08-01",createdDate:"2026-08-01"});
- }
- db.customers.forEach((c,index)=>{
-  const linked=db.transactions.filter(t=>t.customerId===c.id);
-  for(let j=linked.length;j<3;j++){
-   const score=Number(c.riskScore||20);
-   db.transactions.push({id:"TXN"+(2000+index*3+j),customerId:c.id,amount:[650,2450,7800,12500,32000][(index+j)%5],type:["Card payment","Electronic transfer","Online purchase","Account payment"][(index+j)%4],recipient:["Retail merchant","Known beneficiary","Online service","Supplier account"][(index+j)%4],status:"Completed",date:"2026-08-"+String(10+(index+j)%18).padStart(2,"0"),score:Math.min(99,Math.max(5,score+((j%2)*8-4))),reviewed:j===0});
-  }
- });
- db.customers.forEach((c,index)=>{
-  if(index%4===1&&!db.cases.some(k=>k.customerId===c.id)){
-   const tx=db.transactions.find(t=>t.customerId===c.id);
-   db.cases.push({id:makeId("CASE",db.cases),customerId:c.id,transactionId:tx?.id||"",priority:c.riskScore>=75?"High":"Medium",analyst:ANALYSTS[index%ANALYSTS.length],status:"Open",notes:"Initial review required for this fictional customer profile."});
-  }
- });
- migrate();
-}
-function getCustomer(id){return db.customers.find(c=>c.id===id)}
-function getTransaction(id){return db.transactions.find(t=>t.id===id)}
-function getCase(id){return db.cases.find(c=>c.id===id)}
-
-/* SUPABASE DATABASE ADAPTER
-   Each operational record is stored as:
-   { id: text, data: jsonb, updated_at: timestamptz }
-*/
-function tableRows(table){
- if(table==="customers")return db.customers;
- if(table==="transactions")return db.transactions;
- if(table==="cases")return db.cases;
- return db.auditLog;
-}
-async function fetchTable(table){
- const {data,error}=await supabase.from(table).select("id,data,updated_at");
- if(error)throw new Error(table+": "+error.message);
- return (data||[]).map(row=>row.data).filter(Boolean);
-}
-async function loadCloudDatabase(){
- setConnection("Loading cloud data...");
- const [customers,transactions,cases,auditLog]=await Promise.all([
-  fetchTable(TABLES.customers),
-  fetchTable(TABLES.transactions),
-  fetchTable(TABLES.cases),
-  fetchTable(TABLES.auditLog)
- ]);
- const total=customers.length+transactions.length+cases.length+auditLog.length;
- if(total===0){
-  // First-time migration: upload existing browser data only when cloud is empty.
-  migrate();
-  expandCustomerDatabase();
-  recalculateAllRisk();
-  await syncToCloud(true);
-  audit("Initial database migration","System","DATABASE","Existing browser demonstration records uploaded to Supabase.");
-  await syncToCloud(true);
- }else{
-  // The cloud database is authoritative after initial migration.
-  db={customers,transactions,cases,auditLog};
-  migrate();
-  recalculateAllRisk();
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
- }
- cloudReady=true;
- renderAll();
- setConnection("Connected · Supabase",true);
- notify("Supabase database loaded successfully.");
-}
-async function syncToCloud(initial=false){
- if(!supabase||!currentUser)return;
- if(syncing){saveQueued=true;return}
- syncing=true;
- setConnection("Synchronising...");
- try{
-  for(const table of Object.values(TABLES)){
-   const records=tableRows(table);
-   // Small batches avoid oversized requests.
-   for(let i=0;i<records.length;i+=100){
-    const batch=records.slice(i,i+100).map(record=>({
-     id:String(record.id),
-     data:record,
-     updated_at:dateNow()
-    }));
-    if(batch.length){
-     const {error}=await supabase.from(table).upsert(batch,{onConflict:"id"});
-     if(error)throw new Error(table+": "+error.message);
-    }
-   }
-  }
-  setConnection("Connected · Synced",true);
-  if(!initial)$("syncDescription").textContent="All records synchronised";
- }catch(error){
-  console.error("Supabase sync failed:",error);
-  setConnection("Sync error",false);
-  notify("Database sync failed: "+error.message,true);
- }finally{
-  syncing=false;
-  if(saveQueued){
-   saveQueued=false;
-   syncToCloud();
-  }
- }
-}
-async function syncNow(){
- if(!currentUser){notify("Please sign in first.",true);return}
- await syncToCloud();
-}
-async function logout(){
- if(!supabase)return;
- const {error}=await supabase.auth.signOut();
- if(error){notify(error.message,true);return}
- cloudReady=false;currentUser=null;
- $("app").style.display="none";
- $("loginScreen").style.display="flex";
- $("loginPassword").value="";
-}
-
-/* AUTHENTICATION */
-async function signIn(email,password){
- $("loginError").textContent="";
- $("loginButton").disabled=true;
- $("loginButton").textContent="Signing in...";
- try{
-  const {data,error}=await supabase.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  currentUser=data.user;
-  await startAuthenticatedApp();
- }catch(error){
-  $("loginError").textContent=error.message;
- }finally{
-  $("loginButton").disabled=false;
-  $("loginButton").textContent="Sign in securely";
- }
-}
-async function startAuthenticatedApp(){
- if(!currentUser)return;
- $("loginScreen").style.display="none";
- $("app").style.display="flex";
- $("analystLabel").textContent=currentUser.email||"Analyst";
- cloudReady=false;
- try{
-  await loadCloudDatabase();
- }catch(error){
-  console.error(error);
-  setConnection("Database unavailable",false);
-  notify("Could not load Supabase data: "+error.message,true);
-  // Do not silently replace cloud data with sample records.
-  $("app").style.display="none";
-  $("loginScreen").style.display="flex";
-  $("loginError").textContent="Database error: "+error.message;
-  await supabase.auth.signOut();
- }
-}
-
-/* AUDIT AND CASE ACTIVITY */
-function audit(action,entityType,entityId,details,analyst=analystName()){
- db.auditLog=db.auditLog||[];
- db.auditLog.unshift({id:makeId("AUD",db.auditLog),action,entityType,entityId,details,analyst,timestamp:dateNow()});
- if(db.auditLog.length>3000)db.auditLog.length=3000;
-}
-function recordCaseActivity(c,action,details,analyst){
- c.activity=c.activity||[];
- c.activity.unshift({id:makeId("ACT",c.activity),action,details,analyst:analyst||analystName(),date:dateNow()});
- c.updatedAt=dateNow();
- audit(action,"Case",c.id,details,analyst||analystName());
- saveData();
-}
-function safeDate(value){
- if(!value)return null;
- const d=new Date(value);
- return Number.isNaN(d.getTime())?null:d;
-}
-
-/* RISK ENGINE */
-function getPriorTransactions(transaction){
- const currentDate=safeDate(transaction.date);
- return db.transactions.filter(t=>{
-  if(t.customerId!==transaction.customerId||t.id===transaction.id)return false;
-  const otherDate=safeDate(t.date);
-  return !currentDate||otherDate&&otherDate.getTime()<=currentDate.getTime();
- });
-}
-function calculateRisk(transaction){
- const customer=getCustomer(transaction.customerId);
- const history=getPriorTransactions(transaction);
- const reasons=[];
- let score=0;
- const amounts=history.map(t=>Number(t.amount)).filter(n=>Number.isFinite(n)&&n>0);
- const average=amounts.length?amounts.reduce((a,b)=>a+b,0)/amounts.length:0;
- const amount=Number(transaction.amount)||0;
- if(average>0&&amount>=average*3){score+=30;reasons.push("Transaction amount is at least 3 times historical average. +30")}
- else if(amount>=50000){score+=25;reasons.push("Transaction value is R50,000 or more. +25")}
- else if(amount>=20000){score+=15;reasons.push("Transaction value is R20,000 or more. +15")}
- else reasons.push("Transaction value did not trigger a threshold. +0");
- const recipient=String(transaction.recipient||"").trim().toLowerCase();
- const known=history.map(t=>String(t.recipient||"").trim().toLowerCase()).filter(Boolean);
- if(recipient&&known.length&&!known.includes(recipient)){score+=20;reasons.push("New beneficiary. +20")}
- else reasons.push("No new-beneficiary trigger. +0");
- const currentDate=safeDate(transaction.date)||new Date();
- const start=currentDate.getTime()-86400000;
- const recent=history.filter(t=>{const d=safeDate(t.date);return d&&d.getTime()>=start&&d.getTime()<=currentDate.getTime()}).length;
- if(recent>=5){score+=30;reasons.push("Five or more other transactions in 24 hours. +30")}
- else if(recent>=3){score+=20;reasons.push("Three or more other transactions in 24 hours. +20")}
- else if(recent>=2){score+=10;reasons.push("Two other transactions in 24 hours. +10")}
- else reasons.push("No frequency trigger. +0");
- const customerScore=Number(customer?.riskScore)||0;
- if(customerScore>=75){score+=20;reasons.push("Customer profile is high risk. +20")}
- else if(customerScore>=40){score+=10;reasons.push("Customer profile is medium risk. +10")}
- if(customer&&customer.kyc!=="Verified"){score+=10;reasons.push("KYC is not verified. +10")}
- score=Math.min(100,score);
- return {score,level:riskLevel(score),reasons,average,frequency:recent};
-}
-function recalculateAllRisk(){
- db.transactions.forEach(t=>{
-  const r=calculateRisk(t);
-  t.score=r.score;t.riskLevel=r.level;t.riskReasons=r.reasons;t.riskCalculatedAt=dateNow();
- });
-}
-function riskAssessmentHTML(t){
- const r=calculateRisk(t);
- const color=r.level==="High"?"#dc4b58":r.level==="Medium"?"#d78a28":"#15966b";
- return `<div class="section-title">Automated risk assessment <span class="engine-tag">RULE-BASED ENGINE</span></div>
- <div class="risk-score">${r.score}<span style="font-size:14px;color:#778198"> / 100</span> ${pill(r.level)}</div>
- <div class="risk-meter"><span style="width:${r.score}%;background:${color}"></span></div>
- <div class="muted" style="font-size:12px">Explainable risk factors:</div>
- ${r.reasons.map(x=>`<div class="risk-reason">${esc(x)}</div>`).join("")}
- <div class="notice" style="margin-top:12px">Review transaction context and follow your organisation's escalation process. A score is not proof of fraud.</div>`;
-}
-
-/* NAVIGATION */
-function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $(page)?.classList.add("active");
- const titles={
- dashboard:["Dashboard","Fraud operations overview and monitoring."],
- transactions:["Transactions","Review customer transaction activity."],
- customers:["Customers","Manage customer profiles and KYC records."],
- investigations:["Investigations","Manage cases, assignments and evidence."],
- alerts:["Risk Alerts","Transactions requiring additional review."],
- audit:["Audit Trail","A chronological record of system activity."],
- reports:["Reports & Exports","Export and analyse your demonstration data."],
- settings:["Settings","Manage your connected environment."]
- };
- $("pageTitle").textContent=titles[page][0];
- $("pageSubtitle").textContent=titles[page][1];
- $("sidebar").classList.remove("open");
- renderAllViews(page);
-}
-function renderAllViews(page){
- if(page==="dashboard")renderDashboard();
- if(page==="transactions")renderTransactions();
- if(page==="customers")renderCustomers();
- if(page==="investigations")renderCases();
- if(page==="alerts")renderAlerts();
- if(page==="audit")renderAudit();
- if(page==="reports")renderReports();
-}
-function toggleMenu(){$("sidebar").classList.toggle("open")}
-function closeModal(id){$(id).classList.remove("show")}
-function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-function openForm(title,html,onSave){
- $("formTitle").textContent=title;
- $("formContent").innerHTML=html;
- $("formBackdrop").classList.add("show");
- $("dynamicForm").onsubmit=e=>{e.preventDefault();onSave(new FormData(e.target))};
-}
-
-/* DASHBOARD */
-function renderDashboard(){
- const high=db.transactions.filter(t=>riskLevel(t.score)==="High").length;
- const open=db.cases.filter(c=>c.status!=="Resolved").length;
- const escalated=db.cases.filter(c=>c.status==="Escalated").length;
- $("dashboardStats").innerHTML=[
- ["Total customers",db.customers.length,"Fictional customer profiles"],
- ["Transactions monitored",db.transactions.length,"Linked transaction records"],
- ["High-risk transactions",high,"Require additional review"],
- ["Active investigations",open,escalated+" escalated cases"]
- ].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="number">${x[1].toLocaleString()}</div><div class="hint">${x[2]}</div></div>`).join("");
- const counts=["High","Medium","Low"].map(level=>[level,db.transactions.filter(t=>riskLevel(t.score)===level).length]);
- const max=Math.max(1,...counts.map(x=>x[1]));
- $("riskDistribution").innerHTML=counts.map(x=>`<div style="margin:16px 0"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><strong>${x[0]} risk</strong><span>${x[1]}</span></div><div class="bar"><span style="width:${x[1]/max*100}%;background:${x[0]==="High"?"#dc4b58":x[0]==="Medium"?"#d78a28":"#15966b"}"></span></div></div>`).join("");
- const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
- const vals=days.map((_,i)=>db.transactions.filter(t=>{const d=safeDate(t.date);return d&&d.getDay()===(i+1)%7}).length);
- const maxv=Math.max(1,...vals);
- $("dashboardChart").innerHTML=`<div class="chart-bars">${vals.map((v,i)=>`<div class="chart-col"><i style="height:${Math.max(5,v/maxv*100)}%"></i><small>${days[i]}</small></div>`).join("")}</div><div class="footer-note">Illustrative transaction volume by weekday.</div>`;
- $("recentCases").innerHTML=db.cases.slice().sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt)).slice(0,5).map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(getCustomer(c.customerId)?.name||"Unknown")}</td><td>${pill(c.priority)}</td><td>${esc(c.analyst||"Unassigned")}</td><td>${pill(c.status)}</td><td><button class="small" onclick="openWorkspace('${c.id}')">Open</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No investigations yet.</td></tr>`;
-}
-
-/* TRANSACTIONS */
-function renderTransactions(){
- const q=($("transactionSearch")?.value||"").toLowerCase();
- const risk=$("transactionRiskFilter")?.value||"";
- const status=$("transactionStatusFilter")?.value||"";
- const rows=db.transactions.filter(t=>{
-  const c=getCustomer(t.customerId);
-  return (!q||[t.id,t.customerId,t.recipient,c?.name].join(" ").toLowerCase().includes(q))&&(!risk||riskLevel(t.score)===risk)&&(!status||(t.reviewed?"Reviewed":"Pending")===status);
- });
- $("transactionTable").innerHTML=rows.map(t=>`<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(getCustomer(t.customerId)?.name||"Unknown")}</td><td>${money(t.amount)}</td><td>${esc(t.type)}</td><td>${t.score}/100</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td><td><div class="actions"><button class="secondary small" onclick="viewTransaction('${t.id}')">Explain</button>${t.reviewed?"":`<button class="small" onclick="reviewTransaction('${t.id}')">Review</button>`}</div></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No matching transactions.</td></tr>`;
-}
-
-/* CUSTOMERS */
-function renderCustomers(){
- const q=($("customerSearch")?.value||"").toLowerCase();
- const type=$("customerTypeFilter")?.value||"";
- const kyc=$("customerKycFilter")?.value||"";
- const rows=db.customers.filter(c=>(!q||[c.id,c.name,c.email].join(" ").toLowerCase().includes(q))&&(!type||c.accountType===type)&&(!kyc||c.kyc===kyc));
- $("customerCount").textContent=`(${db.customers.length} total)`;
- $("customerTable").innerHTML=rows.map(c=>`<tr><td><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.email)}</span></td><td>${esc(c.id)}</td><td>${esc(c.accountType)}</td><td>${pill(c.kyc)}</td><td>${pill(c.risk)} · ${c.riskScore}</td><td>${db.transactions.filter(t=>t.customerId===c.id).length}</td><td><button class="small" onclick="viewCustomer('${c.id}')">Profile</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No matching customers.</td></tr>`;
-}
-
-/* CASES */
-function renderCases(){
- const q=($("caseSearch")?.value||"").toLowerCase();
- const status=$("caseStatusFilter")?.value||"";
- const priority=$("casePriorityFilter")?.value||"";
- const rows=db.cases.filter(c=>{
-  const customer=getCustomer(c.customerId);
-  return (!q||[c.id,c.analyst,customer?.name,c.customerId].join(" ").toLowerCase().includes(q))&&(!status||c.status===status)&&(!priority||c.priority===priority);
- });
- const statuses=["Open","Under Review","Escalated","Resolved"];
- $("caseStats").innerHTML=statuses.map(s=>`<div class="stat"><div class="label">${s}</div><div class="number">${db.cases.filter(c=>c.status===s).length}</div></div>`).join("");
- $("caseTable").innerHTML=rows.map(c=>`<tr><td><strong>${esc(c.id)}</strong></td><td>${esc(getCustomer(c.customerId)?.name||"Unknown")}</td><td>${esc(c.transactionId||"—")}</td><td>${pill(c.priority)}</td><td>${esc(c.analyst||"Unassigned")}</td><td>${pill(c.status)}</td><td>${dateText(c.updatedAt)}</td><td><button class="small" onclick="openWorkspace('${c.id}')">Workspace</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No matching cases.</td></tr>`;
-}
-function renderAlerts(){
- const rows=db.transactions.filter(t=>Number(t.score)>=40&&!t.reviewed).sort((a,b)=>b.score-a.score);
- $("alertTable").innerHTML=rows.map(t=>`<tr><td><strong>${esc(t.id)}</strong></td><td>${esc(getCustomer(t.customerId)?.name||"Unknown")}</td><td>${money(t.amount)}</td><td><strong>${t.score}/100</strong> ${pill(riskLevel(t.score))}</td><td>${(t.riskReasons||[]).slice(0,3).map(r=>`<div class="risk-reason">${esc(r)}</div>`).join("")}</td><td><div class="actions"><button class="secondary small" onclick="viewTransaction('${t.id}')">Explain</button><button class="small" onclick="reviewTransaction('${t.id}')">Mark reviewed</button><button class="secondary small" onclick="createCaseForTransaction('${t.id}')">Create case</button></div></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No pending risk alerts.</td></tr>`;
-}
-function renderAudit(){
- const q=($("auditSearch")?.value||"").toLowerCase();
- const entity=$("auditEntityFilter")?.value||"";
- const rows=db.auditLog.filter(a=>(!q||[a.action,a.entityId,a.details,a.analyst,a.entityType].join(" ").toLowerCase().includes(q))&&(!entity||a.entityType===entity));
- $("auditTable").innerHTML=rows.map(a=>`<tr><td>${dateText(a.timestamp)}</td><td><strong>${esc(a.action)}</strong></td><td>${esc(a.entityType)}</td><td>${esc(a.entityId)}</td><td>${esc(a.details)}</td><td>${esc(a.analyst)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No audit entries match your search.</td></tr>`;
-}
-function renderReports(){
- $("reportStats").innerHTML=[["Customers",db.customers.length],["Transactions",db.transactions.length],["Investigations",db.cases.length],["Audit events",db.auditLog.length]].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="number">${x[1]}</div></div>`).join("");
- const outcomes=["Confirmed suspicious activity","No fraud identified","Customer confirmed transaction","Insufficient evidence","Other"];
- $("outcomeStats").innerHTML=outcomes.map(o=>`<div style="margin:10px 0;display:flex;justify-content:space-between"><span>${esc(o)}</span><strong>${db.cases.filter(c=>c.outcome===o).length}</strong></div>`).join("");
-}
-
-/* CUSTOMER WORKSPACE */
-function viewCustomer(id){
- const c=getCustomer(id);if(!c)return;
- const tx=db.transactions.filter(t=>t.customerId===id);
- const cases=db.cases.filter(k=>k.customerId===id);
- $("workspaceTitle").textContent=c.name;
- $("workspaceSub").textContent="Customer profile · "+c.id;
- $("workspaceContent").innerHTML=`
- <div class="section-title">Customer information</div>
- <div class="profile-grid">${[["Customer ID",c.id],["Email",c.email],["Phone",c.phone],["Account type",c.accountType],["Account reference",c.accountNumber],["Identification",c.identificationType],["Occupation / activity",c.occupation],["KYC status",c.kyc],["Risk level",c.risk],["Risk score",c.riskScore+"/100"],["Risk reason",c.riskReason],["Verification date",c.verificationDate||"Not verified"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div>
- <div class="section-title">Linked transactions (${tx.length})</div>
- <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Risk</th><th>Review</th></tr></thead><tbody>${tx.map(t=>`<tr><td>${esc(t.id)}</td><td>${money(t.amount)}</td><td>${pill(riskLevel(t.score))}</td><td>${pill(t.reviewed?"Reviewed":"Pending")}</td></tr>`).join("")}</tbody></table></div>
- <div class="section-title">Investigation history (${cases.length})</div>
- ${cases.map(k=>`<div class="profile-field" style="margin-bottom:8px"><strong>${esc(k.id)}</strong> · ${pill(k.status)}<p>${esc(k.notes||"No notes")}</p><button class="small" onclick="openWorkspace('${k.id}')">Open case</button></div>`).join("")||"<p class='muted'>No linked investigations.</p>"}
- <div class="modal-actions"><button class="secondary" onclick="editCustomer('${id}')">Edit customer</button><button onclick="updateKyc('${id}')">Update KYC</button></div>`;
- $("workspaceBackdrop").classList.add("show");
-}
-function viewTransaction(id){
- const t=getTransaction(id);if(!t)return;
- const c=getCustomer(t.customerId);
- $("workspaceTitle").textContent="Transaction risk explanation";
- $("workspaceSub").textContent=t.id+" · "+(c?.name||"Unknown customer");
- $("workspaceContent").innerHTML=`
- <div class="profile-grid">${[["Transaction ID",t.id],["Customer",c?.name||"Unknown"],["Customer ID",t.customerId],["Amount",money(t.amount)],["Type",t.type],["Recipient",t.recipient],["Date",t.date],["Review status",t.reviewed?"Reviewed":"Pending"]].map(x=>`<div class="profile-field"><small>${x[0]}</small><strong>${esc(x[1])}</strong></div>`).join("")}</div>
- ${riskAssessmentHTML(t)}
- <div class="modal-actions"><button class="secondary" onclick="viewCustomer('${t.customerId}')">View customer</button><button class="secondary" onclick="createCaseForTransaction('${id}')">Create investigation</button>${!t.reviewed?`<button onclick="reviewTransaction('${id}');viewTransaction('${id}')">Mark reviewed</button>`:""}</div>`;
- $("workspaceBackdrop").classList.add("show");
-}
-
-/* INVESTIGATION WORKSPACE */
-const CHECKLIST=[
- "Review customer profile and KYC information",
- "Review transaction history and account activity",
- "Assess beneficiary or recipient information",
- "Document customer contact or verification attempts",
- "Review supporting evidence",
- "Record investigation findings and decision"
-];
-function openWorkspace(id){
- const c=getCase(id);if(!c)return;
- activeCaseId=id;
- const customer=getCustomer(c.customerId);
- const tx=getTransaction(c.transactionId);
- const timeline=(c.activity||[]).map(a=>`<div class="event"><strong>${esc(a.action)}</strong><p>${esc(a.details)}</p><small>${esc(a.analyst)} · ${dateText(a.date)}</small></div>`).join("");
- $("workspaceTitle").textContent="Investigation workspace";
- $("workspaceSub").textContent=c.id+" · "+(customer?.name||"Unknown customer");
- const checklistHTML=CHECKLIST.map((item,index)=>`<label class="check-row"><input type="checkbox" ${c.checklist.includes(index)?"checked":""} onchange="toggleChecklist('${id}',${index},this.checked)"><span>${esc(item)}</span></label>`).join("");
- const evidenceHTML=(c.evidence||[]).map((e,index)=>`<div class="evidence-item"><div><strong>${esc(e.reference)}</strong><br><small class="muted">${dateText(e.date)} · ${esc(e.analyst)}</small></div><button class="danger small" onclick="removeEvidence('${id}',${index})">Remove</button></div>`).join("")||`<p class="muted">No evidence references added.</p>`;
- $("workspaceContent").innerHTML=`
- <div class="case-banner"><strong>${esc(c.id)}</strong> &nbsp; ${pill(c.priority)} ${pill(c.status)}<p class="muted">Created ${dateText(c.createdAt)} · Updated ${dateText(c.updatedAt)}</p></div>
- <div class="profile-grid">
- <div class="profile-field"><small>Customer</small><strong>${esc(customer?.name||"Unknown")}</strong><br><button class="secondary small" style="margin-top:8px" onclick="viewCustomer('${c.customerId}')">View customer</button></div>
- <div class="profile-field"><small>Linked transaction</small><strong>${esc(c.transactionId||"Not linked")}</strong><br>${tx?`<button class="secondary small" style="margin-top:8px" onclick="viewTransaction('${tx.id}')">View transaction risk</button>`:""}</div>
- </div>
- ${tx?riskAssessmentHTML(tx):""}
- <div class="section-title">1. Case management</div>
- <form id="caseUpdateForm"><div class="form-grid">
- <div class="form-group"><label>Assigned analyst</label><select name="analyst">${ANALYSTS.map(a=>`<option ${a===c.analyst?"selected":""}>${esc(a)}</option>`).join("")}</select></div>
- <div class="form-group"><label>Priority</label><select name="priority">${["High","Medium","Low"].map(a=>`<option ${a===c.priority?"selected":""}>${a}</option>`).join("")}</select></div>
- <div class="form-group"><label>Case status</label><select name="status">${["Open","Under Review","Escalated","Resolved"].map(a=>`<option ${a===c.status?"selected":""}>${a}</option>`).join("")}</select></div>
- </div><div class="modal-actions"><button type="submit">Save case changes</button></div></form>
- <div class="section-title">2. Investigation checklist</div>${checklistHTML}
- <p class="muted">${c.checklist.length} of ${CHECKLIST.length} tasks completed.</p>
- <div class="section-title">3. Escalation management</div>
- <div class="profile-field"><small>Escalation status</small><strong>${c.escalated?"Escalated":"Not escalated"}</strong><p>${esc(c.escalationReason||"No escalation reason recorded.")}</p></div>
- <form id="escalationForm"><div class="form-group"><label>Reason for escalation</label><textarea name="reason" placeholder="Explain why senior review is required...">${esc(c.escalationReason||"")}</textarea></div><div class="modal-actions"><button type="submit" class="warning">Escalate case</button><button type="button" class="secondary" onclick="clearEscalation('${id}')">Remove escalation</button></div></form>
- <div class="section-title">4. Investigation notes</div>
- <form id="noteForm"><div class="form-group"><label>New investigation note</label><textarea name="note" required placeholder="Record findings or next steps..."></textarea></div><div class="modal-actions"><button type="submit">Add note to timeline</button></div></form>
- <div class="section-title">5. Evidence register</div>
- <div class="notice">This stores evidence references only, not actual document uploads.</div>
- <form id="evidenceForm"><div class="form-group"><label>Evidence reference / document label</label><input name="evidence" required placeholder="EVID-001 or document name"></div><div class="modal-actions"><button type="submit">Add evidence reference</button></div></form>${evidenceHTML}
- <div class="section-title">6. Final investigation decision</div>
- <form id="outcomeForm"><div class="form-grid">
- <div class="form-group"><label>Investigation outcome</label><select name="outcome"><option value="">Select outcome</option>${["Confirmed suspicious activity","No fraud identified","Customer confirmed transaction","Insufficient evidence","Other"].map(o=>`<option ${o===c.outcome?"selected":""}>${o}</option>`).join("")}</select></div>
- <div class="form-group"><label>Closure reason / findings</label><textarea name="closureReason">${esc(c.closureReason||"")}</textarea></div>
- </div><div class="notice">An outcome and closure reason are required before resolving a case.</div><div class="modal-actions"><button type="submit">Save investigation outcome</button></div></form>
- <div class="section-title">7. Investigation activity timeline</div><div class="timeline">${timeline||"<p class='muted'>No activity recorded yet.</p>"}</div>`;
- $("caseUpdateForm").onsubmit=e=>{
-  e.preventDefault();
-  const f=new FormData(e.target);
-  const status=f.get("status");
-  if(status==="Resolved"&&(!c.outcome||!c.closureReason)){notify("Record an outcome and closure reason first.",true);return}
-  const changes=[];
-  ["analyst","priority","status"].forEach(k=>{const v=f.get(k);if(c[k]!==v){changes.push(k+" changed from "+c[k]+" to "+v);c[k]=v}});
-  if(changes.length){recordCaseActivity(c,"Case details updated",changes.join("; "),c.analyst);renderAll();openWorkspace(id)}
-  else notify("No changes to save.");
- };
- $("noteForm").onsubmit=e=>{
-  e.preventDefault();const note=String(new FormData(e.target).get("note")||"").trim();if(!note)return;
-  recordCaseActivity(c,"Investigation note added",note,c.analyst);renderAll();openWorkspace(id);
- };
- $("evidenceForm").onsubmit=e=>{
-  e.preventDefault();const ref=String(new FormData(e.target).get("evidence")||"").trim();if(!ref)return;
-  c.evidence.unshift({reference:ref,date:dateNow(),analyst:c.analyst});
-  recordCaseActivity(c,"Evidence reference added",ref,c.analyst);renderAll();openWorkspace(id);
- };
- $("escalationForm").onsubmit=e=>{
-  e.preventDefault();const reason=String(new FormData(e.target).get("reason")||"").trim();
-  if(!reason){notify("Enter an escalation reason.",true);return}
-  c.escalated=true;c.escalationReason=reason;c.status="Escalated";c.priority="High";
-  recordCaseActivity(c,"Case escalated",reason,c.analyst);renderAll();openWorkspace(id);
- };
- $("outcomeForm").onsubmit=e=>{
-  e.preventDefault();const f=new FormData(e.target);
-  const outcome=String(f.get("outcome")||"").trim();
-  const reason=String(f.get("closureReason")||"").trim();
-  if(!outcome||!reason){notify("Select an outcome and enter findings.",true);return}
-  c.outcome=outcome;c.closureReason=reason;c.status="Resolved";
-  recordCaseActivity(c,"Investigation outcome recorded",outcome+": "+reason,c.analyst);
-  renderAll();openWorkspace(id);
- };
- $("workspaceBackdrop").classList.add("show");
-}
-function toggleChecklist(id,index,checked){
- const c=getCase(id);if(!c)return;
- if(checked&&!c.checklist.includes(index))c.checklist.push(index);
- if(!checked)c.checklist=c.checklist.filter(x=>x!==index);
- recordCaseActivity(c,"Investigation checklist updated",CHECKLIST[index]+(checked?" – completed":" – reopened"),c.analyst);
- renderAll();openWorkspace(id);
-}
-function removeEvidence(id,index){
- const c=getCase(id);if(!c||!c.evidence[index])return;
- if(!confirm("Remove this evidence reference?"))return;
- const item=c.evidence.splice(index,1)[0];
- recordCaseActivity(c,"Evidence reference removed",item.reference,c.analyst);
- renderAll();openWorkspace(id);
-}
-function clearEscalation(id){
- const c=getCase(id);if(!c||!c.escalated)return;
- if(!confirm("Remove the escalation flag?"))return;
- c.escalated=false;c.escalationReason="";c.status="Under Review";
- recordCaseActivity(c,"Escalation removed","Case returned to Under Review.",c.analyst);
- renderAll();openWorkspace(id);
-}
-
-/* CASE CREATION */
-function openCaseForm(customerId="",transactionId=""){
- const customerOptions=db.customers.map(c=>`<option value="${c.id}" ${c.id===customerId?"selected":""}>${esc(c.name)} (${c.id})</option>`).join("");
- const txOptions=db.transactions.map(t=>`<option value="${t.id}" ${t.id===transactionId?"selected":""}>${esc(t.id)} – ${esc(getCustomer(t.customerId)?.name||"")}</option>`).join("");
- openForm("Create investigation",`<form id="dynamicForm"><div class="form-grid">
- <div class="form-group full"><label>Customer</label><select name="customerId" required>${customerOptions}</select></div>
- <div class="form-group full"><label>Linked transaction</label><select name="transactionId"><option value="">No transaction linked</option>${txOptions}</select></div>
- <div class="form-group"><label>Priority</label><select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
- <div class="form-group"><label>Assigned analyst</label><select name="analyst">${ANALYSTS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
- <div class="form-group full"><label>Initial investigation note</label><textarea name="notes" required></textarea></div>
- </div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('formBackdrop')">Cancel</button><button type="submit">Create case</button></div></form>`,f=>{
-  const id=makeId("CASE",db.cases);
-  const c={id,customerId:f.get("customerId"),transactionId:f.get("transactionId"),priority:f.get("priority"),analyst:f.get("analyst"),status:"Open",notes:String(f.get("notes")).trim(),createdAt:dateNow(),updatedAt:dateNow(),evidence:[],activity:[],checklist:[],outcome:"",closureReason:"",escalated:false,escalationReason:""};
-  db.cases.unshift(c);recordCaseActivity(c,"Case created",c.notes,c.analyst);
-  closeModal("formBackdrop");renderAll();openWorkspace(id);
- });
-}
-function createCaseForTransaction(id){
- const t=getTransaction(id);if(t)openCaseForm(t.customerId,id);
-}
-
-/* CUSTOMER MANAGEMENT */
-function openCustomerForm(){
- openForm("Add customer",`<form id="dynamicForm"><div class="form-grid">
- <div class="form-group"><label>Full name / business name</label><input name="name" required></div>
- <div class="form-group"><label>Email</label><input name="email" type="email" required></div>
- <div class="form-group"><label>Phone</label><input name="phone"></div>
- <div class="form-group"><label>Customer type</label><select name="accountType"><option>Personal</option><option>Business</option></select></div>
- <div class="form-group"><label>KYC status</label><select name="kyc"><option>Pending</option><option>Verified</option><option>Review Required</option></select></div>
- <div class="form-group"><label>Occupation / activity</label><input name="occupation"></div>
- </div><div class="modal-actions"><button type="submit">Save customer</button></div></form>`,f=>{
-  const id=makeId("CUS",db.customers);
-  const c={id,name:f.get("name").trim(),email:f.get("email").trim(),phone:f.get("phone"),accountType:f.get("accountType"),accountNumber:"****"+id.slice(-4),kyc:f.get("kyc"),risk:"Low",riskScore:15,riskReason:"New customer profile – initial review",occupation:f.get("occupation"),identificationType:f.get("accountType")==="Business"?"Company registration":"South African ID",verificationDate:"",createdDate:new Date().toISOString().slice(0,10)};
-  db.customers.unshift(c);audit("Customer created","Customer",id,"New customer profile created");
-  saveData();closeModal("formBackdrop");renderAll();
- });
-}
-function editCustomer(id){
- const c=getCustomer(id);if(!c)return;
- openForm("Edit customer",`<form id="dynamicForm"><div class="form-grid">
- <div class="form-group"><label>Name</label><input name="name" value="${esc(c.name)}" required></div>
- <div class="form-group"><label>Email</label><input name="email" type="email" value="${esc(c.email)}"></div>
- <div class="form-group"><label>Phone</label><input name="phone" value="${esc(c.phone)}"></div>
- <div class="form-group"><label>Occupation / activity</label><input name="occupation" value="${esc(c.occupation)}"></div>
- </div><div class="modal-actions"><button type="submit">Save changes</button></div></form>`,f=>{
-  c.name=f.get("name").trim();c.email=f.get("email").trim();c.phone=f.get("phone");c.occupation=f.get("occupation");
-  audit("Customer profile updated","Customer",id,"Customer details edited");
-  saveData();closeModal("formBackdrop");closeModal("workspaceBackdrop");renderAll();viewCustomer(id);
- });
-}
-function updateKyc(id){
- const c=getCustomer(id);if(!c)return;
- const choices=["Pending","Verified","Review Required"];
- const next=choices[(choices.indexOf(c.kyc)+1)%choices.length];
- const old=c.kyc;c.kyc=next;
- if(next==="Verified")c.verificationDate=new Date().toISOString().slice(0,10);
- audit("KYC status changed","Customer",id,`KYC status changed from ${old} to ${next}`);
- recalculateAllRisk();saveData();closeModal("workspaceBackdrop");renderAll();viewCustomer(id);
-}
-
-/* TRANSACTION MANAGEMENT */
-function openTransactionForm(){
- openForm("Add transaction – automatic risk scoring",`<div class="notice">Risk scoring is calculated automatically after saving.</div>
- <form id="dynamicForm"><div class="form-grid">
- <div class="form-group full"><label>Customer</label><select name="customerId" required>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} (${c.id})</option>`).join("")}</select></div>
- <div class="form-group"><label>Amount (R)</label><input name="amount" type="number" min="1" step=".01" required></div>
- <div class="form-group"><label>Transaction type</label><select name="type"><option>Electronic transfer</option><option>Card payment</option><option>Online purchase</option><option>Business payment</option><option>Cash withdrawal</option></select></div>
- <div class="form-group full"><label>Recipient / beneficiary</label><input name="recipient" required></div>
- <div class="form-group"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div>
- </div><div class="modal-actions"><button type="submit">Save and assess risk</button></div></form>`,f=>{
-  const id=makeId("TXN",db.transactions);
-  const t={id,customerId:f.get("customerId"),amount:Number(f.get("amount")),type:f.get("type"),recipient:f.get("recipient").trim(),status:"Pending",date:f.get("date"),score:0,reviewed:false};
-  db.transactions.unshift(t);recalculateAllRisk();
-  const r=calculateRisk(t);
-  audit("Transaction created and risk assessed","Transaction",id,`Automatic risk score ${r.score}/100 (${r.level}).`);
-  saveData();closeModal("formBackdrop");renderAll();viewTransaction(id);
- });
-}
-function reviewTransaction(id){
- const t=getTransaction(id);if(!t||t.reviewed)return;
- t.reviewed=true;
- audit("Transaction reviewed","Transaction",id,"Transaction marked as reviewed");
- saveData();renderAll();
-}
-
-/* EXPORTS */
-function exportCSV(type){
- const maps={
- customers:[["id","name","email","phone","accountType","accountNumber","kyc","risk","riskScore","riskReason"],db.customers],
- transactions:[["id","customerId","amount","type","recipient","status","date","score","riskLevel","riskReasons","reviewed"],db.transactions],
- cases:[["id","customerId","transactionId","priority","analyst","status","notes","createdAt","updatedAt","escalated","escalationReason","outcome","closureReason","checklist","evidence","activity"],db.cases],
- audit:[["id","timestamp","action","entityType","entityId","details","analyst"],db.auditLog]
- };
- const [keys,rows]=maps[type];
- const quote=v=>'"'+String(Array.isArray(v)?JSON.stringify(v):v&&typeof v==="object"?JSON.stringify(v):v??"").replace(/"/g,'""')+'"';
- const csv=[keys.join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\n");
- downloadFile("fraudguard_"+type+".csv",csv,"text/csv;charset=utf-8");
-}
-function exportBackup(){
- downloadFile("fraudguard_v8_backup.json",JSON.stringify(db,null,2),"application/json");
-}
-function downloadFile(name,content,type){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download=name;
- document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-}
-function renderAll(){
- renderDashboard();renderTransactions();renderCustomers();renderCases();renderAlerts();renderAudit();renderReports();saveData();
-}
-
-/* APPLICATION STARTUP */
-async function initialise(){
- if(!window.supabase||!window.supabase.createClient){
-  $("loginError").textContent="Supabase library could not load. Check your internet connection and reload.";
-  return;
- }
- supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- $("loginForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  signIn($("loginEmail").value.trim(),$("loginPassword").value);
- });
- document.querySelectorAll(".nav-btn").forEach(btn=>{
-  btn.addEventListener("click",()=>showPage(btn.dataset.page));
- });
- try{
-  const {data,error}=await supabase.auth.getSession();
-  if(error)throw error;
-  if(data.session){
-   currentUser=data.session.user;
-   await startAuthenticatedApp();
-  }
- }catch(error){
-  $("loginError").textContent="Authentication initialisation error: "+error.message;
- }
- supabase.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-   currentUser=null;cloudReady=false;
-   $("app").style.display="none";
-   $("loginScreen").style.display="flex";
-  }
- });
-}
-initialise();
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE_KEY));if(x&&Array.isArray(x.customers)&&Array.isArray(x.transactions)){db={customers:x.customers,transactions:x.transactions,cases:x.cases||[],evidence:x.evidence||[],audit:x.audit||[]};db.customers.forEach((c,i)=>initCompliance(c,i));db.transactions.forEach(scoreRisk);db.cases.forEach(prepareCase);save();return}}catch(e){console.warn(e)}generateDemo()}
+function customerName(id){return db.customers.find(c=>c.id===id)?.name||'Unknown customer'}
+function scoreRisk(t){let c=db.customers.find(x=>x.id===t.customerId),score=0,reasons=[];if(!c){t.riskScore=0;t.risk='Low';t.reasons=[];return}if(t.amount>=50000){score+=25;reasons.push('High value (R50,000+)')}else if(t.amount>=20000){score+=15;reasons.push('Elevated value (R20,000+)')}if(t.newBeneficiary){score+=20;reasons.push('New beneficiary')}if(c.riskProfile==='High'){score+=20;reasons.push('High-risk customer')}else if(c.riskProfile==='Medium'){score+=10;reasons.push('Medium-risk customer')}if(c.kyc!=='Verified'){score+=10;reasons.push('KYC review gap')}let hist=db.transactions.filter(x=>x.customerId===t.customerId&&x.id!==t.id&&new Date(x.date)<new Date(t.date)).map(x=>x.amount),avg=hist.length?hist.reduce((a,b)=>a+b,0)/hist.length:0;if(avg>0&&t.amount>=avg*3){score+=30;reasons.push('Unusual amount (3× customer average)')}let velocity=db.transactions.filter(x=>x.customerId===t.customerId&&x.id!==t.id&&Math.abs(new Date(x.date)-new Date(t.date))<=86400000).length;if(velocity>=4){score+=30;reasons.push('Velocity: 5+ transactions in 24 hours')}else if(velocity>=2){score+=20;reasons.push('Velocity: 3–4 transactions in 24 hours')}else if(velocity>=1){score+=10;reasons.push('Velocity: 2 transactions in 24 hours')}t.riskScore=Math.min(100,score);t.risk=score>=75?'Critical':score>=50?'High':score>=25?'Medium':'Low';t.reasons=reasons}
+function pill(v){return `<span class="pill ${esc(v).replace(/\s/g,'-')}">${esc(v)}</span>`}function metric(label,value,hint=''){return `<div class="metric"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint}</div></div>`}
+function nav(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',transactions:'Transactions',customers:'Customers',compliance:'AML & KYC Compliance',cases:'Investigations',evidence:'Evidence register',alerts:'Risk alerts',audit:'Audit trail',reports:'Reports & exports',settings:'Settings'})[page];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+function renderAll(){renderDashboard();renderTransactions();renderCustomers();renderCompliance();renderCases();renderEvidence();renderAlerts();renderAudit();renderReports()}
+function renderDashboard(){let critical=db.transactions.filter(t=>t.risk==='Critical').length,high=db.transactions.filter(t=>t.risk==='High').length,open=db.cases.filter(c=>c.status!=='Closed').length;$('dashMetrics').innerHTML=metric('Transactions monitored',db.transactions.length,'Fictional demo activity')+metric('Critical risk alerts',critical,'Priority review')+metric('High risk alerts',high,'Review recommended')+metric('Open investigations',open,'Cases not closed');$('riskDistribution').innerHTML=['Critical','High','Medium','Low'].map(l=>{let n=db.transactions.filter(t=>t.risk===l).length,p=db.transactions.length?n/db.transactions.length*100:0;return `<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${l}</b><span>${n}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');let indicators={Velocity:0,'Unusual amount':0,'New beneficiary':0,'High-risk customer':0,KYC:0};db.transactions.forEach(t=>t.reasons.forEach(r=>{if(r.startsWith('Velocity'))indicators.Velocity++;if(r.startsWith('Unusual amount'))indicators['Unusual amount']++;if(r==='New beneficiary')indicators['New beneficiary']++;if(r.includes('risk customer'))indicators['High-risk customer']++;if(r.includes('KYC'))indicators.KYC++}));$('monitorSummary').innerHTML=Object.entries(indicators).map(([k,v])=>`<div class="detailrow"><b>${k}</b><span>${v} indicators</span></div>`).join('');$('dashRecent').innerHTML=db.transactions.filter(t=>['Critical','High'].includes(t.risk)).sort((a,b)=>b.riskScore-a.riskScore).slice(0,7).map(t=>`<tr><td>${t.id}</td><td>${esc(customerName(t.customerId))}</td><td>${money(t.amount)}</td><td>${pill(t.risk)}</td><td>${t.reasons.length} indicator(s)</td><td><button class="secondary small" onclick="viewTx('${t.id}')">Review</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No high-priority transactions.</td></tr>'}
+function renderTransactions(){let q=($('txSearch')?.value||'').toLowerCase(),risk=$('txRisk')?.value||'',indicator=$('txIndicator')?.value||'',list=db.transactions.filter(t=>(!q||[t.id,customerName(t.customerId),t.description].join(' ').toLowerCase().includes(q))&&(!risk||t.risk===risk)&&(!indicator||t.reasons.some(r=>indicator==='Velocity'?r.startsWith('Velocity'):indicator==='KYC'?r.includes('KYC'):r.includes(indicator))));$('txMetrics').innerHTML=['Critical','High','Medium','Low'].map(l=>metric(l,db.transactions.filter(t=>t.risk===l).length,'Current scored transactions')).join('');$('txTable').innerHTML=list.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(t=>`<tr><td>${t.id}</td><td>${esc(customerName(t.customerId))}</td><td>${money(t.amount)}</td><td>${new Date(t.date).toLocaleString('en-ZA')}</td><td><b>${t.riskScore}/100</b></td><td>${pill(t.risk)}</td><td><div class="riskreasons">${t.reasons.map(r=>`<span class="reason">${esc(r)}</span>`).join('')||'<span class="muted">No indicators</span>'}</div></td><td><button class="secondary small" onclick="viewTx('${t.id}')">Review</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No transactions match your filters.</td></tr>'}
+function renderCustomers(){let q=($('customerSearch')?.value||'').toLowerCase(),risk=$('customerRisk')?.value||'',list=db.customers.filter(c=>(!q||[c.name,c.id,c.city].join(' ').toLowerCase().includes(q))&&(!risk||c.riskProfile===risk));$('customerTable').innerHTML=list.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="muted">${c.id}</span></td><td>${esc(c.type)}</td><td>${esc(c.city)}</td><td>${pill(c.kyc)}</td><td>${pill(c.riskProfile)}</td><td>${db.transactions.filter(t=>t.customerId===c.id).length}</td><td><button class="secondary small" onclick="viewCustomer('${c.id}')">Open 360°</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No customers found.</td></tr>'}
+function statusOf(c){let due=new Date(c.compliance.nextReview||c.kycDetails.reviewDue),today=new Date();today.setHours(0,0,0,0);if(c.kyc==='Expired'||c.kycDetails.identityStatus==='Expired')return 'Expired';if(c.kyc!=='Verified'||c.kycDetails.identityStatus!=='Verified'||c.kycDetails.addressStatus!=='Verified')return 'Pending';if(!isNaN(due)&&due<today)return 'Overdue';return 'Verified'}
+function renderCompliance(){let q=($('kycSearch')?.value||'').toLowerCase(),f=$('kycFilter')?.value||'',ef=$('eddFilter')?.value||'',sf=$('screenFilter')?.value||'',list=db.customers.filter(c=>{initCompliance(c);let x=c.compliance,s=statusOf(c),screen=[x.pepStatus,x.sanctionsStatus].includes('Potential Match')?'Potential Match':[x.pepStatus,x.sanctionsStatus].includes('Confirmed Match')?'Confirmed Match':[x.pepStatus,x.sanctionsStatus].includes('Escalated for Review')?'Escalated for Review':'Clear';return(!q||[c.id,c.name].join(' ').toLowerCase().includes(q))&&(!f||s===f)&&(!ef||(ef==='EDD Required'?x.eddRequired:ef==='EDD Complete'?x.eddRequired&&x.eddStatus==='Complete':!x.eddRequired))&&(!sf||screen===sf)});let counts={Verified:0,Pending:0,Expired:0,Overdue:0};db.customers.forEach(c=>counts[statusOf(c)]++);let edd=db.customers.filter(c=>c.compliance?.eddRequired&&c.compliance.eddStatus!=='Complete').length,flags=db.customers.filter(c=>['Potential Match','Confirmed Match','Escalated for Review'].includes(c.compliance?.pepStatus)||['Potential Match','Confirmed Match','Escalated for Review'].includes(c.compliance?.sanctionsStatus)).length;$('complianceMetrics').innerHTML=metric('KYC verified',counts.Verified,'Profiles with current checks')+metric('Pending / expired',counts.Pending+counts.Expired,'Require document follow-up')+metric('Overdue reviews',counts.Overdue,'Review date has passed')+metric('EDD / screening flags',edd+flags,'Require analyst attention');$('complianceTable').innerHTML=list.map(c=>{let x=c.compliance;return `<tr><td><b>${esc(c.name)}</b><br><span class="muted">${c.id}</span></td><td>${pill(c.riskProfile)}</td><td>${pill(c.kycDetails.identityStatus)}</td><td>${pill(c.kycDetails.addressStatus)}</td><td>${x.eddRequired?pill('EDD '+x.eddStatus):pill('Standard CDD')}</td><td>${pill(x.pepStatus)}</td><td>${pill(x.sanctionsStatus)}</td><td>${x.nextReview?new Date(x.nextReview).toLocaleDateString('en-ZA'):'Not set'}</td><td><button class="secondary small" onclick="complianceProfile('${c.id}')">Review</button></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No profiles match these filters.</td></tr>';$('reviewQueue').innerHTML=db.customers.filter(c=>statusOf(c)!=='Verified'||(c.compliance.eddRequired&&c.compliance.eddStatus!=='Complete')||['Potential Match','Confirmed Match','Escalated for Review'].includes(c.compliance.pepStatus)||['Potential Match','Confirmed Match','Escalated for Review'].includes(c.compliance.sanctionsStatus)).slice(0,8).map(c=>`<div class="detailrow"><b>${esc(c.name)}</b><span>${statusOf(c)} · ${c.compliance.eddRequired?'EDD review':''} <button class="secondary small" onclick="complianceProfile('${c.id}')">Open</button></span></div>`).join('')||'<p class="muted">No outstanding review items in this demo dataset.</p>';$('complianceOverview').innerHTML=`<div class="detailrow"><b>CDD complete</b><span>${db.customers.filter(c=>c.compliance.cddStatus==='Complete').length} profiles</span></div><div class="detailrow"><b>EDD required</b><span>${db.customers.filter(c=>c.compliance.eddRequired).length} profiles</span></div><div class="detailrow"><b>PEP potential matches</b><span>${db.customers.filter(c=>c.compliance.pepStatus==='Potential Match').length}</span></div><div class="detailrow"><b>Sanctions potential matches</b><span>${db.customers.filter(c=>c.compliance.sanctionsStatus==='Potential Match').length}</span></div><div class="detailrow"><b>Last demo screening</b><span>See individual profiles</span></div>`}
+function complianceProfile(id){let c=db.customers.find(x=>x.id===id);if(!c)return;initCompliance(c);let x=c.compliance,k=c.kycDetails;showModal('AML & KYC review · '+esc(c.name),`<div class="warning">Fictional training record. Screening is simulated; do not treat a potential match as a confirmed match.</div><form onsubmit="saveCompliance(event,'${id}')"><div class="formgrid"><div><label class="fieldlabel">Identity verification</label><select name="identityStatus">${['Verified','Pending','Expired','Unable to Verify'].map(v=>`<option ${k.identityStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="fieldlabel">Address verification</label><select name="addressStatus">${['Verified','Pending','Expired','Review due'].map(v=>`<option ${k.addressStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="fieldlabel">Proof of income</label><select name="proofOfIncome">${['On file','Not supplied','Pending review','Not applicable'].map(v=>`<option ${k.proofOfIncome===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="fieldlabel">Source of funds</label><input name="sourceOfFunds" value="${esc(k.sourceOfFunds)}" placeholder="e.g. salary / business income"></div><div><label class="fieldlabel">CDD status</label><select name="cddStatus">${['Pending','In Progress','Complete'].map(v=>`<option ${x.cddStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="fieldlabel">Next KYC review date</label><input type="date" name="nextReview" value="${dateInput(x.nextReview)}"></div><div><label class="fieldlabel">EDD required?</label><select name="eddRequired"><option value="false" ${!x.eddRequired?'selected':''}>No</option><option value="true" ${x.eddRequired?'selected':''}>Yes</option></select></div><div><label class="fieldlabel">EDD status</label><select name="eddStatus">${['Not Required','Pending','In Progress','Complete'].map(v=>`<option ${x.eddStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="span2"><label class="fieldlabel">EDD rationale / additional checks</label><textarea name="eddRationale">${esc(x.eddRationale)}</textarea></div><div><label class="fieldlabel">PEP screening outcome (demo)</label><select name="pepStatus">${['Not Screened','Clear','Potential Match','Confirmed Match','Escalated for Review'].map(v=>`<option ${x.pepStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="fieldlabel">Sanctions screening outcome (demo)</label><select name="sanctionsStatus">${['Not Screened','Clear','Potential Match','Confirmed Match','Escalated for Review'].map(v=>`<option ${x.sanctionsStatus===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="span2"><label class="fieldlabel">Screening / review notes</label><textarea name="screeningNotes" placeholder="Record the checks performed and rationale. Do not enter real personal data.">${esc(x.screeningNotes)}</textarea></div></div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Save compliance review</button></div></form><div class="subpanel"><h4>CDD checklist guide</h4><div class="checkrow">Identity verified and documented</div><div class="checkrow">Residential or business address verified</div><div class="checkrow">Occupation / business activity captured</div><div class="checkrow">Source of funds recorded</div><div class="checkrow">Customer risk profile and review date assessed</div></div>`)}
+function dateInput(v){if(!v)return '';let d=new Date(v);return isNaN(d)?'':d.toISOString().slice(0,10)}
+function saveCompliance(e,id){e.preventDefault();let c=db.customers.find(x=>x.id===id),f=Object.fromEntries(new FormData(e.target)),x=c.compliance,k=c.kycDetails;let oldPep=x.pepStatus,oldSan=x.sanctionsStatus;k.identityStatus=f.identityStatus;k.addressStatus=f.addressStatus;k.proofOfIncome=f.proofOfIncome;k.sourceOfFunds=f.sourceOfFunds;k.lastReviewed=now();k.reviewDue=f.nextReview?new Date(f.nextReview+'T12:00:00').toISOString():k.reviewDue;c.kyc=(f.identityStatus==='Verified'&&f.addressStatus==='Verified')?'Verified':f.identityStatus==='Expired'?'Expired':'Pending';x.cddStatus=f.cddStatus;x.eddRequired=f.eddRequired==='true';x.eddStatus=f.eddStatus;x.eddRationale=f.eddRationale;x.pepStatus=f.pepStatus;x.sanctionsStatus=f.sanctionsStatus;x.nextReview=k.reviewDue;x.screeningNotes=f.screeningNotes;if(oldPep!==x.pepStatus||oldSan!==x.sanctionsStatus)x.lastScreened=now();audit('COMPLIANCE_REVIEW_UPDATED',id+' · KYC/CDD/EDD and screening fields updated.');save();db.transactions.forEach(scoreRisk);renderAll();closeModal()}
+function runDemoScreening(){if(!confirm('Run a fictional demonstration screening simulation? This does not connect to real PEP or sanctions lists.'))return;db.customers.forEach((c,i)=>{initCompliance(c);let x=c.compliance;x.pepStatus=(i%29===0)?'Potential Match':'Clear';x.sanctionsStatus=(i%37===0)?'Potential Match':'Clear';x.lastScreened=now();if(x.pepStatus==='Potential Match'||x.sanctionsStatus==='Potential Match'){x.eddRequired=true;if(x.eddStatus==='Not Required')x.eddStatus='Pending';}});audit('DEMO_SCREENING_RUN','Simulated PEP and sanctions screening completed; no external lists queried.');save();renderAll();alert('Demo screening completed. Any potential matches are fictional and require human review.')}
+function recalculateAll(){db.transactions.forEach(scoreRisk);audit('MONITORING_RERUN','Risk scores recalculated across all transactions.');save();renderAll();alert('Monitoring complete. Scores recalculated.')}
+function renderCases(){let q=($('caseSearch')?.value||'').toLowerCase(),s=$('caseStatus')?.value||'',list=db.cases.filter(c=>(!q||[c.id,customerName(c.customerId),c.reason].join(' ').toLowerCase().includes(q))&&(!s||c.status===s));$('caseMetrics').innerHTML=metric('Total cases',db.cases.length,'All investigation records')+metric('Open cases',db.cases.filter(c=>c.status==='Open').length,'Awaiting review')+metric('Escalated',db.cases.filter(c=>c.status==='Escalated').length,'Referred for further review')+metric('Closed',db.cases.filter(c=>c.status==='Closed').length,'Completed investigations');$('caseTable').innerHTML=list.map(c=>`<tr><td>${c.id}</td><td>${esc(customerName(c.customerId))}</td><td>${esc(c.reason)}</td><td>${pill(c.priority)}</td><td>${pill(c.status)}</td><td>${esc(c.assignedTo)}</td><td><button class="secondary small" onclick="viewCase('${c.id}')">Open</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No investigations match.</td></tr>'}
+function renderEvidence(){$('evidenceTable').innerHTML=db.evidence.map(e=>`<tr><td>${e.id}</td><td>${e.caseId||'—'}</td><td>${esc(e.type)}</td><td>${esc(e.reference)}</td><td>${esc(e.description)}</td><td>${esc(e.collectedBy)}</td><td>${new Date(e.collected).toLocaleDateString('en-ZA')}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No evidence registered yet.</td></tr>'}
+function renderAlerts(){let list=db.transactions.filter(t=>t.riskScore>=25).sort((a,b)=>b.riskScore-a.riskScore);$('alertList').innerHTML=list.map(t=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${t.id}</b> · ${esc(customerName(t.customerId))}<div class="muted">${money(t.amount)} · ${new Date(t.date).toLocaleString('en-ZA')}</div></div><div>${pill(t.risk)} <b>${t.riskScore}/100</b></div></div><div class="riskreasons" style="margin:12px 0">${t.reasons.map(r=>`<span class="reason">${esc(r)}</span>`).join('')}</div><button class="secondary small" onclick="viewTx('${t.id}')">Review transaction</button></div>`).join('')||'<div class="panel empty">No risk alerts at this time.</div>'}
+function renderAudit(){$('auditTable').innerHTML=db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString('en-ZA')}</td><td>${esc(a.analyst)}</td><td>${esc(a.action)}</td><td>${esc(a.details)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No audit activity.</td></tr>'}
+function renderReports(){$('reportMetrics').innerHTML=metric('Customers',db.customers.length,'Fictional profiles')+metric('Transactions',db.transactions.length,'Monitored records')+metric('Investigations',db.cases.length,'Case records')+metric('Evidence items',db.evidence.length,'Registered evidence')}
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show')}
+function viewTx(id){let t=db.transactions.find(x=>x.id===id);if(!t)return;let c=db.customers.find(x=>x.id===t.customerId);showModal('Transaction review',`<div class="detailrow"><b>Transaction</b><span>${t.id}</span></div><div class="detailrow"><b>Customer</b><span>${esc(c?.name||'Unknown')} (${t.customerId})</span></div><div class="detailrow"><b>Amount</b><span>${money(t.amount)}</span></div><div class="detailrow"><b>Description</b><span>${esc(t.description)}</span></div><div class="detailrow"><b>Beneficiary</b><span>${esc(t.beneficiary)}</span></div><div class="detailrow"><b>Date</b><span>${new Date(t.date).toLocaleString('en-ZA')}</span></div><div class="detailrow"><b>Risk score</b><span><b>${t.riskScore}/100</b> ${pill(t.risk)}</span></div><div class="detailrow"><b>Indicators</b><span>${t.reasons.map(esc).join('<br>')||'No indicators triggered'}</span></div><div class="modalactions"><button class="secondary" onclick="markReviewed('${t.id}')">Mark reviewed</button><button onclick="createCaseFromTx('${t.id}')">Create investigation</button></div>`)}
+function markReviewed(id){let t=db.transactions.find(x=>x.id===id);if(t){t.status='Reviewed';audit('TRANSACTION_REVIEWED',id+' marked reviewed');save();renderAll()}closeModal()}
+function createCaseFromTx(id){let t=db.transactions.find(x=>x.id===id),c={id:'CASE'+Date.now().toString().slice(-8),customerId:t.customerId,transactionId:id,reason:t.reasons.join('; ')||'Manual review',priority:t.risk,status:'Open',assignedTo:'Fraud Operations',notes:'Created from transaction monitoring alert.',checklist:[],timeline:[],evidenceIds:[],decision:'Pending',decisionReason:'',escalatedTo:'',escalationReason:'',closureSummary:'',outcome:'',created:now(),updated:now()};prepareCase(c);db.cases.unshift(c);caseLog(c,'Case created from transaction '+id);audit('CASE_CREATED',c.id+' created from '+id);save();renderAll();closeModal();nav('cases')}
+function viewCustomer(id){let c=db.customers.find(x=>x.id===id),tx=db.transactions.filter(t=>t.customerId===id).sort((a,b)=>new Date(b.date)-new Date(a.date));initCompliance(c);showModal('Customer 360° · '+esc(c.name),`<div class="detailrow"><b>Customer ID</b><span>${c.id}</span></div><div class="detailrow"><b>Type</b><span>${esc(c.type)}</span></div><div class="detailrow"><b>Contact</b><span>${esc(c.email)} · ${esc(c.phone)}</span></div><div class="detailrow"><b>Location</b><span>${esc(c.city)}</span></div><div class="detailrow"><b>Account</b><span>${esc(c.accountNumber)} · ${esc(c.accountType)} · ${esc(c.accountStatus)}</span></div><div class="detailrow"><b>KYC</b><span>${pill(c.kyc)} · Identity: ${esc(c.kycDetails.identityStatus)}</span></div><div class="detailrow"><b>Risk profile</b><span>${pill(c.riskProfile)}</span></div><div class="detailrow"><b>Occupation</b><span>${esc(c.occupation)}</span></div><div class="detailrow"><b>Source of funds</b><span>${esc(c.kycDetails.sourceOfFunds)}</span></div><div class="detailrow"><b>PEP / sanctions</b><span>${pill(c.compliance.pepStatus)} / ${pill(c.compliance.sanctionsStatus)}</span></div><button class="secondary" onclick="complianceProfile('${id}')">Open AML & KYC review</button><h4>Recent transactions (${tx.length})</h4>${tx.slice(0,8).map(t=>`<div class="detailrow"><b>${t.id}</b><span>${money(t.amount)} · ${pill(t.risk)}</span></div>`).join('')}`)}
+const FG_CHECKS=['Customer identity and KYC reviewed','Transaction details and history reviewed','Beneficiary details verified','Customer activity and transaction pattern assessed','Supporting evidence registered','Investigation findings documented'];
+function prepareCase(c){c.checklist=Array.isArray(c.checklist)?c.checklist:[];c.timeline=Array.isArray(c.timeline)?c.timeline:[];c.evidenceIds=Array.isArray(c.evidenceIds)?c.evidenceIds:[];FG_CHECKS.forEach(label=>{let old=c.checklist.find(x=>typeof x==='string'&&x===label),obj=c.checklist.find(x=>typeof x==='object'&&x.label===label);if(!obj)c.checklist.push({label,done:!!old})});c.checklist=c.checklist.filter(x=>typeof x==='object');c.decision=c.decision||'Pending';c.decisionReason=c.decisionReason||'';c.escalatedTo=c.escalatedTo||'';c.escalationReason=c.escalationReason||'';c.closureSummary=c.closureSummary||'';c.outcome=c.outcome||'';c.created=c.created||now();c.updated=c.updated||c.created}
+function caseLog(c,message){c.timeline.unshift({date:now(),analyst:'Demo Analyst',message});c.updated=now()}function refreshCase(id){save();renderAll();viewCase(id)}
+function viewCase(id){let c=db.cases.find(x=>x.id===id);if(!c)return;prepareCase(c);let checks=c.checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" ${x.done?'checked':''} onchange="toggleCheck('${c.id}',${i},this.checked)"><span>${esc(x.label)}</span></label>`).join(''),evidence=db.evidence.filter(e=>e.caseId===c.id),history=c.timeline.map(x=>`<div class="timelineitem"><b>${new Date(x.date).toLocaleString('en-ZA')}</b><br>${esc(x.message)}<br><span class="muted">${esc(x.analyst||'Demo Analyst')}</span></div>`).join('')||'<p class="muted">No investigation activity recorded yet.</p>';showModal('Investigation workspace · '+c.id,`<div class="detailrow"><b>Customer</b><span>${esc(customerName(c.customerId))} (${c.customerId})</span></div><div class="detailrow"><b>Transaction</b><span>${esc(c.transactionId||'Not linked')}</span></div><div class="detailrow"><b>Reason</b><span>${esc(c.reason)}</span></div><div class="detailrow"><b>Priority / status</b><span>${pill(c.priority)} ${pill(c.status)}</span></div><div class="subpanel"><h4>1. Investigation checklist</h4>${checks}<div class="muted">${c.checklist.filter(x=>x.done).length} of ${FG_CHECKS.length} completed</div></div><div class="subpanel"><h4>2. Case assignment</h4><label class="fieldlabel">Assigned analyst / team</label><div class="two"><input id="fgAssign_${c.id}" value="${esc(c.assignedTo)}"><button onclick="assignCase('${c.id}')">Save assignment</button></div></div><div class="subpanel"><h4>3. Investigation notes</h4><textarea id="fgNote_${c.id}" placeholder="Record objective findings and checks..."></textarea><div class="modalactions"><button onclick="addCaseNote('${c.id}')">Add note to timeline</button></div></div><div class="subpanel"><h4>4. Escalation</h4><label class="fieldlabel">Escalate to</label><select id="fgEscTo_${c.id}"><option>Senior Fraud Analyst</option><option>AML Review Team</option><option>Fraud Team Leader</option><option>Compliance Department</option><option>Financial Crime Investigations</option></select><label class="fieldlabel">Reason for escalation</label><textarea id="fgEscReason_${c.id}">${esc(c.escalationReason)}</textarea><div class="modalactions"><button onclick="escalateCase('${c.id}')">Escalate case</button></div></div><div class="subpanel"><h4>5. Investigation decision</h4><label class="fieldlabel">Decision</label><select id="fgDecision_${c.id}">${['Pending','No suspicious activity identified','Escalated for further review','Suspicious activity identified'].map(x=>`<option ${c.decision===x?'selected':''}>${x}</option>`).join('')}</select><label class="fieldlabel">Decision rationale</label><textarea id="fgDecisionReason_${c.id}">${esc(c.decisionReason)}</textarea><div class="modalactions"><button onclick="saveDecision('${c.id}')">Save decision</button></div></div><div class="subpanel"><h4>6. Linked evidence (${evidence.length})</h4>${evidence.map(e=>`<div class="detailrow"><b>${esc(e.id)}</b><span>${esc(e.type)} · ${esc(e.reference)}<br>${esc(e.description)}</span></div>`).join('')||'<p class="muted">No evidence linked yet.</p>'}<button class="secondary small" onclick="evidenceForm('${c.id}')">+ Register evidence</button></div><div class="subpanel"><h4>7. Closure review</h4><label class="fieldlabel">Closure summary</label><textarea id="fgClosure_${c.id}">${esc(c.closureSummary)}</textarea><label class="fieldlabel">Outcome classification</label><select id="fgOutcome_${c.id}">${['Resolved - no suspicious activity identified','Referred for further investigation','Suspicious activity identified','Unable to conclude'].map(x=>`<option ${c.outcome===x?'selected':''}>${x}</option>`).join('')}</select><div class="modalactions"><button class="danger" onclick="closeCase('${c.id}')">Validate and close case</button></div><p class="muted">Closure requires all checklist items, a saved decision with rationale and a closure summary.</p></div><div class="subpanel"><h4>8. Investigation timeline</h4><div class="timeline">${history}</div></div><div class="modalactions"><button class="secondary" onclick="editCase('${c.id}')">Basic case update</button><button class="secondary" onclick="closeModal()">Close window</button></div>`)}
+function toggleCheck(id,index,done){let c=db.cases.find(x=>x.id===id);if(!c)return;prepareCase(c);c.checklist[index].done=done;caseLog(c,(done?'Completed: ':'Reopened: ')+c.checklist[index].label);audit('CASE_CHECKLIST_UPDATED',id+' · '+c.checklist[index].label+' · '+(done?'complete':'incomplete'));refreshCase(id)}
+function assignCase(id){let c=db.cases.find(x=>x.id===id),v=$('fgAssign_'+id).value.trim();if(!v)return alert('Enter an analyst or team name.');c.assignedTo=v;caseLog(c,'Case assigned to '+v);audit('CASE_ASSIGNED',id+' assigned to '+v);refreshCase(id)}
+function addCaseNote(id){let c=db.cases.find(x=>x.id===id),v=$('fgNote_'+id).value.trim();if(!v)return alert('Enter a note first.');caseLog(c,'Investigation note: '+v);audit('CASE_NOTE_ADDED',id+' investigation note added');refreshCase(id)}
+function escalateCase(id){let c=db.cases.find(x=>x.id===id),to=$('fgEscTo_'+id).value,reason=$('fgEscReason_'+id).value.trim();if(!reason)return alert('Enter the reason for escalation.');c.escalatedTo=to;c.escalationReason=reason;c.status='Escalated';c.assignedTo=to;caseLog(c,'Escalated to '+to+'. Reason: '+reason);audit('CASE_ESCALATED',id+' escalated to '+to);refreshCase(id)}
+function saveDecision(id){let c=db.cases.find(x=>x.id===id),d=$('fgDecision_'+id).value,r=$('fgDecisionReason_'+id).value.trim();if(d!=='Pending'&&!r)return alert('Add a rationale for this decision.');c.decision=d;c.decisionReason=r;caseLog(c,'Decision updated: '+d+(r?' · '+r:''));audit('CASE_DECISION_UPDATED',id+' decision: '+d);refreshCase(id)}
+function closeCase(id){let c=db.cases.find(x=>x.id===id);prepareCase(c);let missing=c.checklist.filter(x=>!x.done);if(missing.length)return alert('Cannot close case. Complete all '+FG_CHECKS.length+' checklist items first. Missing: '+missing.map(x=>x.label).join('; '));if(c.decision==='Pending'||!c.decisionReason.trim())return alert('Cannot close case. Save a final decision and its rationale first.');let summary=$('fgClosure_'+id).value.trim(),outcome=$('fgOutcome_'+id).value;if(!summary)return alert('Enter a closure summary.');c.closureSummary=summary;c.outcome=outcome;c.status='Closed';caseLog(c,'Case closed. Outcome: '+outcome+'. Summary: '+summary);audit('CASE_CLOSED',id+' closed. Outcome: '+outcome);save();renderAll();closeModal();alert('Case '+id+' has been closed and recorded in the audit trail.')}
+function transactionForm(){showModal('Add transaction',`<form onsubmit="saveTx(event)"><div class="formgrid"><div class="span2"><label class="fieldlabel">Customer</label><select name="customerId" required>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} · ${c.id}</option>`).join('')}</select></div><div><label class="fieldlabel">Amount (ZAR)</label><input name="amount" type="number" min="1" step=".01" required></div><div><label class="fieldlabel">Description</label><input name="description" required placeholder="Electronic transfer"></div><div class="span2"><label class="fieldlabel">Beneficiary</label><input name="beneficiary" required></div><div><label class="fieldlabel">New beneficiary?</label><select name="newBeneficiary"><option value="false">No</option><option value="true">Yes</option></select></div><div><label class="fieldlabel">Status</label><select name="status"><option>Pending</option><option>Completed</option></select></div></div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Save transaction</button></div></form>`)}
+function saveTx(e){e.preventDefault();let f=new FormData(e.target),t={id:'TX'+Date.now().toString().slice(-8),customerId:f.get('customerId'),amount:Number(f.get('amount')),description:f.get('description'),beneficiary:f.get('beneficiary'),newBeneficiary:f.get('newBeneficiary')==='true',date:now(),status:f.get('status'),riskScore:0,risk:'Low',reasons:[]};db.transactions.unshift(t);scoreRisk(t);audit('TRANSACTION_ADDED',t.id+' added and risk-scored');save();renderAll();closeModal()}
+function customerForm(){showModal('Add customer',`<form onsubmit="saveCustomer(event)"><div class="formgrid"><div><label class="fieldlabel">Full name</label><input name="name" required></div><div><label class="fieldlabel">Customer type</label><select name="type"><option>Personal</option><option>Business</option></select></div><div><label class="fieldlabel">Email</label><input name="email" type="email"></div><div><label class="fieldlabel">Phone</label><input name="phone"></div><div><label class="fieldlabel">City</label><input name="city"></div><div><label class="fieldlabel">KYC status</label><select name="kyc"><option>Verified</option><option>Pending</option><option>Expired</option></select></div><div><label class="fieldlabel">Risk profile</label><select name="riskProfile"><option>Low</option><option>Medium</option><option>High</option></select></div></div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Save customer</button></div></form>`)}
+function saveCustomer(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),c={...f,id:'C'+Date.now().toString().slice(-8),joined:now(),accountNumber:'****'+(Math.floor(Math.random()*9000)+1000),accountType:f.type==='Business'?'Business Current':'Cheque',accountStatus:'Active',kycDetails:{identityStatus:f.kyc,addressStatus:'Pending',sourceOfFunds:'Not recorded'},beneficiaries:[],activity:[],notes:''};initCompliance(c);db.customers.unshift(c);audit('CUSTOMER_ADDED',c.id+' added');save();renderAll();closeModal()}
+function caseForm(){showModal('Create investigation',`<form onsubmit="saveCase(event)"><div class="formgrid"><div><label class="fieldlabel">Customer</label><select name="customerId">${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div><label class="fieldlabel">Linked transaction ID</label><input name="transactionId" placeholder="Optional"></div><div class="span2"><label class="fieldlabel">Reason</label><input name="reason" required></div><div><label class="fieldlabel">Priority</label><select name="priority"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></div><div><label class="fieldlabel">Assigned to</label><input name="assignedTo" value="Fraud Operations"></div><div class="span2"><label class="fieldlabel">Investigation notes</label><textarea name="notes"></textarea></div></div><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Create case</button></div></form>`)}
+function saveCase(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),c={...f,id:'CASE'+Date.now().toString().slice(-8),status:'Open',checklist:[],timeline:[],evidenceIds:[],decision:'Pending',decisionReason:'',escalatedTo:'',escalationReason:'',closureSummary:'',outcome:'',created:now(),updated:now()};prepareCase(c);db.cases.unshift(c);caseLog(c,'Investigation created');audit('CASE_CREATED',c.id+' created');save();renderAll();closeModal()}
+function editCase(id){let c=db.cases.find(x=>x.id===id);showModal('Basic case update',`<form onsubmit="updateCase(event,'${id}')"><label class="fieldlabel">Status</label><select name="status">${['Open','Under Review','Escalated','Closed'].map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select><label class="fieldlabel">Assigned to</label><input name="assignedTo" value="${esc(c.assignedTo)}"><label class="fieldlabel">Notes</label><textarea name="notes">${esc(c.notes)}</textarea><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Save update</button></div></form>`)}
+function updateCase(e,id){e.preventDefault();let c=db.cases.find(x=>x.id===id),f=Object.fromEntries(new FormData(e.target));Object.assign(c,f,{updated:now()});caseLog(c,'Basic case details updated. Status: '+c.status);audit('CASE_UPDATED',id+' updated; status: '+c.status);save();renderAll();closeModal()}
+function evidenceForm(caseId=''){showModal('Register evidence',`<form onsubmit="saveEvidence(event)"><div class="formgrid"><div><label class="fieldlabel">Linked case</label><select name="caseId"><option value="">Not linked</option>${db.cases.map(c=>`<option value="${c.id}" ${c.id===caseId?'selected':''}>${c.id}</option>`).join('')}</select></div><div><label class="fieldlabel">Evidence type</label><select name="type"><option>Transaction record</option><option>Customer communication</option><option>KYC document reference</option><option>System note</option><option>Other</option></select></div><div><label class="fieldlabel">Reference</label><input name="reference" required placeholder="Reference number only"></div><div><label class="fieldlabel">Collected by</label><input name="collectedBy" value="Demo Analyst"></div><div class="span2"><label class="fieldlabel">Description</label><textarea name="description" required></textarea></div></div><p class="muted">Do not enter real personal or banking information in this demo.</p><div class="modalactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button>Register evidence</button></div></form>`)}
+function saveEvidence(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),item={...f,id:'EVD'+Date.now().toString().slice(-8),collected:now()};db.evidence.unshift(item);let c=db.cases.find(x=>x.id===item.caseId);if(c){prepareCase(c);c.evidenceIds.push(item.id);caseLog(c,'Evidence registered: '+item.id+' ('+item.type+')')}audit('EVIDENCE_REGISTERED',item.id+' registered'+(item.caseId?' for '+item.caseId:''));save();renderAll();closeModal()}
+function resetDemo(){if(!confirm('Reset all local changes and restore the original fictional demo data?'))return;localStorage.removeItem(STORE_KEY);generateDemo();renderAll();nav('dashboard')}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}function downloadCSV(name,rows){let csv=rows.map(row=>row.map(csvEscape).join(',')).join('\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportCSV(type){let rows;if(type==='transactions')rows=[['Transaction ID','Customer ID','Customer','Amount ZAR','Date','Risk score','Risk','Indicators','Status'],...db.transactions.map(t=>[t.id,t.customerId,customerName(t.customerId),t.amount,t.date,t.riskScore,t.risk,t.reasons.join('; '),t.status])];else if(type==='customers')rows=[['Customer ID','Name','Type','Email','City','KYC','Risk profile'],...db.customers.map(c=>[c.id,c.name,c.type,c.email,c.city,c.kyc,c.riskProfile])];else rows=[['Case ID','Customer ID','Customer','Transaction ID','Reason','Priority','Status','Assigned to','Decision','Decision rationale','Escalated to','Closure summary','Outcome'],...db.cases.map(c=>[c.id,c.customerId,customerName(c.customerId),c.transactionId,c.reason,c.priority,c.status,c.assignedTo,c.decision,c.decisionReason,c.escalatedTo,c.closureSummary,c.outcome])];downloadCSV('fraudguard_'+type+'.csv',rows);audit('DATA_EXPORTED',type+' CSV exported');save();renderAudit()}
+function exportCompliance(){let rows=[['Customer ID','Customer','Risk profile','KYC status','Identity','Address','Proof of income','Source of funds','CDD status','EDD required','EDD status','EDD rationale','PEP demo outcome','Sanctions demo outcome','Last screened','Next review','Review notes'],...db.customers.map(c=>{initCompliance(c);let x=c.compliance,k=c.kycDetails;return[c.id,c.name,c.riskProfile,statusOf(c),k.identityStatus,k.addressStatus,k.proofOfIncome,k.sourceOfFunds,x.cddStatus,x.eddRequired,x.eddStatus,x.eddRationale,x.pepStatus,x.sanctionsStatus,x.lastScreened,x.nextReview,x.screeningNotes]})];downloadCSV('fraudguard_compliance.csv',rows);audit('COMPLIANCE_EXPORTED','AML and KYC compliance CSV exported.');save();renderAudit()}
+function exportAudit(){downloadCSV('fraudguard_audit.csv',[['Date','Analyst','Action','Details'],...db.audit.map(a=>[a.date,a.analyst,a.action,a.details])])}
+load();$('dateLabel').textContent=new Date().toLocaleDateString('en-ZA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});renderAll();
 </script>
-</body>
-</html>
+</body></html>
