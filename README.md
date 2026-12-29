@@ -1,2 +1,17 @@
-# fraudguard-crm
-FraudGuard CRM – Fraud detection, transaction monitoring and investigation dashboard. Visibility
+# CLEARVANT FMS
+
+**Enterprise Fraud Management System**
+
+Clarity. Control. Confidence.
+
+CLEARVANT FMS is a fraud-operations portfolio application covering transaction monitoring, customer risk context, investigations, evidence, audit trails and reporting.
+
+The application currently maintains separate LIVE and DEMO workspaces. DEMO data is fictional. LIVE functionality and data availability depend on the configured Supabase environment. The application is not a bank integration and is not represented as certified or production-approved.
+
+## Project
+- Main application: `index.html`
+- Current application version: 10.3
+- Existing legacy browser-storage keys and database identifiers are intentionally retained for compatibility.
+
+## Important
+This repository is a product-development and demonstration project. Validate security controls, server-side authorisation, data protection, operational resilience and regulatory requirements before any real financial-institution deployment.
