@@ -15,3 +15,4 @@ The application currently maintains separate LIVE and DEMO workspaces. DEMO data
 
 ## Important
 This repository is a product-development and demonstration project. Validate security controls, server-side authorisation, data protection, operational resilience and regulatory requirements before any real financial-institution deployment.
+\n\n### Customer risk reassessment (v10.8)\n- Manual customer risk reclassification requires a rationale.\n- Each review records prior and new classification, analyst and timestamp.\n- Customer 360 displays reassessment history; each change is added to the audit trail.\n
