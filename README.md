@@ -15,9 +15,16 @@ The application currently maintains separate LIVE and DEMO workspaces. DEMO data
 
 ## Important
 This repository is a product-development and demonstration project. Validate security controls, server-side authorisation, data protection, operational resilience and regulatory requirements before any real financial-institution deployment.
-\n\n### Customer risk reassessment (v10.8)\n- Manual customer risk reclassification requires a rationale.\n- Each review records prior and new classification, analyst and timestamp.\n- Customer 360 displays reassessment history; each change is added to the audit trail.\n\n### SLA pause/resume rationale (v10.9)\n- Pausing or resuming an investigation SLA requires a non-empty reason.\n- The reason is recorded in the case timeline and audit trail with the analyst and timestamp.\n- Existing SLA pause state remains compatible with legacy case records.\n\n### Management backlog ageing (v10.11)\n- Management overview now groups open investigations into 0–2, 3–7, 8–14 and 15+ day ageing buckets.\n- Highlights oldest case age, High/Critical backlog, unassigned cases and paused SLAs.\n- Paused cases remain visible in backlog ageing but are excluded from overdue and due-soon counts.\n
+\n\n### Customer risk reassessment (v10.8)\n- Manual customer risk reclassification requires a rationale.\n- Each review records prior and new classification, analyst and timestamp.\n- Customer 360 displays reassessment history; each change is added to the audit trail.\n\n### SLA pause/resume rationale (v10.9)\n- Pausing or resuming an investigation SLA requires a non-empty reason.\n- The reason is recorded in the case timeline and audit trail with the analyst and timestamp.\n- Existing SLA pause state remains compatible with legacy case records.\n\n### Management backlog ageing (v10.12)\n- Management overview now groups open investigations into 0–2, 3–7, 8–14 and 15+ day ageing buckets.\n- Highlights oldest case age, High/Critical backlog, unassigned cases and paused SLAs.\n- Paused cases remain visible in backlog ageing but are excluded from overdue and due-soon counts.\n
 
-### v10.11 – Management transaction risk trend
+### v10.12 – Management transaction risk trend
 - Added a rolling 30-day management comparison against the preceding 30 days.
 - Reports transaction count, gross transaction value, high-risk indicator count and high-risk transaction value.
 - Includes explicit coverage and interpretation notes: risk scores are review indicators, not confirmed fraud, and gross transaction value is not confirmed loss.
+
+
+### v10.12 – Executive management report export
+- Management CSV now begins with a KPI summary, including case backlog, SLA, ownership, backlog ageing and rolling 30-day transaction risk comparisons.
+- Includes investigation-level detail rows after the summary.
+- Paused SLAs are excluded from overdue and due-soon KPI counts.
+- Risk indicators and gross transaction value are explicitly distinguished from confirmed fraud and confirmed loss.
