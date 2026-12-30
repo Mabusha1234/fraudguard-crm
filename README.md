@@ -4,13 +4,13 @@
 
 Clarity. Control. Confidence.
 
-CLEARVANT FMS is a fraud-operations portfolio application covering transaction monitoring, customer risk context, investigations, evidence custody history, audit trails and reporting. Case-pack exports include evidence chain-of-custody entries.
+CLEARVANT FMS is a fraud-operations portfolio application covering transaction monitoring, customer risk context, investigations, evidence custody history, audit trails and reporting. Case-pack exports include evidence chain-of-custody entries. Data-quality checks flag duplicate evidence IDs, custody hand-off mismatches, and missing custodian or storage details.
 
 The application currently maintains separate LIVE and DEMO workspaces. DEMO data is fictional. LIVE functionality and data availability depend on the configured Supabase environment. The application is not a bank integration and is not represented as certified or production-approved.
 
 ## Project
 - Main application: `index.html`
-- Current application version: 10.6
+- Current application version: 10.7
 - Existing legacy browser-storage keys and database identifiers are intentionally retained for compatibility.
 
 ## Important
