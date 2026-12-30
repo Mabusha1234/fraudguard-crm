@@ -10,7 +10,7 @@ The application currently maintains separate LIVE and DEMO workspaces. DEMO data
 
 ## Project
 - Main application: `index.html`
-- Current application version: 10.3
+- Current application version: 10.4
 - Existing legacy browser-storage keys and database identifiers are intentionally retained for compatibility.
 
 ## Important
