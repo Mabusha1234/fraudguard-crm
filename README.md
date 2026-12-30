@@ -1,41 +1,50 @@
 # CLEARVANT FMS
 
-**Enterprise Fraud Management System**
+**Enterprise Fraud Management System**  
+*Clarity. Control. Confidence.*
 
-Clarity. Control. Confidence.
+CLEARVANT FMS is a fraud-operations demonstration application. It brings together transaction monitoring, customer risk context, alert triage, investigations, evidence handling, audit history, data-quality checks and management reporting.
 
-CLEARVANT FMS is a fraud-operations portfolio application covering transaction monitoring with configurable amount and queue-score thresholds with mandatory analyst rationale and retained decision history for monitoring decisions, customer risk context, investigations, evidence custody history, audit trails and reporting. Case-pack exports include evidence chain-of-custody entries. Data-quality checks flag duplicate evidence IDs, custody hand-off mismatches, and missing custodian or storage details.
+## Current application
 
-The application currently maintains separate LIVE and DEMO workspaces. DEMO data is fictional. LIVE functionality and data availability depend on the configured Supabase environment. The application is not a bank integration and is not represented as certified or production-approved.
+- **Application version:** 10.19
+- **Main application:** `index.html`
+- **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
+- **Primary runtime:** browser-based HTML, CSS and JavaScript
+- **Demo storage:** browser local storage; demo records are fictional
+- **Optional LIVE workspace:** Supabase Authentication and separately provisioned database tables; cloud sync is off until explicitly enabled
 
-## Project
-- Main application: `index.html`
-- Current application version: 10.17
-- Existing legacy browser-storage keys and database identifiers are intentionally retained for compatibility.
+## Repository structure
 
-## Important
-This repository is a product-development and demonstration project. Validate security controls, server-side authorisation, data protection, operational resilience and regulatory requirements before any real financial-institution deployment.
-\n\n### Customer risk reassessment (v10.8)\n- Manual customer risk reclassification requires a rationale.\n- Each review records prior and new classification, analyst and timestamp.\n- Customer 360 displays reassessment history; each change is added to the audit trail.\n\n### SLA pause/resume rationale (v10.9)\n- Pausing or resuming an investigation SLA requires a non-empty reason.\n- The reason is recorded in the case timeline and audit trail with the analyst and timestamp.\n- Existing SLA pause state remains compatible with legacy case records.\n\n### Management backlog ageing (v10.14)\n- Management overview now groups open investigations into 0–2, 3–7, 8–14 and 15+ day ageing buckets.\n- Highlights oldest case age, High/Critical backlog, unassigned cases and paused SLAs.\n- Paused cases remain visible in backlog ageing but are excluded from overdue and due-soon counts.\n
+| Path | Purpose |
+|---|---|
+| `index.html` | Current CLEARVANT application; includes its active UI, styles and application logic |
+| `website/` | Separate four-page marketing website |
+| `README.md` | Product scope, repository map and deployment caveats |
+| `script.js` | Legacy standalone FraudGuard prototype; not loaded by the current root application |
+| `style.css` | Legacy standalone prototype stylesheet; not loaded by the current root application |
 
-### v10.14 – Management transaction risk trend
-- Added a rolling 30-day management comparison against the preceding 30 days.
-- Reports transaction count, gross transaction value, high-risk indicator count and high-risk transaction value.
-- Includes explicit coverage and interpretation notes: risk scores are review indicators, not confirmed fraud, and gross transaction value is not confirmed loss.
+The root application currently contains its own inline styles and application scripts. The legacy `script.js` and `style.css` are retained as historical project files and should not be mistaken for the active application runtime.
 
+## Main capabilities
 
-### v10.14 – Executive management report export
-- Management CSV now begins with a KPI summary, including case backlog, SLA, ownership, backlog ageing and rolling 30-day transaction risk comparisons.
-- Includes investigation-level detail rows after the summary.
-- Paused SLAs are excluded from overdue and due-soon KPI counts.
-- Risk indicators and gross transaction value are explicitly distinguished from confirmed fraud and confirmed loss.
+- Transaction monitoring with configurable amount and risk-score thresholds
+- Explainable rule-based risk indicators and analyst review history
+- Customer profiles, customer risk context and reassessment history
+- Alert Management Centre and alert-to-investigation workflow
+- Investigation ownership, review controls, escalation and SLA tracking
+- Evidence register and custody history
+- Fraud-pattern and relationship analysis for analyst review
+- Audit trail, data-quality checks, management reporting and CSV exports
+- Guided product demonstration using fictional sample records
 
+## Data, security and deployment limitations
 
-### v10.14 — Client-ready executive reporting
-- Added a CLEARVANT-branded, self-contained HTML executive management report download.
-- Includes investigation KPIs, rolling 30-day transaction risk indicators, case register, and scope/interpretation caveats.
-- The downloaded report can be printed or saved as PDF from the browser; existing management CSV export remains available.
+- The demonstration dataset is fictional. The application is **not connected to bank transaction feeds** and does not establish that an activity is fraudulent.
+- Browser local storage is not a production database and does not provide multi-user consistency, centralised backup or server-side audit integrity.
+- The optional LIVE workspace depends on a separately configured Supabase project, authentication settings, database tables and appropriate database policies.
+- This repository does not currently include a reviewed Supabase schema/migration or row-level security policy set. Do not enable live customer data until those controls have been designed, tested and independently reviewed.
+- The application does not yet provide verified institution-level tenant isolation, production role-based authorisation, operational monitoring, disaster recovery or formal regulatory/security certification.
+- Before any real financial-institution deployment, complete threat modelling, server-side authorisation, tenant isolation, encryption and key management, audit integrity, privacy and retention controls, penetration testing, resilience testing and legal/regulatory review.
 
-
-### v10.14 — Guided executive reporting walkthrough
-- Extended the existing client presentation walkthrough with a dedicated management reporting stage.
-- Guides presenters to the CLEARVANT executive report and explains the PDF-ready export.
+CLEARVANT is a product-development and portfolio demonstration project, not a certified or production-approved banking system.
