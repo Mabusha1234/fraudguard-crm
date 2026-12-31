@@ -7,7 +7,7 @@ CLEARVANT FMS is a fraud-operations demonstration application. It brings togethe
 
 ## Current application
 
-- **Application version:** 10.21
+- **Application version:** 10.22
 - **Main application:** `index.html`
 - **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
 - **Primary runtime:** browser-based HTML, CSS and JavaScript
@@ -36,6 +36,7 @@ The root application currently contains its own inline styles and application sc
 - Evidence register and custody history
 - Fraud-pattern and relationship analysis for analyst review
 - Connected-account movements can link directly to case evidence records; broken or cross-case evidence links are flagged in data-quality checks
+- Investigation reports and exported case packs include case-linked payment movements, source classifications, parent links and linked evidence references
 - Audit trail, data-quality checks, management reporting and CSV exports
 - Guided product demonstration using fictional sample records
 - Featured end-to-end demo investigation (`CASE-7099`): three customer payments totalling R135,000 to one recorded FNB destination, three linked onward movements totalling R118,000 to a Standard Bank destination, two evidence records with source/reliability limitations, and a structured investigation assessment
