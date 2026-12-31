@@ -7,7 +7,7 @@ CLEARVANT FMS is a fraud-operations demonstration application. It brings togethe
 
 ## Current application
 
-- **Application version:** 10.19
+- **Application version:** 10.20
 - **Main application:** `index.html`
 - **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
 - **Primary runtime:** browser-based HTML, CSS and JavaScript
@@ -37,10 +37,11 @@ The root application currently contains its own inline styles and application sc
 - Fraud-pattern and relationship analysis for analyst review
 - Audit trail, data-quality checks, management reporting and CSV exports
 - Guided product demonstration using fictional sample records
+- Featured end-to-end demo investigation (`CASE-7099`): three customer payments totalling R135,000 to one recorded FNB destination, three linked onward movements totalling R118,000 to a Standard Bank destination, two evidence records with source/reliability limitations, and a structured investigation assessment
 
 ## Data, security and deployment limitations
 
-- The demonstration dataset is fictional. The application is **not connected to bank transaction feeds** and does not establish that an activity is fraudulent.
+- The demonstration dataset is fictional. Reset the Demo Workspace to load the latest featured scenario. The application is **not connected to bank transaction feeds** and does not establish that an activity is fraudulent. The featured onward movements are marked as customer-supplied and are not independently verified.
 - Browser local storage is not a production database and does not provide multi-user consistency, centralised backup or server-side audit integrity.
 - The optional LIVE workspace depends on a separately configured Supabase project, authentication settings, database tables and appropriate database policies.
 - This repository does not currently include a reviewed Supabase schema/migration or row-level security policy set. Do not enable live customer data until those controls have been designed, tested and independently reviewed.
