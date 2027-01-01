@@ -52,3 +52,8 @@ The root application currently contains its own inline styles and application sc
 - Before any real financial-institution deployment, complete threat modelling, server-side authorisation, tenant isolation, encryption and key management, audit integrity, privacy and retention controls, penetration testing, resilience testing and legal/regulatory review.
 
 CLEARVANT is a product-development and portfolio demonstration project, not a certified or production-approved banking system.
+
+
+## Fraud team oversight
+
+The Team Oversight workspace gives managers an analyst-by-analyst view of assigned investigations, active workload, SLA status, QA queues, recorded next actions and chronological case/audit activity. It is derived from existing case assignments, case timelines and audit events. It does not claim to measure time spent, offline work or unrecorded activity, and operational indicators should be interpreted alongside case complexity and blockers.
