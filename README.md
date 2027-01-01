@@ -89,3 +89,12 @@ Each investigation includes a structured contact log for dated customer contact 
 The log is a documentation aid, not a communications channel: it does not place calls, send messages, verify customer identity or schedule reminders. Use only institution-approved contact channels and follow applicable customer confidentiality and tipping-off controls.
 
 ## Customer follow-up tracker\n\nA central follow-up worklist aggregates dated follow-up commitments from investigation contact logs. It highlights overdue, due-today, upcoming and completed items; filters by status and assigned investigator; opens the originating case; and exports the worklist to CSV. Marking a follow-up complete requires an outcome note and records the completion timestamp, actor, case timeline event and audit event. The tracker does not send reminders, contact customers or schedule calendar events.\n
+
+## v10.32 — Investigation Action Register
+
+- Adds a central register for multiple investigative actions per case, separate from customer follow-ups and the overall case SLA.
+- Actions record a title, optional context, accountable investigator/team, due date, creator and timestamp.
+- Central filters and metrics show open, overdue, due-today, in-progress, completed and unassigned work.
+- Investigators can start an action or complete it with a required outcome note; completion is recorded in the case timeline and audit trail.
+- CSV export supports operational review.
+- This is an internal tracking feature only: it does not send notifications, schedule work externally or verify offline activity.
