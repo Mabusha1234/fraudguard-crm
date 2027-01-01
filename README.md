@@ -7,7 +7,7 @@ CLEARVANT FMS is a fraud-operations demonstration application. It brings togethe
 
 ## Current application
 
-- **Application version:** 10.23
+- **Application version:** 10.25
 - **Main application:** `index.html`
 - **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
 - **Primary runtime:** browser-based HTML, CSS and JavaScript
@@ -39,6 +39,7 @@ The root application currently contains its own inline styles and application sc
 - Investigation reports and exported case packs include case-linked payment movements, source classifications, parent links and linked evidence references
 - Workspace backups use a versioned CLEARVANT JSON envelope with creation time and workspace metadata; restore previews record counts and accepts earlier raw JSON backups for compatibility
 - Audit trail, data-quality checks, management reporting and CSV exports
+- Management Activity & Accountability Centre: analyst activity filters, case ownership workload, supervisor QA queue and structured handover oversight
 - Guided product demonstration using fictional sample records
 - Featured end-to-end demo investigation (`CASE-7099`): three customer payments totalling R135,000 to one recorded FNB destination, three linked onward movements totalling R118,000 to a Standard Bank destination, two evidence records with source/reliability limitations, and a structured investigation assessment
 
@@ -48,12 +49,8 @@ The root application currently contains its own inline styles and application sc
 - Browser local storage is not a production database and does not provide multi-user consistency, centralised backup or server-side audit integrity.
 - The optional LIVE workspace depends on a separately configured Supabase project, authentication settings, database tables and appropriate database policies.
 - This repository does not currently include a reviewed Supabase schema/migration or row-level security policy set. Do not enable live customer data until those controls have been designed, tested and independently reviewed.
+- The role selector and management activity centre are demonstration controls. Live role claims are read from Supabase app metadata, but browser-side checks are not a substitute for database row-level security and server-side authorisation.
 - The application does not yet provide verified institution-level tenant isolation, production role-based authorisation, operational monitoring, disaster recovery or formal regulatory/security certification.
 - Before any real financial-institution deployment, complete threat modelling, server-side authorisation, tenant isolation, encryption and key management, audit integrity, privacy and retention controls, penetration testing, resilience testing and legal/regulatory review.
 
 CLEARVANT is a product-development and portfolio demonstration project, not a certified or production-approved banking system.
-
-
-## Fraud team oversight
-
-The Team Oversight workspace gives managers an analyst-by-analyst view of assigned investigations, active workload, SLA status, QA queues, recorded next actions and chronological case/audit activity. It is derived from existing case assignments, case timelines and audit events. It does not claim to measure time spent, offline work or unrecorded activity, and operational indicators should be interpreted alongside case complexity and blockers.
