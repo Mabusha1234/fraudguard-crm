@@ -75,3 +75,9 @@ Templates do not perform checks, contact customers or institutions, verify evide
 The Evidence Intelligence & Investigation QC page runs advisory checks on linked evidence metadata and case reasoning. It flags missing references/descriptions, unclear source or format, unverified integrity, unassessed reliability, customer-supplied material without independent corroboration, recorded contradictions, incomplete collection/custody details, missing investigative findings, alternative explanations, next actions and outcome rationale. Findings are prioritised High, Medium or Low and can be exported as a QC CSV.
 
 These checks inspect recorded fields only. They do not authenticate documents, independently verify bank records, decide legal admissibility, prove fraud or certify a case as complete. A warning is a prompt for human review; absence of warnings is not assurance.
+
+## Manager case review and QA dashboard
+
+The Manager Case Review & QA page provides a queue for investigations submitted for supervisor review, plus returned and approved case views. Supervisors can inspect structured findings, alternative explanations, next actions, linked evidence and rules-based Evidence QC prompts before recording an approval or return. Decisions require a reviewer identity and written rationale; returns require corrective actions. If High-priority QC prompts remain, approval requires a substantive explanation of how those issues were considered or mitigated. QA decisions are recorded in the case timeline and audit trail.
+
+Approval does not automatically close an investigation. It records the supervisor's QA decision; case closure remains a separate workflow step. Queue metrics reflect recorded fields and do not measure employee effort, time spent or offline activity.
