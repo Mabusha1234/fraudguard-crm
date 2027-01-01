@@ -81,3 +81,9 @@ These checks inspect recorded fields only. They do not authenticate documents, i
 The Manager Case Review & QA page provides a queue for investigations submitted for supervisor review, plus returned and approved case views. Supervisors can inspect structured findings, alternative explanations, next actions, linked evidence and rules-based Evidence QC prompts before recording an approval or return. Decisions require a reviewer identity and written rationale; returns require corrective actions. If High-priority QC prompts remain, approval requires a substantive explanation of how those issues were considered or mitigated. QA decisions are recorded in the case timeline and audit trail.
 
 Approval does not automatically close an investigation. It records the supervisor's QA decision; case closure remains a separate workflow step. Queue metrics reflect recorded fields and do not measure employee effort, time spent or offline activity.
+
+## Customer contact and interview history
+
+Each investigation includes a structured contact log for dated customer contact attempts. Records capture the approved contact method, result, questions or purpose, customer explanation, investigator assessment and optional follow-up date. A successful contact requires a recorded explanation or an explicit note that no substantive explanation was provided. Failed attempts remain distinct from customer statements. Each entry is retained in the case workspace, added to the case timeline and audit trail, and attributed to the current demo actor.
+
+The log is a documentation aid, not a communications channel: it does not place calls, send messages, verify customer identity or schedule reminders. Use only institution-approved contact channels and follow applicable customer confidentiality and tipping-off controls.
