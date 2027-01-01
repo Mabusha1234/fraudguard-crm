@@ -69,3 +69,9 @@ The queue is derived from existing local workspace records. It does not automati
 The case review form includes reusable next-investigative-action templates for source of funds, beneficiary verification, connected-account analysis, transaction pattern review, customer contact, evidence validation, external institution information requests and supervisor QA remediation. Templates append to existing next-action text rather than overwrite it. Investigators must tailor each prompt to the case and distinguish planned work from completed work. Saving the review uses the existing case timeline and audit mechanisms.
 
 Templates do not perform checks, contact customers or institutions, verify evidence, or establish findings. External information requests must use approved and lawful channels.
+
+## Evidence intelligence and investigation QC
+
+The Evidence Intelligence & Investigation QC page runs advisory checks on linked evidence metadata and case reasoning. It flags missing references/descriptions, unclear source or format, unverified integrity, unassessed reliability, customer-supplied material without independent corroboration, recorded contradictions, incomplete collection/custody details, missing investigative findings, alternative explanations, next actions and outcome rationale. Findings are prioritised High, Medium or Low and can be exported as a QC CSV.
+
+These checks inspect recorded fields only. They do not authenticate documents, independently verify bank records, decide legal admissibility, prove fraud or certify a case as complete. A warning is a prompt for human review; absence of warnings is not assurance.
