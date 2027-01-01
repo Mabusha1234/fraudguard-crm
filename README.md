@@ -98,3 +98,12 @@ The log is a documentation aid, not a communications channel: it does not place 
 - Investigators can start an action or complete it with a required outcome note; completion is recorded in the case timeline and audit trail.
 - CSV export supports operational review.
 - This is an internal tracking feature only: it does not send notifications, schedule work externally or verify offline activity.
+
+
+## v10.33 — Investigation Decision Register
+
+- Adds a formal, append-only decision history to each investigation for material decisions made during the case lifecycle.
+- Each entry records decision type, the decision itself, a required rationale, evidence / records relied upon, an alternative explanation or option considered, the recorder and optional reviewer / approver name.
+- A central register filters decisions by type and case, provides summary metrics and supports CSV export.
+- Entries are added to the case timeline and audit trail. Existing entries are retained when the current case assessment changes.
+- A named reviewer is not proof of approval; the register does not enforce segregation of duties, alter case status or create regulatory filings.
