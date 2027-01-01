@@ -7,7 +7,7 @@ CLEARVANT FMS is a fraud-operations demonstration application. It brings togethe
 
 ## Current application
 
-- **Application version:** 10.23
+- **Application version:** 10.36
 - **Main application:** `index.html`
 - **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
 - **Primary runtime:** browser-based HTML, CSS and JavaScript
@@ -49,6 +49,8 @@ The root application currently contains its own inline styles and application sc
 - The optional LIVE workspace depends on a separately configured Supabase project, authentication settings, database tables and appropriate database policies.
 - This repository does not currently include a reviewed Supabase schema/migration or row-level security policy set. Do not enable live customer data until those controls have been designed, tested and independently reviewed.
 - The application does not yet provide verified institution-level tenant isolation, production role-based authorisation, operational monitoring, disaster recovery or formal regulatory/security certification.
+- The Manager / Investigator selector in the Demo Workspace is a presentation simulation only. It is stored in browser local storage and is not an authenticated role or security boundary. Case ownership and handovers are operational demo records, not verified user-account assignments.
+- The current repository now includes `docs/LIVE_SECURITY_FOUNDATION.md`, which records the inspected LIVE data model, required tenant-scoped RLS design, migration sequence and security acceptance tests. It is a design specification, not an applied database migration.
 - Before any real financial-institution deployment, complete threat modelling, server-side authorisation, tenant isolation, encryption and key management, audit integrity, privacy and retention controls, penetration testing, resilience testing and legal/regulatory review.
 
 CLEARVANT is a product-development and portfolio demonstration project, not a certified or production-approved banking system.
