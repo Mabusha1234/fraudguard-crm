@@ -7,7 +7,7 @@ CLEARVANT FMS is a fraud-operations demonstration application. It brings togethe
 
 ## Current application
 
-- **Application version:** 10.24
+- **Application version:** 10.23
 - **Main application:** `index.html`
 - **Marketing website:** `website/` (`index.html`, `features.html`, `about.html`, `contact.html`)
 - **Primary runtime:** browser-based HTML, CSS and JavaScript
@@ -58,9 +58,14 @@ CLEARVANT is a product-development and portfolio demonstration project, not a ce
 
 The Team Oversight workspace gives managers an analyst-by-analyst view of assigned investigations, active workload, SLA status, QA queues, recorded next actions and chronological case/audit activity. It is derived from existing case assignments, case timelines and audit events. It does not claim to measure time spent, offline work or unrecorded activity, and operational indicators should be interpreted alongside case complexity and blockers.
 
+## Daily operations queue and warning centre
 
-## Latest operational oversight enhancement
+The Daily Operations Queue builds a prioritised task list from active cases, including overdue and approaching SLAs, returned or awaiting QA cases, missing next investigative actions, unassigned cases and cases with no recorded update for at least three calendar days. Analysts can filter by case owner, open cases directly and export the derived work queue to CSV. The Manager Warning Centre summarises overdue, stalled, unassigned and QA follow-up cases across the workspace.
 
-- Weighted workload balance across active cases using priority, overdue, QA and missing-next-action indicators.
-- Advisory reassignment candidate; supervisors retain control of case handovers.
-- Load points are a triage heuristic, not an employee performance score.
+The queue is derived from existing local workspace records. It does not automatically assign cases, alter case data, send notifications, schedule background jobs or measure time spent. A stalled indicator means only that no update is recorded in the case's `updated` field (falling back to `created`); it is not proof that work has stopped. SLA dates and paused status are read from the case record.
+
+## Investigation workflow shortcuts
+
+The case review form includes reusable next-investigative-action templates for source of funds, beneficiary verification, connected-account analysis, transaction pattern review, customer contact, evidence validation, external institution information requests and supervisor QA remediation. Templates append to existing next-action text rather than overwrite it. Investigators must tailor each prompt to the case and distinguish planned work from completed work. Saving the review uses the existing case timeline and audit mechanisms.
+
+Templates do not perform checks, contact customers or institutions, verify evidence, or establish findings. External information requests must use approved and lawful channels.
